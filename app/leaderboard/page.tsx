@@ -1,0 +1,75 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { requireUser } from '@/lib/auth';
+import { levelFor } from '@/lib/study/progress';
+import { createClient } from '@/lib/supabase/server';
+
+export const metadata: Metadata = { title: 'Leaderboard' };
+
+type Row = { place: number; nickname: string; xp: number; is_me: boolean };
+
+export default async function LeaderboardPage() {
+  await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('leaderboard_top', { max_rows: 50 });
+  if (error) console.error('leaderboard failed:', error.code, error.message);
+
+  const rows: Row[] = Array.isArray(data) ? (data as Row[]) : [];
+  const meOnBoard = rows.some((r) => r.is_me);
+
+  return (
+    <section className="card card-wide" aria-labelledby="lb-title">
+      <h1 id="lb-title">Leaderboard</h1>
+      <p className="lede">The top 50 by points. Only people who chose a nickname and switched it on appear.</p>
+
+      {error ? (
+        <p className="banner banner-warn" role="status">
+          The leaderboard could not be loaded. Did you run <code>0002_study_progress.sql</code> in your Supabase project?
+        </p>
+      ) : rows.length === 0 ? (
+        <p className="banner banner-warn" role="status">
+          Nobody is on the leaderboard yet. Be the first: <Link href="/account">pick a nickname</Link>.
+        </p>
+      ) : (
+        <div className="table-wrap">
+          <table className="table">
+            <caption className="sr-only">Top players by points</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nickname</th>
+                <th scope="col">Level</th>
+                <th scope="col" className="num">
+                  Points
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.place} className={r.is_me ? 'me' : undefined}>
+                  <td>{r.place}</td>
+                  <td>
+                    {r.nickname}
+                    {r.is_me && <span className="you"> (you)</span>}
+                  </td>
+                  <td>{levelFor(r.xp).title}</td>
+                  <td className="num">{r.xp.toLocaleString('en-US')} XP</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {!error && !meOnBoard && (
+        <p className="hint">
+          You are not on the board. <Link href="/account">Choose a nickname and switch it on</Link> to join in.
+        </p>
+      )}
+      <p className="hint">Points are reported by each player&apos;s browser, so treat the board as friendly competition.</p>
+      <p className="switch">
+        <Link href="/study">Back to studying</Link>
+      </p>
+    </section>
+  );
+}

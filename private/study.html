@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Locomotor System Question Bank · Members</title>
+<script src="/study-runtime/sync.js"></script>
+<style id="acct-css">
+#acct{display:flex;align-items:center;gap:14px;padding:8px 16px;background:#1d0b36;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+#acct a,#acct button{color:#ff8cc6;text-decoration:none;font:inherit;background:none;border:0;padding:4px 2px;cursor:pointer}
+#acct a:hover,#acct button:hover{text-decoration:underline}
+#acct a:focus-visible,#acct button:focus-visible{outline:3px solid #ff8cc6;outline-offset:2px;border-radius:4px}
+#acct .acct-brand{color:#fff;font-weight:700}
+#acct .acct-sp{flex:1}
+#acct .acct-user{color:#d9c8ef;font-weight:500;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#acct .acct-sync{color:#d9c8ef;font-weight:500;font-size:13px}
+#acct .acct-sync.warn{color:#ffd37a}
+#acct form{margin:0}
+@media (max-width:640px){#acct{gap:10px;padding:8px 12px;flex-wrap:wrap}#acct .acct-user{display:none}}
+</style>
+</head>
+<body>
+<div id="acct" role="navigation" aria-label="Account">
+<a class="acct-brand" href="/study">Locomotor · Members</a>
+<span id="acct-sync" class="acct-sync" role="status" aria-live="polite"></span>
+<span class="acct-sp"></span>
+<span id="acct-user" class="acct-user"></span>
+<a href="/leaderboard">Leaderboard</a>
+<a href="/account">Account</a>
+<form method="post" action="/api/logout"><button type="submit">Log out</button></form>
+</div>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --page:#2a1048; --page-deep:#1d0b36; --on-page:#ffffff; --on-page-muted:#d9c8ef; --page-line:rgba(255,255,255,.18);
+  --bg:#f6f2fa; --paper:#ffffff; --ink:#1d1428; --muted:#5e5470; --line:#e0d7ea;
+  --drape:#c01f74; --drape-soft:#fce4f0; --pink-light:#ff8cc6; --brass:#6d2fa6; --brass-soft:#efe6f8;
+  --ok:#2e7d4f; --ok-soft:#e2f2e8; --bad:#b3261e; --bad-soft:#fbe4e1;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--page);background-image:radial-gradient(900px 420px at 88% -8%,rgba(214,39,127,.24),transparent 65%);background-repeat:no-repeat;min-height:100vh;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+button{font-family:var(--body);color:inherit}
+button:focus-visible{outline:3px solid var(--pink-light);outline-offset:2px}
+.panel button:focus-visible,.qcard button:focus-visible,.examcard button:focus-visible,.slist button:focus-visible,.settings button:focus-visible,.confirm button:focus-visible{outline-color:var(--brass)}
+main.wrap,header.top{color:var(--on-page)}
+.panel,.qcard,.examcard,.slist,.settings,.tbl,.trow,.score div,.confirm{color:var(--ink)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:2.2rem;line-height:1.1} h2{font-size:1.6rem} h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+header.top{background:var(--page-deep);border-bottom:1px solid var(--page-line)}
+.topin{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:22px;color:var(--pink-light)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{font:600 .95rem var(--body);border:1px solid transparent;background:none;color:var(--on-page-muted);padding:10px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+nav.tabs button:hover{color:#fff}
+nav.tabs button[aria-selected="true"]{background:var(--drape);color:#fff}
+.lede{color:var(--on-page-muted);max-width:70ch;margin:6px 0 0}
+.panel .lede,.examcard .lede,.qcard .lede,.slist .lede,.settings .lede{color:var(--muted)}
+.eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--pink-light);font-weight:600}
+.panel .eyebrow,.examcard .eyebrow,.qcard .eyebrow{color:var(--drape)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.95rem;min-height:44px}
+.btn:hover{border-color:var(--drape)}
+.btn.primary{background:var(--drape);border-color:var(--drape);color:#fff}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.9rem;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--drape);border-color:var(--drape);color:#fff;font-weight:600}
+section.view{padding-top:22px}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.study{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.slist{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.slist button{display:flex;width:100%;text-align:left;gap:8px;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 12px;cursor:pointer;font-size:.95rem;min-height:44px}
+.slist button[aria-current="true"]{background:var(--drape-soft);font-weight:600;box-shadow:inset 4px 0 0 var(--drape)}
+.slist .n{font-family:var(--mono);color:var(--muted);font-size:.78rem;white-space:nowrap}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.tag{display:inline-block;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;padding:2px 8px;border-radius:4px;background:var(--drape-soft);color:var(--drape)}
+.tag.cad{background:var(--brass-soft);color:var(--brass)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.notegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px}
+.note h3{color:var(--drape);margin-bottom:6px}
+.note ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.note.wide{grid-column:1/-1}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);align-items:start}
+.fig{margin:0;display:grid;gap:6px;min-width:0}
+.figbtn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;overflow:hidden;line-height:0}
+.figbtn:hover,.figbtn:focus-visible{border-color:var(--drape);box-shadow:0 0 0 2px var(--drape-soft)}
+.figbtn img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#fff}
+.zoomhint{position:absolute;right:8px;bottom:8px;line-height:1.2;font-size:.72rem;font-weight:600;background:rgba(42,16,72,.82);color:#fff;border-radius:999px;padding:3px 9px;opacity:0;transition:opacity .15s}
+.figbtn:hover .zoomhint,.figbtn:focus-visible .zoomhint{opacity:1}
+@media (hover:none){.zoomhint{opacity:1}}
+.fig figcaption{font-size:.86rem;color:var(--muted);line-height:1.4}
+.figkind{display:inline-block;font-family:var(--display);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.68rem;padding:1px 6px;border-radius:4px;background:var(--brass-soft);color:var(--brass);margin-right:4px;vertical-align:1px}
+.figkind.photo{background:var(--drape-soft);color:var(--drape)}
+.zoomback{position:fixed;inset:0;z-index:50;background:rgba(29,11,54,.9);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px;cursor:zoom-out}
+.zoomtop{display:flex;justify-content:flex-end}
+.zoomimg{min-height:0;display:flex;align-items:center;justify-content:center}
+.zoomimg img{width:100%;height:100%;background:#fff;border-radius:8px;object-fit:contain}
+.zoomcap{color:var(--on-page);text-align:center;font-size:.92rem;max-width:900px;margin:0 auto}
+.toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}
+.trow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--paper)}
+.trow .c{font-family:var(--mono);color:var(--brass);font-weight:600}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;scroll-margin-top:14px}
+.alsoask{margin:0;font-size:.86rem;color:var(--muted)}
+.resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:1px solid var(--brass);background:var(--brass-soft);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.resume .rtxt{display:grid;gap:2px}
+.resume .rtxt span{color:var(--muted);font-size:.92rem}
+.resume button:focus-visible{outline-color:var(--brass)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--muted);font-size:.85rem}
+.qstem{font-size:1.05rem;font-weight:600}
+.qimg{display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff;margin:0 auto}
+.opts{display:grid;gap:8px}
+.optwrap{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:1rem;min-height:44px}
+.opt:hover{border-color:var(--drape)}
+.opt .l{font-family:var(--mono);font-weight:600;color:var(--brass);min-width:1.3em}
+.opt .m{margin-left:auto;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:.8rem;white-space:nowrap}
+.opt.sel{border-color:var(--drape);background:var(--drape-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.alt{border-color:var(--brass);background:var(--brass-soft)}
+.opt.dim{opacity:.92}
+.opt.ok .m{color:var(--ok)} .opt.bad .m{color:var(--bad)} .opt.alt .m{color:var(--brass)}
+.expl{margin:0 0 0 12px;padding:8px 12px;border-left:3px solid var(--line);color:var(--ink);font-size:.95rem;background:var(--bg);border-radius:0 6px 6px 0}
+.expl.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.expl.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.expl b{font-family:var(--mono);color:var(--muted);margin-right:6px}
+.flag{border:1px solid var(--brass);background:var(--brass-soft);color:var(--ink);border-radius:6px;padding:8px 12px;font-size:.92rem}
+.flag.red{border-color:var(--bad);background:var(--bad-soft)}
+.verdict{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pager .pl{font-family:var(--mono);color:var(--on-page-muted)}
+.cards{display:grid;gap:14px}
+.examgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.examcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
+.examcard .big{font-family:var(--display);font-size:1.45rem;font-weight:700}
+.examcard .meta{font-size:.88rem;color:var(--muted)}
+.examcard .best{font-family:var(--mono);font-size:.82rem;color:var(--brass)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.revealbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid var(--brass);background:var(--brass-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.revealbar .btn{min-height:38px;padding:6px 12px}
+.settings{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0}
+.runtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.stno{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1}
+.stno small{font-size:1.05rem;color:var(--on-page-muted);font-weight:600}
+.clock{margin-left:auto;font-family:var(--mono);font-weight:600;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.clock.warn{color:#ff9a90}
+.bar{height:6px;background:var(--page-line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--pink-light)}
+.runlay{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.pal button{border:1px solid var(--line);background:var(--bg);border-radius:6px;min-height:40px;cursor:pointer;font-family:var(--mono);font-size:.85rem}
+.pal button.done{background:var(--drape-soft);border-color:var(--drape)}
+.pal button.now{background:var(--brass);border-color:var(--brass);color:#fff}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px}
+.score div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.score b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1}
+.score div>span{font-size:.85rem;color:var(--muted)}
+.score b span{font:inherit;color:inherit}
+.tbl{border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--paper)}
+.tr{display:grid;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);min-width:640px}
+.tr:last-child{border-bottom:0}
+.tr.h{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:var(--muted);font-weight:600;background:var(--bg)}
+.tr .num{font-family:var(--mono);text-align:right;font-size:.9rem}
+.tr .z{color:var(--line)}
+.hbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--drape)}
+.subrow{display:grid;grid-template-columns:minmax(140px,1.2fr) 70px minmax(80px,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.confirm{border:1px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.fcmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--on-page-muted);font-size:.92rem}
+.fcmeta .pos{font-family:var(--mono);color:var(--on-page)}
+.fcmeta .tag{background:rgba(255,255,255,.14);color:var(--on-page)}
+.fcmeta .tag.nb{background:var(--pink-light);color:#2a1048}
+.fcmeta .tag.k{background:var(--ok-soft);color:var(--ok)}
+.fcmeta .tag.l{background:var(--drape-soft);color:var(--drape)}
+.fcbtn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.fcwrap{display:block;position:relative;perspective:1500px}
+@supports (overflow:clip){.fcbtn{overflow-x:clip}}
+.swhint{position:absolute;top:14px;z-index:3;padding:6px 14px;border-radius:999px;border:2px solid;font-weight:700;font-size:.95rem;opacity:0;pointer-events:none}
+.swhint.r{left:14px;background:var(--ok);border-color:var(--ok);color:#fff}
+.swhint.l{right:14px;background:var(--drape-soft);border-color:var(--drape);color:var(--drape)}
+.swhint.f{left:50%;margin-left:-34px;background:var(--paper);border-color:var(--line);color:var(--ink)}
+.fcbtn:focus-visible{outline:3px solid var(--pink-light);outline-offset:4px;border-radius:14px}
+.fcard{display:grid;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.fcard.flip{transform:rotateY(180deg)}
+.fcard.quick{transition:none}
+.fcface{grid-area:1/1;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:270px;padding:28px 26px;border-radius:14px;border:1px solid var(--line);background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(10,2,24,.35)}
+.fcface.back{transform:rotateY(180deg);background:var(--brass-soft);border-color:var(--brass)}
+.fcface .eyebrow{color:var(--drape)}
+.fcface.back .eyebrow{color:var(--brass)}
+.fcq{display:block;font-family:var(--display);font-weight:700;font-size:1.8rem;line-height:1.2;text-wrap:balance}
+.fcline{display:block;font-size:1.1rem;line-height:1.5}
+.fcline+.fcline{margin-top:10px}
+.fchint{display:block;color:var(--muted);font-size:.88rem}
+.fcactions{justify-content:center}
+.fcrate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcrate .btn{min-height:50px;font-size:1rem}
+.btn.again{background:var(--drape-soft);border-color:var(--drape);color:var(--drape)}
+.btn.got{background:var(--ok);border-color:var(--ok);color:#fff}
+.fcsum{font-family:var(--mono);font-size:.82rem;color:var(--on-page-muted);text-align:center;max-width:none}
+.lvpill{margin-left:auto;display:inline-flex;align-items:center;border:1px solid var(--page-line);background:rgba(255,255,255,.08);color:var(--on-page);border-radius:999px;padding:6px 14px;font:600 .85rem var(--body);cursor:pointer;min-height:36px}
+.lvpill:hover{border-color:var(--pink-light)}
+.lvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch;margin-bottom:14px}
+.lvhero{display:grid;gap:8px;align-content:start}
+.lvtitle{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1.05;color:var(--drape)}
+.lvxp{font-family:var(--mono);color:var(--muted)}
+.lvxp b{font-size:1.4rem;color:var(--ink)}
+.hbar.thick{height:12px;border-radius:6px}
+.lvgrid .score{align-content:start}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
+.badge{display:flex;gap:12px;align-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.badge .bmark{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.1rem;background:var(--drape);color:#fff}
+.badge.lock .bmark{background:var(--line);color:var(--muted)}
+.badge b{display:block}
+.badge .d{display:block;font-size:.88rem;color:var(--muted)}
+.badge em{font-style:normal;font-family:var(--mono);font-size:.78rem;color:var(--brass)}
+.pts{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.95rem}
+.trow.cur{border-color:var(--drape);background:var(--drape-soft);font-weight:600}
+.sharebox{width:100%;margin:0;font:600 .92rem/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--paper);color:var(--ink);border:1px solid var(--drape);border-left:6px solid var(--drape);border-radius:8px;padding:12px 16px;box-shadow:0 10px 30px rgba(10,2,24,.45);max-width:min(440px,calc(100vw - 32px));font-weight:600}
+@media (max-width:820px){.lvgrid{grid-template-columns:1fr}.lvtitle{font-size:2rem}.lvpill{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.fcard{transition:none}}
+@media (max-width:820px){.fcstudy .slist{max-height:232px;overflow-y:auto}.fcface{padding:22px 18px;min-height:240px}.fcq{font-size:1.45rem}.fcline{font-size:1.03rem}}
+@media (max-width:820px){.study{grid-template-columns:1fr}.runlay{grid-template-columns:1fr}.clock{margin-left:0}}
+</style>
+</helmet>
+<div class="app">
+<header class="top"><div class="topin">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4.5" rx="1.5"/><rect x="7" y="9.5" width="10" height="5" rx="1.5"/><rect x="6" y="17" width="12" height="4.5" rx="1.5"/></svg>Locomotor System · Course 2.1</div>
+  <nav class="tabs" aria-label="Sections">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button aria-selected="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+  </nav>
+  <sc-if value="{{showPill}}"><button class="lvpill" onClick="{{goLevel}}" aria-label="Open my level">{{lvPill}}</button></sc-if>
+</div></header>
+<main class="wrap">
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><section class="view"><p class="lede">Loading questions…</p></section></sc-if>
+<sc-if value="{{failed}}" hint-placeholder-val="{{false}}"><section class="view"><div class="flag red">Could not load the question data. Please refresh the page.</div></section></sc-if>
+
+<sc-if value="{{isCourses}}" hint-placeholder-val="{{true}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Study course by course</div><h1>Courses</h1><p class="lede">{{courseLede}}</p></div></div>
+  <div class="study">
+    <div class="slist">
+      <sc-for list="{{courses}}" as="c" hint-placeholder-count="6"><button aria-current="{{c.cur}}" onClick="{{c.go}}"><span>{{c.name}}</span><span class="n">{{c.cnt}}</span></button></sc-for>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div><h2>{{curName}}</h2><p class="lede">{{curMeta}}</p></div>
+      <div class="chips" role="group" aria-label="Course sections">
+        <sc-for list="{{csubs}}" as="s" hint-placeholder-count="3"><button class="chip" aria-pressed="{{s.on}}" onClick="{{s.go}}">{{s.label}}</button></sc-for>
+      </div>
+
+      <sc-if value="{{showNotes}}">
+        <sc-if value="{{hasFc}}"><div class="actions"><button class="btn primary" onClick="{{goFc}}">{{fcBtnLabel}}</button></div></sc-if>
+        <p class="lede" style="margin:0">Tap or click any figure to enlarge it. “Diagram” figures were drawn for this site from the lecture content; “Lecture slide” pictures come from your own slides.</p>
+        <div class="notegrid">
+          <sc-for list="{{notes}}" as="n" hint-placeholder-count="2">
+            <div class="panel note {{n.wide}}"><h3>{{n.h}}</h3><ul><sc-for list="{{n.pts}}" as="p"><li>{{p}}</li></sc-for></ul>
+              <sc-if value="{{n.hasFigs}}"><div class="figs">
+                <sc-for list="{{n.figs}}" as="f"><figure class="fig"><button class="figbtn" onClick="{{f.open}}" aria-label="{{f.label}}"><img src="{{f.src}}" alt="{{f.alt}}" loading="lazy"><span class="zoomhint">Enlarge</span></button><figcaption><span class="figkind {{f.kcls}}">{{f.kind}}</span>{{f.cap}}</figcaption></figure></sc-for>
+              </div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{noNotes}}"><div class="panel"><p class="lede">No summary notes have been added for this course yet; use the “Frequent topics” and “Questions” tabs.</p></div></sc-if>
+      </sc-if>
+
+      <sc-if value="{{showTopics}}">
+        <div class="panel"><p class="lede" style="margin:0 0 10px">Topics asked in past exams for this course, ordered by number of questions. The number is how many past-exam questions covered that topic.</p>
+        <div class="toprow"><sc-for list="{{topics}}" as="t" hint-placeholder-count="6"><div class="trow"><span>{{t.t}}</span><span class="c">{{t.n}}</span></div></sc-for></div></div>
+      </sc-if>
+
+      <sc-if value="{{showQs}}">
+        <sc-if value="{{rs.show}}">
+          <div class="resume"><div class="rtxt"><b>{{rs.title}}</b><span>{{rs.sub}}</span></div><sc-if value="{{rs.canGo}}"><div class="actions"><button class="btn primary" onClick="{{rs.go}}">{{rs.goLabel}}</button></div></sc-if></div>
+        </sc-if>
+        <div class="chips" role="group" aria-label="Question filter">
+          <sc-for list="{{filts}}" as="f" hint-placeholder-count="5"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for>
+          <button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button>
+          <sc-if value="{{rs.show}}"><button class="chip" onClick="{{rs.ask}}">Start over</button></sc-if>
+        </div>
+        <sc-if value="{{rs.conf}}"><div class="confirm"><span>{{rs.confMsg}}</span><button class="btn primary" onClick="{{rs.doIt}}">Yes, start over</button><button class="btn" onClick="{{rs.cancel}}">Cancel</button></div></sc-if>
+        <div class="cards">
+          <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<article class="qcard" id="qc-{{c.qid}}">
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
+  <p class="qstem">{{c.stem}}</p>
+  <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+  <sc-if value="{{c.hasImg}}"><img class="qimg" src="{{c.img}}" alt="Question image"></sc-if>
+  <div class="opts">
+    <sc-for list="{{c.opts}}" as="o">
+      <div class="optwrap">
+        <button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span class="l">{{o.l}}</span><span>{{o.text}}</span><span class="m">{{o.mark}}</span></button>
+        <sc-if value="{{o.showExpl}}"><div class="expl {{o.ecls}}"><b>{{o.l}}</b>{{o.expl}}</div></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
+  <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
+  <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
+  <sc-if value="{{c.canHide}}"><div class="actions"><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+</article>
+</sc-for>
+
+        </div>
+        <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
+        <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+
+      </sc-if>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCards}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Active recall</div><h1>Flashcards</h1><p class="lede">{{fcLede}}</p></div></div>
+  <div class="study fcstudy">
+    <div class="slist">
+      <sc-for list="{{fcCourses}}" as="c" hint-placeholder-count="6"><button aria-current="{{c.cur}}" onClick="{{c.go}}"><span>{{c.name}}</span><span class="n">{{c.cnt}}</span></button></sc-for>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div><h2>{{fcName}}</h2><p class="lede">{{fcMeta}}</p></div>
+      <div class="chips" role="group" aria-label="Card source">
+        <sc-for list="{{fcSrcs}}" as="s" hint-placeholder-count="3"><button class="chip" aria-pressed="{{s.on}}" onClick="{{s.go}}">{{s.label}}</button></sc-for>
+      </div>
+      <div class="chips" role="group" aria-label="Card status">
+        <sc-for list="{{fcSts}}" as="s" hint-placeholder-count="3"><button class="chip" aria-pressed="{{s.on}}" onClick="{{s.go}}">{{s.label}}</button></sc-for>
+        <button class="chip" aria-pressed="{{fcShufOn}}" onClick="{{fcToggleShuf}}">Shuffle: {{fcShufLabel}}</button>
+        <sc-if value="{{fcShufB}}"><button class="chip" onClick="{{fcReshuf}}">Shuffle again</button></sc-if>
+      </div>
+
+      <sc-if value="{{fc.hasCard}}">
+        <div class="fcmeta"><span class="pos">Card {{fc.pos}}</span><span class="tag {{fc.srcCls}}">{{fc.srcLabel}}</span><span>{{fc.subj}} · {{fc.topic}}</span><sc-if value="{{fc.hasStat}}"><span class="tag {{fc.statCls}}">{{fc.stat}}</span></sc-if></div>
+        <div class="bar" style="margin:0"><i style="width: {{fc.pct}}"></i></div>
+        <button class="fcbtn" onClick="{{fc.tap}}" onPointerDown="{{fc.down}}" onPointerMove="{{fc.move}}" onPointerUp="{{fc.up}}" onPointerCancel="{{fc.cancel}}">
+          <span class="fcwrap">
+            <span class="fcard {{fc.flipCls}} {{fc.animCls}}">
+              <span class="fcface" aria-hidden="{{fc.frontHid}}"><span class="eyebrow">Question</span><span class="fcq">{{fc.q}}</span><span class="fchint">Tap the card to see the answer · swipe it to skip</span></span>
+              <span class="fcface back" aria-hidden="{{fc.backHid}}"><span class="eyebrow">Answer</span><sc-for list="{{fc.lines}}" as="l"><span class="fcline">{{l}}</span></sc-for><span class="fchint">Swipe right: Got it · swipe left: Again</span></span>
+            </span>
+            <span class="swhint r" aria-hidden="true">Got it</span><span class="swhint l" aria-hidden="true">Again</span><span class="swhint f" aria-hidden="true">Skip</span>
+          </span>
+        </button>
+        <div class="actions fcactions"><button class="btn" disabled="{{fc.prevDis}}" onClick="{{fc.prev}}">Previous</button><button class="btn primary" onClick="{{fc.flip}}">{{fc.flipBtn}}</button><button class="btn" onClick="{{fc.next}}">Skip</button></div>
+        <div class="fcrate"><button class="btn again" disabled="{{fc.rateDis}}" onClick="{{fc.again}}">Again</button><button class="btn got" disabled="{{fc.rateDis}}" onClick="{{fc.got}}">Got it</button></div>
+        <p class="lede fcsum">Swipe the card: on the question side it skips to the next card; on the answer side right = Got it, left = Again. Keys: ← previous · → next · 1 = Again · 2 = Got it · 3 = show answer / question. Your marks are remembered on this device.</p>
+      </sc-if>
+
+      <sc-if value="{{fc.done}}">
+        <div class="panel" style="display:grid;gap:10px;max-width:640px"><div class="eyebrow">Round finished</div><h3>{{fc.doneTitle}}</h3><p class="lede">{{fc.doneNote}}</p>
+          <div class="actions"><sc-if value="{{fc.hasMissed}}"><button class="btn primary" onClick="{{fc.reviewMissed}}">{{fc.missedLabel}}</button></sc-if><button class="btn" onClick="{{fc.restart}}">Restart this deck</button><button class="btn" onClick="{{fc.backLast}}">Back to the last card</button></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{fc.empty}}"><div class="panel"><p class="lede">{{fc.emptyMsg}}</p></div></sc-if>
+
+      <sc-if value="{{fcCanReset}}"><div class="settings" style="margin:0"><span>{{fcResetNote}}</span><button class="btn" onClick="{{fcAskReset}}">Reset progress</button></div></sc-if>
+      <sc-if value="{{fcConf}}"><div class="confirm"><span>{{fcConfMsg}}</span><button class="btn primary" onClick="{{fcDoReset}}">Yes, reset</button><button class="btn" onClick="{{fcCancelReset}}">Cancel</button></div></sc-if>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLevel}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Your progress</div><h1>My level</h1><p class="lede">Earn points by answering questions correctly, finishing exams and learning flashcards. Your level, streak and badges are stored on this device only.</p></div></div>
+  <div class="lvgrid">
+    <div class="panel lvhero">
+      <div class="eyebrow">Level {{me.level}}</div>
+      <div class="lvtitle">{{me.title}}</div>
+      <div class="lvxp"><b>{{me.xp}}</b> XP</div>
+      <div class="hbar thick"><i style="width: {{me.pct}}"></i></div>
+      <p class="lede">{{me.next}}</p>
+    </div>
+    <div class="score">
+      <div><b>{{me.streak}}</b><span>Day streak</span></div>
+      <div><b>{{me.best}}</b><span>Best streak</span></div>
+      <div><b>{{me.correct}}</b><span>Questions correct</span></div>
+      <div><b>{{me.fk}}</b><span>Flashcards known</span></div>
+      <div><b>{{me.exams}}</b><span>Exams finished</span></div>
+      <div><b>{{me.bestScore}}</b><span>Best exam score</span></div>
+    </div>
+  </div>
+  <p class="lede" style="margin:0 0 14px">{{me.streakNote}}</p>
+
+  <h2 style="margin-bottom:4px">Badges</h2>
+  <p class="lede" style="margin:0 0 10px">{{me.badgeLine}}</p>
+  <div class="badges">
+    <sc-for list="{{me.badges}}" as="b" hint-placeholder-count="6"><div class="badge {{b.cls}}"><span class="bmark">{{b.mark}}</span><div><b>{{b.name}}</b><span class="d">{{b.desc}}</span><em>{{b.state}}</em></div></div></sc-for>
+  </div>
+
+  <div class="lvgrid" style="margin-top:18px">
+    <div class="panel" style="display:grid;gap:10px;align-content:start">
+      <h3>Share my stats</h3>
+      <p class="lede" style="margin:0">Copy this card and paste it into your class group chat to compare with your friends.</p>
+      <pre class="sharebox" tabindex="0" aria-label="Stats card">{{me.share}}</pre>
+      <div class="actions"><button class="btn primary" onClick="{{me.copy}}">Copy stats card</button></div>
+      <sc-if value="{{me.hasShareMsg}}"><p class="lede" style="margin:0">{{me.shareMsg}}</p></sc-if>
+    </div>
+    <div class="panel" style="display:grid;gap:8px;align-content:start">
+      <h3>How points work</h3>
+      <ul class="pts">
+        <li>Each question you answer correctly: 10 XP (15 for hard practice questions). Every question counts once.</li>
+        <li>Exams and mocks: 5 XP for each correct answer in your best attempt, plus a 100 XP bonus for 80% or more.</li>
+        <li>Flashcards: 3 XP the first time you mark a card “Got it”.</li>
+        <li>Streak: study on consecutive days by answering a question, finishing an exam or rating a flashcard.</li>
+        <li>Questions you reveal with “Show the answer” before picking an option do not earn XP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin:18px 0 8px">Levels</h2>
+  <div class="toprow">
+    <sc-for list="{{me.levels}}" as="l" hint-placeholder-count="10"><div class="trow {{l.cls}}"><span>Lv {{l.n}} · {{l.name}}</span><span class="c">{{l.need}}</span></div></sc-for>
+  </div>
+
+  <div class="settings" style="margin-top:18px"><span>Reset your level, streak and badges on this device.</span><button class="btn" onClick="{{me.askReset}}">Reset level</button></div>
+  <sc-if value="{{me.confirm}}"><div class="confirm"><span>This clears your XP, streak and badges. Your answers, mock results and flashcard marks stay. Continue?</span><button class="btn primary" onClick="{{me.doReset}}">Yes, reset</button><button class="btn" onClick="{{me.cancelReset}}">Cancel</button></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isMocks}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Mock exams</div><h1>Mock exams</h1><p class="lede">Mocks 1–3 use new questions written from your course slides, built to follow the course distribution of the past exams. Mocks 4 and 5 are new questions written in the style of the 2017–2023 midterms and finals, following the same course weights. Every option is explained, and each mock is timed at one minute per question.</p></div></div>
+  <div class="examgrid">
+    <sc-for list="{{mocks}}" as="m" hint-placeholder-count="3">
+      <div class="examcard">
+        <div class="eyebrow">{{m.kind}}</div>
+        <div class="big">{{m.title}}</div>
+        <div class="meta">{{m.desc}}</div>
+        <div class="meta">{{m.comp}}</div>
+        <div class="meta"><b>{{m.time}}</b></div>
+        <div class="best">{{m.best}}</div>
+        <div class="actions"><button class="btn primary" onClick="{{m.start}}">Take as exam</button><button class="btn" onClick="{{m.browse}}">Review questions</button></div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isExams}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Past questions</div><h1>Past exams</h1><p class="lede">The exams from the PDFs you provided, with an explanation for every option of every question. The older exams from your scanned notebook (2017 final, 2018 midterm, makeup and final, 2019 midterm, 2020 final and resit, 2021–2023 midterms and finals) are in each course's question list under "2017–23 exams". These are real exam questions, so they are not used in the mocks; Mocks 4 and 5 contain new questions inspired by them.</p></div></div>
+  <div class="examgrid">
+    <sc-for list="{{exams}}" as="m" hint-placeholder-count="4">
+      <div class="examcard">
+        <div class="eyebrow">{{m.date}}</div>
+        <div class="big">{{m.title}}</div>
+        <div class="meta">{{m.desc}}</div>
+        <div class="best">{{m.best}}</div>
+        <div class="actions"><button class="btn primary" onClick="{{m.start}}">Take as exam</button><button class="btn" onClick="{{m.browse}}">Review questions</button></div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isDist}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Analysis</div><h1>Question distribution</h1><p class="lede">{{distLede}}</p></div></div>
+  <div class="tbl"><div class="tr h" style="grid-template-columns: {{dGrid}}"><span>Course</span><sc-for list="{{dHead}}" as="h"><span class="num">{{h}}</span></sc-for><span class="num">Total</span><span class="num">Share</span><span>Weight</span></div>
+    <sc-for list="{{dRows}}" as="r" hint-placeholder-count="8"><div class="tr" style="grid-template-columns: {{dGrid}}"><span>{{r.name}}</span><sc-for list="{{r.cells}}" as="x"><span class="num {{x.cls}}">{{x.v}}</span></sc-for><span class="num">{{r.total}}</span><span class="num">{{r.share}}</span><span class="hbar"><i style="width: {{r.w}}"></i></span></div></sc-for>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Mock exam composition</h3><div class="cards" style="margin-top:8px"><sc-for list="{{mockComps}}" as="m"><div><b>{{m.title}}</b><p class="lede">{{m.comp}}</p></div></sc-for></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isPre}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="panel" style="display:grid;gap:12px;max-width:760px">
+    <div class="eyebrow">Start exam</div>
+    <h1>{{pre.title}}</h1>
+    <p class="lede">{{pre.desc}}</p>
+    <p>{{pre.n}} questions. You may skip any question; when you finish, the explanation of every option is shown.</p>
+    <sc-if value="{{pre.fixedTimer}}"><div class="settings"><span class="chip" aria-pressed="true">Time limit: {{pre.mins}} minutes</span><span class="meta">The clock starts when you press Start exam. The exam is submitted automatically when time runs out.</span></div></sc-if>
+    <sc-if value="{{pre.optTimer}}"><div class="settings"><button class="chip" aria-pressed="{{timerOn}}" onClick="{{toggleTimer}}">Time limit: {{timerLabel}}</button><span class="meta">{{pre.timeNote}}</span></div></sc-if>
+    <div class="actions"><button class="btn primary" onClick="{{pre.go}}">Start exam</button><button class="btn" onClick="{{cancelPre}}">Cancel</button></div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isBrowse}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Study mode</div><h1>{{browse.title}}</h1><p class="lede">{{browse.desc}}</p></div><button class="btn" onClick="{{browse.back}}">Go back</button></div>
+  <div class="chips" role="group" aria-label="Explanation setting" style="margin-bottom:12px"><button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button></div>
+  <div class="cards">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<article class="qcard" id="qc-{{c.qid}}">
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
+  <p class="qstem">{{c.stem}}</p>
+  <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+  <sc-if value="{{c.hasImg}}"><img class="qimg" src="{{c.img}}" alt="Question image"></sc-if>
+  <div class="opts">
+    <sc-for list="{{c.opts}}" as="o">
+      <div class="optwrap">
+        <button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span class="l">{{o.l}}</span><span>{{o.text}}</span><span class="m">{{o.mark}}</span></button>
+        <sc-if value="{{o.showExpl}}"><div class="expl {{o.ecls}}"><b>{{o.l}}</b>{{o.expl}}</div></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
+  <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
+  <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
+  <sc-if value="{{c.canHide}}"><div class="actions"><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+</article>
+</sc-for>
+
+  </div>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+
+</section>
+</sc-if>
+
+<sc-if value="{{isRun}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="runtop"><div class="stno">{{run.title}} <small>Question {{run.cur}} / {{run.total}}</small></div><sc-if value="{{run.showClock}}"><div class="clock {{run.clockCls}}" role="timer">{{run.clock}}</div></sc-if></div>
+  <div class="bar"><i style="width: {{run.pct}}"></i></div>
+  <div class="runlay">
+    <div style="display:grid;gap:12px;min-width:0">
+      <div class="cards">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<article class="qcard" id="qc-{{c.qid}}">
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
+  <p class="qstem">{{c.stem}}</p>
+  <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+  <sc-if value="{{c.hasImg}}"><img class="qimg" src="{{c.img}}" alt="Question image"></sc-if>
+  <div class="opts">
+    <sc-for list="{{c.opts}}" as="o">
+      <div class="optwrap">
+        <button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span class="l">{{o.l}}</span><span>{{o.text}}</span><span class="m">{{o.mark}}</span></button>
+        <sc-if value="{{o.showExpl}}"><div class="expl {{o.ecls}}"><b>{{o.l}}</b>{{o.expl}}</div></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
+  <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
+  <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
+  <sc-if value="{{c.canHide}}"><div class="actions"><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+</article>
+</sc-for>
+
+      </div>
+      <div class="actions"><button class="btn" disabled="{{run.firstDis}}" onClick="{{run.prev}}">Previous</button><button class="btn" disabled="{{run.lastDis}}" onClick="{{run.next}}">Next</button><button class="btn brass" onClick="{{run.ask}}">Finish exam</button><button class="btn" onClick="{{run.quit}}">Exit without saving</button></div>
+      <sc-if value="{{run.confirm}}"><div class="confirm"><span>{{run.blankMsg}}</span><button class="btn primary" onClick="{{run.finish}}">Yes, finish</button><button class="btn" onClick="{{run.cancel}}">Keep going</button></div></sc-if>
+    </div>
+    <aside class="panel"><h3 style="margin-bottom:8px">Question navigator</h3><div class="pal"><sc-for list="{{pal}}" as="p"><button class="{{p.cls}}" onClick="{{p.go}}" aria-label="Question {{p.n}}">{{p.n}}</button></sc-for></div><p class="lede" style="margin-top:10px;font-size:.88rem">Filled boxes are answered questions.</p></aside>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{isResult}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Exam result</div><h1>{{res.title}}</h1><p class="lede">{{res.note}}</p></div><div class="actions"><button class="btn primary" onClick="{{res.again}}">Retake</button><button class="btn" onClick="{{res.close}}">Close</button></div></div>
+  <div class="score"><div><b>{{res.pct}}%</b><span>Score</span></div><div><b>{{res.ok}}</b><span>Correct</span></div><div><b>{{res.bad}}</b><span>Wrong</span></div><div><b>{{res.blank}}</b><span>Blank</span></div><div><b>{{res.time}}</b><span>Time</span></div></div>
+  <div class="panel" style="margin:14px 0"><h3 style="margin-bottom:6px">By course</h3>
+    <sc-for list="{{res.subs}}" as="s"><div class="subrow"><span>{{s.name}}</span><span class="num" style="font-family:var(--mono)">{{s.txt}}</span><span class="hbar"><i style="width: {{s.w}}"></i></span></div></sc-for>
+  </div>
+  <div class="chips" role="group" aria-label="Review filter" style="margin-bottom:12px"><sc-for list="{{rfs}}" as="f"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for><button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button></div>
+  <div class="cards">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<article class="qcard" id="qc-{{c.qid}}">
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
+  <p class="qstem">{{c.stem}}</p>
+  <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+  <sc-if value="{{c.hasImg}}"><img class="qimg" src="{{c.img}}" alt="Question image"></sc-if>
+  <div class="opts">
+    <sc-for list="{{c.opts}}" as="o">
+      <div class="optwrap">
+        <button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span class="l">{{o.l}}</span><span>{{o.text}}</span><span class="m">{{o.mark}}</span></button>
+        <sc-if value="{{o.showExpl}}"><div class="expl {{o.ecls}}"><b>{{o.l}}</b>{{o.expl}}</div></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
+  <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
+  <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
+  <sc-if value="{{c.canHide}}"><div class="actions"><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
+</article>
+</sc-for>
+
+  </div>
+  <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+
+</section>
+</sc-if>
+
+</main>
+<sc-if value="{{toastOn}}"><div class="toast" role="status" aria-live="polite">{{toastMsg}}</div></sc-if>
+<sc-if value="{{zoomOn}}"><div class="zoomback" onClick="{{zoom.close}}" role="dialog" aria-label="Enlarged figure">
+  <div class="zoomtop"><button class="btn primary" onClick="{{zoom.close}}">Close</button></div>
+  <div class="zoomimg"><img src="{{zoom.src}}" alt="{{zoom.alt}}"></div>
+  <div class="zoomcap">{{zoom.cap}}</div>
+</div></sc-if>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{}'>
+const DATA_URL = '/study-files/data.json';
+const SUBJ = [
+  {c:'anat',n:'Anatomy'},{c:'phys',n:'Physiology'},{c:'path',n:'Pathology'},{c:'ortho',n:'Orthopaedics and Traumatology'},
+  {c:'biochem',n:'Biochemistry'},{c:'pharm',n:'Pharmacology'},{c:'hist',n:'Histology and Embryology'},
+  {c:'pmr',n:'Physical Medicine and Rehabilitation'},{c:'im',n:'Internal Medicine'},{c:'peds',n:'Paediatrics'},
+  {c:'rad',n:'Radiology'},{c:'inf',n:'Infectious Diseases'},{c:'nuc',n:'Nuclear Medicine'},
+  {c:'biomech',n:'Biomechanics'},{c:'ph',n:'Public Health and Occupational Health'}
+];
+const SN = {}; SUBJ.forEach(function(s){ SN[s.c] = s.n; });
+const LET = ['A','B','C','D','E'];
+const PS = 8;
+const LEVELS = [[0,'Freshman'],[150,'Intern'],[400,'Junior Resident'],[800,'Resident'],[1400,'Senior Resident'],[2200,'Fellow'],[3200,'Specialist'],[4500,'Consultant'],[6500,'Associate Professor'],[9000,'Professor']];
+const BADGES = [
+  {id:'first',mark:'1',name:'First answer',desc:'Answer one question correctly.',v:function(s){return s.correct;},t:1},
+  {id:'q100',mark:'100',name:'100 correct',desc:'Answer 100 different questions correctly.',v:function(s){return s.correct;},t:100},
+  {id:'q500',mark:'500',name:'500 correct',desc:'Answer 500 different questions correctly.',v:function(s){return s.correct;},t:500},
+  {id:'f25',mark:'25',name:'Card collector',desc:'Mark 25 flashcards as “Got it”.',v:function(s){return s.fk;},t:25},
+  {id:'f150',mark:'150',name:'Card master',desc:'Mark 150 flashcards as “Got it”.',v:function(s){return s.fk;},t:150},
+  {id:'e1',mark:'E1',name:'Exam taker',desc:'Finish an exam or a mock exam.',v:function(s){return s.exams;},t:1},
+  {id:'e80',mark:'80%',name:'High scorer',desc:'Score 80% or more in an exam or mock.',v:function(s){return s.bestPct;},t:80},
+  {id:'e100',mark:'100%',name:'Perfect score',desc:'Score 100% in an exam or mock.',v:function(s){return s.bestPct;},t:100},
+  {id:'s3',mark:'3d',name:'3-day streak',desc:'Study on 3 days in a row.',v:function(s){return s.bestStreak;},t:3},
+  {id:'s7',mark:'7d',name:'7-day streak',desc:'Study on 7 days in a row.',v:function(s){return s.bestStreak;},t:7},
+  {id:'s30',mark:'30d',name:'30-day streak',desc:'Study on 30 days in a row.',v:function(s){return s.bestStreak;},t:30},
+  {id:'all',mark:'10',name:'All-rounder',desc:'Answer 5 or more questions correctly in 10 different courses.',v:function(s){return s.courses5;},t:10}
+];
+function localDay(){ return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000); }
+function fmt(n){ try{ return Number(n).toLocaleString('en-US'); }catch(e){ return String(n); } }
+let DATA = null, QS = [], BYID = {}, BYS = {}, RUNS = {}, CARDS = [];
+function initData(d){
+  DATA = d; QS = []; BYID = {}; BYS = {}; RUNS = {};
+  var order = {}; SUBJ.forEach(function(s,i){ order[s.c]=i; });
+  CARDS = (d.cards || []).slice().sort(function(a,b){ return (order[a.s]||0)-(order[b.s]||0); });
+  SUBJ.forEach(function(s){ BYS[s.c]=[]; });
+  DATA.exams.forEach(function(e){ e.qs.forEach(function(q){ q.src='past'; q.ex=e; QS.push(q); }); });
+  (DATA.bank || []).forEach(function(q){ q.src='bank'; QS.push(q); });
+  QS.forEach(function(q){ BYID[q.id]=q; if(BYS[q.s] && !q.dup) BYS[q.s].push(q); });
+  DATA.exams.forEach(function(e){ RUNS[e.id]={id:e.id,title:e.title,desc:e.kind,date:e.date,qs:e.qs,kind:'past'}; });
+  (DATA.mocks || []).forEach(function(m){ RUNS[m.id]={id:m.id,title:m.title,desc:m.desc,date:'',qs:m.qids.map(function(i){return BYID[i];}).filter(Boolean),kind:'mock'}; });
+}
+function figSrc(f){ if(f.t==='svg'){ if(!f._u) f._u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.d); return f._u; } return f.u; }
+function isOk(q,i){ return q.k>=0 && (i===q.k || (q.off!==undefined && i===q.off)); }
+function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function clock(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function compStr(qs){ var c={}; qs.forEach(function(q){ c[q.s]=(c[q.s]||0)+1; }); return Object.keys(c).sort(function(a,b){return c[b]-c[a];}).map(function(k){return (SN[k]||k)+' '+c[k];}).join(' · '); }
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    var st = this.readStore();
+    this.state = Object.assign({loaded:false,failed:false,tab:'courses',subj:'anat',csub:null,filt:'all',page:0,browse:null,pre:null,timerOn:true,run:null,now:Date.now(),rf:'all',zoom:null,pr:{},best:{},wrong:{},rv:{},fc:{},xp:{q:{},e:{},f:{},d:[],s:0},toast:'',shareMsg:'',xpConf:false,qConf:false,hx:0,xo:{},fcSubj:'all',fcSrc:'all',fcSt:'all',fcShuf:false,fcSeed:1,fcRound:null,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}, st);
+    this._m = {};
+  }
+  readStore(){
+    var out={};
+    try{ var s=localStorage.getItem('lokomotor-sb.v1'); if(s){ var o=JSON.parse(s); out={pr:o.pr||{},best:o.best||{},wrong:o.wrong||{},fc:o.fc||{},hx:o.hx?1:0}; } }catch(e){}
+    try{ var x=localStorage.getItem('lokomotor-xp.v1'); if(x){ var p=JSON.parse(x); out.xp={q:p.q||{},e:p.e||{},f:p.f||{},d:Array.isArray(p.d)?p.d:[],s:p.s?1:0}; } }catch(e){}
+    return out;
+  }
+  saveStore(){
+    try{ localStorage.setItem('lokomotor-sb.v1', JSON.stringify({pr:this.state.pr,best:this.state.best,wrong:this.state.wrong,fc:this.state.fc,hx:this.state.hx?1:0})); }catch(e){}
+    try{ localStorage.setItem('lokomotor-xp.v1', JSON.stringify(this.state.xp)); }catch(e){}
+  }
+  componentDidMount(){
+    var self=this;
+    fetch(DATA_URL).then(function(r){ return r.json(); }).then(function(d){ initData(d); self.setState({loaded:true},function(){ self.xpBackfill(); }); }).catch(function(){ self.setState({failed:true}); });
+    this._k = function(e){ if(e.key==='Escape' && self.state.zoom){ self.setState({zoom:null}); return; } self.fcKey(e); };
+    try{ document.addEventListener('keydown',this._k); }catch(e){}
+    this._t = setInterval(function(){
+      var r=self.state.run;
+      if(r && !r.done && r.limit>0){
+        if((Date.now()-r.t0)/1000>=r.limit){ self.finish(); } else { self.setState({now:Date.now()}); }
+      }
+    },1000);
+  }
+  componentWillUnmount(){ if(this._t) clearInterval(this._t); if(this._tt) clearTimeout(this._tt); if(this._swT) clearTimeout(this._swT); try{ document.removeEventListener('keydown',this._k); }catch(e){} }
+  top(){ try{ setTimeout(function(){ window.scrollTo(0,0); },0); }catch(e){} }
+  fcDeck(S){
+    var list=CARDS.filter(function(c){
+      if(S.fcSubj!=='all' && c.s!==S.fcSubj) return false;
+      if(S.fcSrc!=='all' && c.src!==S.fcSrc) return false;
+      var k=S.fc[c.id]===1;
+      if(S.fcSt==='todo' && k) return false;
+      if(S.fcSt==='known' && !k) return false;
+      return true;
+    });
+    if(S.fcShuf){ list=list.map(function(c){ return {c:c,h:hash(c.id+':'+S.fcSeed)}; }).sort(function(a,b){ return a.h-b.h; }).map(function(x){ return x.c; }); }
+    return list.map(function(c){ return c.id; });
+  }
+  fcReset(patch){
+    var S=Object.assign({},this.state,patch);
+    this.setState(Object.assign({},patch,{fcRound:this.fcDeck(S),fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}),function(){ this.saveStore(); }.bind(this));
+  }
+  fcTh(s){ return Math.max(60,Math.min(110,s.w*0.28)); }
+  fcHints(s,r,l,f){ var a=s.wrap.querySelectorAll('.swhint'); if(a.length===3){ a[0].style.opacity=r; a[1].style.opacity=l; a[2].style.opacity=f; } }
+  fcClear(s){ try{ s.wrap.style.transition='none'; s.wrap.style.transform=''; s.wrap.style.opacity=''; this.fcHints(s,'','',''); }catch(e){} }
+  fcSnap(s){
+    var self=this; try{ s.wrap.style.transition='transform .22s cubic-bezier(.3,.7,.2,1)'; s.wrap.style.transform=''; this.fcHints(s,0,0,0); }catch(e){}
+    setTimeout(function(){ try{ s.wrap.style.transition='none'; }catch(e){} },260);
+  }
+  fcDown(e){
+    if(this._swBusy) return;
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    var btn=e.currentTarget, wrap=btn && btn.querySelector('.fcwrap'); if(!wrap) return;
+    this._sw={id:e.pointerId,x:e.clientX,y:e.clientY,btn:btn,wrap:wrap,w:wrap.getBoundingClientRect().width||300,drag:false,dx:0};
+  }
+  fcMove(e){
+    var s=this._sw; if(!s || e.pointerId!==s.id) return;
+    var dx=e.clientX-s.x, dy=e.clientY-s.y;
+    if(!s.drag){
+      if(s.vert) return;
+      if(Math.abs(dy)>18 && Math.abs(dy)>Math.abs(dx)){ s.vert=true; return; }
+      if(Math.abs(dx)<10 || Math.abs(dx)<Math.abs(dy)*1.2) return;
+      s.drag=true; try{ s.btn.setPointerCapture(e.pointerId); }catch(x){}
+      s.wrap.style.transition='none';
+    }
+    s.dx=dx;
+    var th=this.fcTh(s), flipped=!!this.state.fcFlip, p=Math.min(1,Math.abs(dx)/th);
+    s.wrap.style.transform='translateX('+dx+'px) rotate('+(dx/s.w*14)+'deg)';
+    this.fcHints(s, flipped&&dx>0?p:0, flipped&&dx<0?p:0, flipped?0:p);
+  }
+  fcUp(e){
+    var s=this._sw; if(!s || e.pointerId!==s.id) return; this._sw=null;
+    var self=this;
+    if(!s.drag){ if(s.vert){ this._swSup=true; setTimeout(function(){ self._swSup=false; },300); } return; }
+    this._swSup=true; setTimeout(function(){ self._swSup=false; },300);
+    var f=this._fcv, flipped=!!this.state.fcFlip;
+    if(Math.abs(s.dx)>=this.fcTh(s) && f && f.hasCard){
+      var dir=s.dx>0?1:-1, reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){}
+      var go=function(){
+        self._swBusy=false; self.fcClear(s); var g=self._fcv; if(!g || !g.hasCard) return;
+        if(flipped){ if(!g.rateDis) (dir>0?g.got:g.again)(); } else { g.next(); }
+      };
+      if(reduce){ go(); return; }
+      this._swBusy=true;
+      s.wrap.style.transition='transform .2s ease-in, opacity .2s ease-in';
+      s.wrap.style.transform='translateX('+(dir*(s.w+80))+'px) rotate('+(dir*16)+'deg)';
+      s.wrap.style.opacity='0';
+      this._swT=setTimeout(go,200);
+      return;
+    }
+    this.fcSnap(s);
+  }
+  fcCancel(e){ var s=this._sw; if(!s || e.pointerId!==s.id) return; this._sw=null; if(s.drag) this.fcSnap(s); }
+  fcKey(e){
+    var S=this.state; if(!S.loaded || S.tab!=='cards' || S.pre || S.browse || S.run || S.zoom || !this._fcv) return;
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var t=e.target; if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    var f=this._fcv;
+    if(e.key==='ArrowLeft' && !f.prevDis){ f.prev(); }
+    else if(e.key==='ArrowRight' && f.hasCard){ f.next(); }
+    else if(e.key==='3' && f.hasCard){ f.flip(); }
+    else if(e.key==='1' && f.hasCard && !f.rateDis){ f.again(); }
+    else if(e.key==='2' && f.hasCard && !f.rateDis){ f.got(); }
+  }
+  xpStats(X){
+    var correct=0, qxp=0, bySub={}, subj5=0;
+    Object.keys(X.q).forEach(function(id){ var q=BYID[id]; if(!q) return; correct++; qxp+=(q.lv===2?15:10); bySub[q.s]=(bySub[q.s]||0)+1; });
+    Object.keys(bySub).forEach(function(k){ if(bySub[k]>=5) subj5++; });
+    var exams=0, exp=0, bestPct=0;
+    Object.keys(X.e).forEach(function(id){ var e=X.e[id]; exams++; exp+=5*e.c+(e.p>=80?100:0); if(e.p>bestPct) bestPct=e.p; });
+    var fk=Object.keys(X.f).length;
+    var total=qxp+exp+3*fk;
+    var lvl=0; for(var i=0;i<LEVELS.length;i++){ if(total>=LEVELS[i][0]) lvl=i; }
+    var base=LEVELS[lvl][0], nextAt=lvl+1<LEVELS.length?LEVELS[lvl+1][0]:null;
+    var pct=nextAt===null?100:Math.round(100*(total-base)/(nextAt-base));
+    var set={}; X.d.forEach(function(d){ set[d]=1; });
+    var t=localDay(), cur=0, hasToday=!!set[t], x0=hasToday?t:(set[t-1]?t-1:null);
+    if(x0!==null){ var x=x0; while(set[x]){ cur++; x--; } }
+    var best=0, run=0, prev=null;
+    X.d.slice().sort(function(a,b){ return a-b; }).forEach(function(d){ run=(prev!==null&&d===prev+1)?run+1:1; if(run>best) best=run; prev=d; });
+    var s={total:total,level:lvl+1,title:LEVELS[lvl][1],base:base,nextAt:nextAt,nextTitle:nextAt===null?'':LEVELS[lvl+1][1],pct:pct,correct:correct,fk:fk,exams:exams,bestPct:bestPct,streak:cur,bestStreak:Math.max(best,cur),hasToday:hasToday,courses5:subj5,earned:{}};
+    BADGES.forEach(function(b){ if(b.v(s)>=b.t) s.earned[b.id]=1; });
+    return s;
+  }
+  xpNext(mut){
+    var cur=this.state.xp;
+    var nx={q:Object.assign({},cur.q),e:Object.assign({},cur.e),f:Object.assign({},cur.f),d:cur.d.slice(),s:1};
+    mut(nx);
+    var day=localDay();
+    if(nx.d.indexOf(day)<0){ nx.d.push(day); nx.d.sort(function(a,b){ return a-b; }); if(nx.d.length>400) nx.d=nx.d.slice(-400); }
+    var a=this.xpStats(cur), b=this.xpStats(nx), msg=null;
+    if(b.level>a.level){ msg='Level up! You are now Level '+b.level+': '+b.title+'.'; }
+    else { BADGES.forEach(function(bd){ if(!msg && b.earned[bd.id] && !a.earned[bd.id]) msg='Badge unlocked: '+bd.name+'.'; }); }
+    return {xp:nx,toast:msg};
+  }
+  xpBackfill(){
+    var S=this.state; if(S.xp.s) return;
+    var nx={q:{},e:{},f:{},d:[],s:1};
+    Object.keys(S.pr).forEach(function(id){ var q=BYID[id]; if(q && q.k>=0 && isOk(q,S.pr[id])) nx.q[id]=1; });
+    Object.keys(S.best).forEach(function(id){ var r=RUNS[id]; if(!r) return; var n=r.qs.filter(function(q){ return q.k>=0; }).length; nx.e[id]={c:Math.round(n*S.best[id]/100),p:S.best[id]}; });
+    Object.keys(S.fc).forEach(function(id){ if(S.fc[id]===1) nx.f[id]=1; });
+    this.setState({xp:nx},function(){ this.saveStore(); }.bind(this));
+  }
+  showToast(msg){
+    var self=this; this.setState({toast:msg});
+    if(this._tt) clearTimeout(this._tt);
+    this._tt=setTimeout(function(){ self.setState({toast:''}); },4500);
+  }
+  copyShare(text){
+    var self=this; var done=function(ok){ self.setState({shareMsg:ok?'Copied. Paste it into your group chat.':'Select the text above and copy it.'}); };
+    try{ navigator.clipboard.writeText(text).then(function(){ done(true); },function(){ done(false); }); }catch(e){ done(false); }
+  }
+  resumeInfo(cur){
+    var S=this.state, all=BYS[cur]||[], fi=-1, ans=0, i;
+    for(i=0;i<all.length;i++){ if(S.pr[all[i].id]!==undefined){ ans++; fi=i; } }
+    var idx=-1;
+    if(ans>0){
+      for(i=fi+1;i<all.length;i++){ if(S.pr[all[i].id]===undefined){ idx=i; break; } }
+      if(idx<0){ for(i=0;i<all.length;i++){ if(S.pr[all[i].id]===undefined){ idx=i; break; } } }
+    }
+    return {n:all.length,ans:ans,idx:idx,q:idx>=0?all[idx]:null,page:idx>=0?Math.floor(idx/PS):0,done:ans>0 && idx<0};
+  }
+  scrollToQ(id){
+    var tries=0;
+    var go=function(){ var el=null; try{ el=document.getElementById('qc-'+id); }catch(e){} if(el){ try{ el.scrollIntoView({block:'start'}); }catch(e){ el.scrollIntoView(); } } else if(tries++<12){ setTimeout(go,60); } };
+    setTimeout(go,50);
+  }
+  goResume(cur){
+    var ri=this.resumeInfo(cur); if(!ri.q) return;
+    this.setState({filt:'all',csub:'qs',page:ri.page,qConf:false},function(){ this.scrollToQ(ri.q.id); this.showToast('Continuing from question '+(ri.idx+1)+' of '+ri.n+'.'); }.bind(this));
+  }
+  startOver(cur){
+    var S=this.state, pr=Object.assign({},S.pr), rv=Object.assign({},S.rv), xo=Object.assign({},S.xo);
+    (BYS[cur]||[]).forEach(function(q){ delete pr[q.id]; delete rv[q.id]; delete xo[q.id]; });
+    this.setState({pr:pr,rv:rv,xo:xo,qConf:false,filt:'all',page:0},function(){ this.saveStore(); }.bind(this));
+    this.showToast('Started over. Your answers for '+SN[cur]+' were cleared.');
+    this.top();
+  }
+  practicePick(q,i){
+    var pr=Object.assign({},this.state.pr); pr[q.id]=i;
+    var xo=Object.assign({},this.state.xo); delete xo[q.id];
+    var w=Object.assign({},this.state.wrong);
+    if(q.k>=0){ if(isOk(q,i)){ delete w[q.id]; (q.dups||[]).forEach(function(d){ delete w[d]; }); } else w[q.id]=1; }
+    var S0=this.state;
+    var xr=this.xpNext(function(x){ if(q.k>=0 && isOk(q,i) && !S0.rv[q.id]) x.q[q.id]=1; });
+    this.setState({pr:pr,wrong:w,xp:xr.xp,xo:xo},function(){ this.saveStore(); }.bind(this));
+    if(xr.toast) this.showToast(xr.toast);
+  }
+  revealQ(q){ var rv=Object.assign({},this.state.rv); rv[q.id]=true; this.setState({rv:rv}); }
+  hideQ(q){ var rv=Object.assign({},this.state.rv); delete rv[q.id]; var pr=Object.assign({},this.state.pr); delete pr[q.id]; this.setState({rv:rv,pr:pr},function(){ this.saveStore(); }.bind(this)); }
+  startRun(id){
+    var r=RUNS[id]; var lim=(r.kind==='mock'||this.state.timerOn)? r.qs.length*60 : 0;
+    this.setState({run:{id:id,idx:0,ans:{},t0:Date.now(),limit:lim,done:false,confirm:false,res:null},pre:null,browse:null,now:Date.now(),rf:'all',page:0});
+    this.top();
+  }
+  finish(){
+    var run=this.state.run; if(!run||run.done) return;
+    var r=RUNS[run.id]; var ok=0,bad=0,blank=0,canc=0,sub={};
+    var wrong=Object.assign({},this.state.wrong);
+    r.qs.forEach(function(q){
+      if(q.k<0){ canc++; return; }
+      var a=run.ans[q.id]; var s=sub[q.s]||(sub[q.s]={ok:0,n:0}); s.n++;
+      if(a===undefined){ blank++; }
+      else if(isOk(q,a)){ ok++; s.ok++; delete wrong[q.id]; }
+      else { bad++; wrong[q.id]=1; }
+    });
+    var n=ok+bad+blank; var pct=n?Math.round(100*ok/n):0;
+    var best=Object.assign({},this.state.best); if(!(best[run.id]>=pct)) best[run.id]=pct;
+    var secs=Math.round((Date.now()-run.t0)/1000);
+    var subs=Object.keys(sub).sort(function(a,b){return sub[b].n-sub[a].n;}).map(function(k){ var s=sub[k]; return {name:SN[k]||k,txt:s.ok+' / '+s.n,w:Math.round(100*s.ok/s.n)+'%'}; });
+    var xr=this.xpNext(function(x){ var pv=x.e[run.id]; if(!pv || ok>pv.c || (ok===pv.c && pct>pv.p)) x.e[run.id]={c:ok,p:pct}; });
+    this.setState({run:Object.assign({},run,{done:true,confirm:false,res:{ok:ok,bad:bad,blank:blank,canc:canc,pct:pct,secs:secs,subs:subs}}),wrong:wrong,best:best,xp:xr.xp,page:0,rf:'all'},function(){ this.saveStore(); }.bind(this));
+    if(xr.toast) this.showToast(xr.toast);
+    this.top();
+  }
+  card(q,o){
+    var self=this, reveal=!!o.reveal, chosen=o.chosen;
+    var okPick = reveal && chosen!==undefined && q.k>=0 && isOk(q,chosen);
+    var hideEx = !!this.state.hx && okPick && !this.state.xo[q.id];
+    var opts=q.o.map(function(text,i){
+      var cls='opt', mark='', ecls='';
+      if(o.mode==='run' && chosen===i) cls+=' sel';
+      if(reveal){
+        if(q.k===i){ cls+=' ok'; mark=chosen===i?'Correct · your pick':'Correct answer'; ecls='ok'; }
+        else if(q.off===i){ cls+=' alt'; mark=chosen===i?'Official key · your pick':'Official key'; }
+        else if(chosen===i){ cls+=' bad'; mark='Your pick'; ecls='bad'; }
+        else { cls+=' dim'; }
+      }
+      return {l:LET[i],text:text,cls:cls,mark:mark,ecls:ecls,pressed:chosen===i?'true':'false',showExpl:reveal && !hideEx,expl:q.e[i],pick:function(){ if(o.pick) o.pick(i); }};
+    });
+    var verdict='', vcls='';
+    if(reveal && chosen!==undefined){ if(q.k<0){verdict='Question cancelled'; vcls='';} else if(isOk(q,chosen)){verdict='Correct'; vcls='ok';} else {verdict='Wrong'; vcls='bad';} }
+    var hasOff = reveal && q.off!==undefined;
+    return {
+      subjName:SN[q.s]||q.s, srcLabel:q.src==='past'?q.ex.title:(q.pe?'Past exam question':(q.lv===2?'Practice · hard':'Practice question')),
+      where:q.src==='past'?('Question '+q.n):(q.pe||q.id), topic:q.t, stem:q.q, hasImg:!!q.img, img:q.img||'', opts:opts,
+      showVerdict:verdict!=='', verdict:verdict, vcls:vcls,
+      hasOff:hasOff, offText:hasOff?('Official answer key: '+LET[q.off]+'. Accepted as correct in this solution: '+LET[q.k]+'. Both are counted as correct when the exam is scored.'):'',
+      hasFlag:reveal && !!q.f, flag:q.f||'',
+      qid:q.id, hasAlso:(o.mode!=='run' && !!(q.also && q.also.length)), alsoTxt:(q.also&&q.also.length)?('Also asked in: '+q.also.join(' · ')):'',
+      canShowEx:hideEx, showEx:function(){ var xo=Object.assign({},self.state.xo); xo[q.id]=true; self.setState({xo:xo}); },
+      canReveal:!!o.canReveal && !reveal, reveal:function(){ self.revealQ(q); },
+      canHide:!!o.canHide, hide:function(){ self.hideQ(q); }
+    };
+  }
+  pagerVals(total){
+    var self=this, S=this.state; var pages=Math.max(1,Math.ceil(total/PS)); var p=Math.min(S.page,pages-1);
+    return {page:p,pages:pages,showPager:pages>1,prevDis:p<=0,nextDis:p>=pages-1,pageLabel:(p+1)+' / '+pages,
+      prevPage:function(){ self.setState({page:Math.max(0,p-1)}); self.top(); },
+      nextPage:function(){ self.setState({page:Math.min(pages-1,p+1)}); self.top(); }};
+  }
+  practiceCards(list,S){
+    var self=this; var pv=this.pagerVals(list.length); var slice=list.slice(pv.page*PS,pv.page*PS+PS);
+    var cards=slice.map(function(q){
+      var chosen=S.pr[q.id]; var reveal=chosen!==undefined || !!S.rv[q.id];
+      return self.card(q,{mode:'practice',chosen:chosen,reveal:reveal,canReveal:true,canHide:reveal,pick:function(i){ self.practicePick(q,i); }});
+    });
+    return {cards:cards,pv:pv};
+  }
+  renderVals(){
+    var self=this, S=this.state, v={};
+    if(!S.loaded){ return {loading:!S.failed,failed:!!S.failed,tabs:[],isCourses:false,isCards:false,isLevel:false,showPill:false,lvPill:'',goLevel:function(){},toastOn:false,toastMsg:'',isMocks:false,isExams:false,isDist:false,isPre:false,isBrowse:false,isRun:false,isResult:false,zoomOn:false,zoom:{src:'',alt:'',cap:'',close:function(){}}}; }
+    v.loading=false; v.failed=false; this._fcv=null;
+    v.zoomOn=!!S.zoom; v.zoom={src:S.zoom?S.zoom.src:'',alt:S.zoom?S.zoom.alt:'',cap:S.zoom?S.zoom.cap:'',close:function(){ self.setState({zoom:null}); }};
+    var view = S.run ? (S.run.done?'result':'run') : S.pre ? 'pre' : S.browse ? 'browse' : S.tab;
+    v.isCourses=view==='courses'; v.isCards=view==='cards'; v.isLevel=view==='level'; v.isMocks=view==='mocks'; v.isExams=view==='exams'; v.isDist=view==='dist';
+    v.isPre=view==='pre'; v.isBrowse=view==='browse'; v.isRun=view==='run'; v.isResult=view==='result';
+    var tabdef=[['courses','Courses'],['cards','Flashcards'],['level','My level'],['mocks','Mock exams'],['exams','Past exams'],['dist','Question distribution']].filter(function(t){ return (t[0]!=='mocks' || (DATA.mocks||[]).length>0) && (t[0]!=='cards' || CARDS.length>0); });
+    v.tabs = view==='run' ? [] : tabdef.map(function(t){ return {label:t[1],sel:(S.tab===t[0])?'true':'false',go:function(){ self.setState({tab:t[0],pre:null,browse:null,run:null,page:0}); self.top(); }}; });
+    v.toastOn=!!S.toast; v.toastMsg=S.toast;
+    v.hxOn=S.hx?'true':'false'; v.hxLabel=S.hx?'On':'Off';
+    v.toggleHx=function(){ self.setState({hx:S.hx?0:1,xo:{}},function(){ this.saveStore(); }.bind(self)); };
+    v.goLevel=function(){ self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); };
+    v.showPill=view!=='run'; v.lvPill='';
+    if(view!=='run'){ var ps=this.xpStats(S.xp); v.lvPill='Lv '+ps.level+' · '+fmt(ps.total)+' XP'; }
+    v.rs={show:false,conf:false}; v.cards=[]; v.empty=false; v.showPager=false; v.prevDis=true; v.nextDis=true; v.pageLabel=''; v.prevPage=function(){}; v.nextPage=function(){};
+    var nPast=QS.filter(function(q){return q.src==='past' && !q.dup;}).length;
+    var nPE=(DATA.bank||[]).filter(function(q){return !!q.pe;}).length, nPr=(DATA.bank||[]).length-nPE;
+    v.courseLede = nPast+' questions from the 2024–2026 exams, '+nPE+' from the 2017–2023 exams and '+nPr+' new practice questions, sorted course by course. Every option of every question is explained.';
+
+    if(view==='courses'){
+      var subjs=SUBJ.filter(function(s){return BYS[s.c].length>0;});
+      v.courses=subjs.map(function(s){
+        var r0=self.resumeInfo(s.c);
+        return {name:s.n,cnt:r0.ans>0?(r0.ans+' / '+r0.n+' done'):(BYS[s.c].length+' questions'),cur:S.subj===s.c?'true':'false',go:function(){
+          var ri=self.resumeInfo(s.c);
+          if(ri.q){ self.setState({subj:s.c,filt:'all',csub:'qs',page:ri.page,qConf:false},function(){ self.scrollToQ(ri.q.id); self.showToast('Welcome back. Continuing from question '+(ri.idx+1)+' of '+ri.n+'.'); }); }
+          else { self.setState({subj:s.c,page:0,filt:'all',csub:null,qConf:false}); }
+        }};
+      });
+      var cur=BYS[S.subj]?S.subj:subjs[0].c; var all=BYS[cur];
+      var notes=(DATA.notes&&DATA.notes[cur])||[];
+      var cs=S.csub || (notes.length?'notes':'qs');
+      v.curName=SN[cur]; var pastN=all.filter(function(q){return q.src==='past';}).length, peN=all.filter(function(q){return q.src==='bank'&&!!q.pe;}).length, bankN=all.length-pastN-peN;
+      v.curMeta=pastN+' questions from the 2024–26 exams · '+peN+' from the 2017–23 exams · '+bankN+' practice questions';
+      v.csubs=[['notes','Study notes'],['topics','Frequent topics'],['qs','Questions']].map(function(x){ return {label:x[1],on:cs===x[0]?'true':'false',go:function(){ if(x[0]==='qs'){ var ri=self.resumeInfo(cur); if(ri.q){ self.goResume(cur); return; } } self.setState({csub:x[0],page:0,qConf:false}); }}; });
+      v.showNotes=cs==='notes'; v.showTopics=cs==='topics'; v.showQs=cs==='qs';
+      var fcN=CARDS.filter(function(c){return c.s===cur;}).length; v.hasFc=fcN>0; v.fcBtnLabel='Study '+fcN+' flashcards for this course';
+      v.goFc=function(){ self.fcReset({tab:'cards',fcSubj:cur,fcSrc:'all',fcSt:'all'}); self.top(); };
+      var anyFig=notes.some(function(n){ return n.figs && n.figs.length>0; }); v.notes=notes.map(function(n){ var fg=(n.figs||[]).map(function(f){ var src=figSrc(f); var isImg=f.t==='img'; return {src:src,alt:f.a,cap:f.c,kind:isImg?'Lecture slide':'Diagram',kcls:isImg?'photo':'',label:'Enlarge: '+f.a,open:function(){ self.setState({zoom:{src:src,alt:f.a,cap:f.c}}); }}; }); return {h:n.h,pts:n.pts,figs:fg,hasFigs:fg.length>0,wide:anyFig?'wide':''}; }); v.noNotes=notes.length===0;
+      if(cs==='topics'){
+        var tc={}; QS.filter(function(q){return q.s===cur && q.src==='past';}).forEach(function(q){ tc[q.t]=(tc[q.t]||0)+1; });
+        v.topics=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]||a.localeCompare(b,'en');}).map(function(t){return {t:t,n:tc[t]};});
+      } else v.topics=[];
+      if(cs==='qs'){
+        var fdef=[['all','All',all],['past','Past exams',all.filter(function(q){return q.src==='past';})],['pe','2017–23 exams',all.filter(function(q){return q.src==='bank'&&!!q.pe;})],['bank','Practice questions',all.filter(function(q){return q.src==='bank'&&!q.pe;})],['hard','Hard questions',all.filter(function(q){return q.src==='bank'&&!q.pe&&q.lv===2;})],['wrong','My mistakes',all.filter(function(q){ return !!S.wrong[q.id] || (q.dups||[]).some(function(d){ return !!S.wrong[d]; }); })]];
+        v.filts=fdef.map(function(f){ return {label:f[1]+' ('+f[2].length+')',on:S.filt===f[0]?'true':'false',go:function(){ self.setState({filt:f[0],page:0}); }}; });
+        var cur2=fdef.filter(function(f){return f[0]===S.filt;})[0]||fdef[0];
+        var ri2=this.resumeInfo(cur);
+        v.rs={show:ri2.ans>0,title:'Your progress: '+ri2.ans+' of '+ri2.n+' questions answered',
+          sub:ri2.done?'You have answered every question in this course.':('Next up: question '+(ri2.idx+1)+' of '+ri2.n+'.'),
+          canGo:!!ri2.q,goLabel:ri2.q?('Continue from question '+(ri2.idx+1)):'',go:function(){ self.goResume(cur); },
+          ask:function(){ self.setState({qConf:true}); },conf:!!S.qConf,
+          confMsg:'Clear your answers for '+SN[cur]+' ('+ri2.ans+' question'+(ri2.ans===1?'':'s')+') and begin again from question 1? Your level, XP, badges and mistakes list stay.',
+          doIt:function(){ self.startOver(cur); },cancel:function(){ self.setState({qConf:false}); }};
+        var pc=this.practiceCards(cur2[2],S); v.cards=pc.cards; v.empty=cur2[2].length===0;
+        Object.assign(v,pc.pv);
+      } else v.filts=[];
+    }
+    if(view==='cards'){
+      var round=S.fcRound||this.fcDeck(S); var total=round.length; var idx=Math.min(S.fcIdx,total); var finished=total>0 && idx>=total;
+      var srcCards=CARDS.filter(function(c){ return S.fcSrc==='all' || c.src===S.fcSrc; });
+      var cnt={}, kn={}; srcCards.forEach(function(c){ cnt[c.s]=(cnt[c.s]||0)+1; if(S.fc[c.id]===1) kn[c.s]=(kn[c.s]||0)+1; });
+      var knAll=srcCards.filter(function(c){ return S.fc[c.id]===1; }).length;
+      v.fcCourses=[{name:'All courses',cnt:knAll+' / '+srcCards.length,cur:S.fcSubj==='all'?'true':'false',go:function(){ self.fcReset({fcSubj:'all'}); }}].concat(SUBJ.filter(function(s){ return cnt[s.c]>0 || S.fcSubj===s.c; }).map(function(s){ return {name:s.n,cnt:(kn[s.c]||0)+' / '+(cnt[s.c]||0),cur:S.fcSubj===s.c?'true':'false',go:function(){ self.fcReset({fcSubj:s.c}); }}; }));
+      var scope=CARDS.filter(function(c){ return (S.fcSubj==='all' || c.s===S.fcSubj) && (S.fcSrc==='all' || c.src===S.fcSrc); });
+      var scopeKnown=scope.filter(function(c){ return S.fc[c.id]===1; }).length, scopeMarked=scope.filter(function(c){ return S.fc[c.id]!==undefined; }).length;
+      var nbN=CARDS.filter(function(c){return c.src==='nb' && (S.fcSubj==='all'||c.s===S.fcSubj);}).length, ntN=CARDS.filter(function(c){return c.src==='nt' && (S.fcSubj==='all'||c.s===S.fcSubj);}).length;
+      v.fcName=S.fcSubj==='all'?'All courses':(SN[S.fcSubj]||S.fcSubj);
+      v.fcMeta=scope.length+' cards in this selection · '+scopeKnown+' marked “Got it”';
+      v.fcLede=CARDS.length+' flashcards: '+CARDS.filter(function(c){return c.src==='nb';}).length+' made from your handwritten notebook pages and '+CARDS.filter(function(c){return c.src==='nt';}).length+' from the study notes on this site. Read the question, say the answer out loud, flip the card, then mark it. The numbers beside each course show cards marked “Got it” out of all cards.';
+      v.fcSrcs=[['all','All cards ('+(nbN+ntN)+')'],['nb','From your notebook ('+nbN+')'],['nt','From course notes ('+ntN+')']].map(function(x){ return {label:x[1],on:S.fcSrc===x[0]?'true':'false',go:function(){ self.fcReset({fcSrc:x[0]}); }}; });
+      v.fcSts=[['all','All'],['todo','Not known yet'],['known','Known']].map(function(x){ return {label:x[1],on:S.fcSt===x[0]?'true':'false',go:function(){ self.fcReset({fcSt:x[0]}); }}; });
+      v.fcShufOn=S.fcShuf?'true':'false'; v.fcShufLabel=S.fcShuf?'On':'Off'; v.fcShufB=!!S.fcShuf;
+      v.fcToggleShuf=function(){ self.fcReset({fcShuf:!S.fcShuf,fcSeed:Math.floor(Math.random()*1e9)+1}); };
+      v.fcReshuf=function(){ self.fcReset({fcShuf:true,fcSeed:Math.floor(Math.random()*1e9)+1}); };
+      v.fcCanReset=scopeMarked>0; v.fcResetNote=scopeMarked+' card'+(scopeMarked===1?' is':'s are')+' marked in this selection.';
+      v.fcAskReset=function(){ self.setState({fcConf:true}); };
+      v.fcCancelReset=function(){ self.setState({fcConf:false}); };
+      v.fcConf=!!S.fcConf; v.fcConfMsg='Clear the “Got it” and “Again” marks of '+scopeMarked+' card'+(scopeMarked===1?'':'s')+' ('+v.fcName+(S.fcSrc==='nb'?', from your notebook':(S.fcSrc==='nt'?', from course notes':''))+')?';
+      v.fcDoReset=function(){ var nf=Object.assign({},S.fc); scope.forEach(function(c){ delete nf[c.id]; }); self.fcReset({fc:nf}); };
+      var f={hasCard:false,done:false,empty:false,prevDis:true,rateDis:true,flip:function(){},prev:function(){},next:function(){},again:function(){},got:function(){}};
+      if(total===0){
+        f.empty=true; f.emptyMsg=S.fcSt==='known'?'You have not marked any card in this selection as “Got it” yet. Cards you mark appear under “Known”.':(S.fcSt==='todo'&&scope.length>0?'Every card in this selection is marked “Got it”. Choose “All” to go through them again.':'No cards match this selection.');
+      } else if(finished){
+        var got=0,again=0; round.forEach(function(id){ if(S.fcRes[id]===1) got++; else if(S.fcRes[id]===0) again++; });
+        var skipped=total-got-again; var missed=round.filter(function(id){ return S.fcRes[id]===0; });
+        f.done=true; f.doneTitle=got+' of '+total+' cards marked “Got it”';
+        f.doneNote=again+' marked “Again”'+(skipped>0?(', '+skipped+' skipped'):'')+'. '+(again>0?'Go through the cards you missed once more, or restart the whole deck.':'Restart the deck to repeat it, or pick another course.');
+        f.hasMissed=missed.length>0; f.missedLabel='Review the '+missed.length+' I missed';
+        f.reviewMissed=function(){ self.setState({fcRound:missed,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{}}); self.top(); };
+        f.restart=function(){ self.fcReset({}); self.top(); };
+        f.backLast=function(){ self.setState({fcIdx:total-1,fcFlip:false,fcQuick:true}); };
+      } else {
+        var c=CARDS.filter(function(x){ return x.id===round[idx]; })[0];
+        var st=S.fc[c.id];
+        var flip=function(){ self.setState({fcFlip:!S.fcFlip,fcQuick:false,fcRound:round}); };
+        var adv=function(extra){ self.setState(Object.assign({fcRound:round,fcIdx:idx+1,fcFlip:false,fcQuick:true},extra),function(){ self.saveStore(); }); };
+        var rate=function(val){ return function(){ if(!S.fcFlip) return; var nf=Object.assign({},S.fc); nf[c.id]=val; var nr=Object.assign({},S.fcRes); nr[c.id]=val; var xr=self.xpNext(function(x){ if(val===1) x.f[c.id]=1; }); adv({fc:nf,fcRes:nr,xp:xr.xp}); if(xr.toast) self.showToast(xr.toast); }; };
+        f={hasCard:true,done:false,empty:false,pos:(idx+1)+' / '+total,pct:Math.round(100*idx/total)+'%',subj:SN[c.s]||c.s,topic:c.t,
+          srcLabel:c.src==='nb'?'From your notebook':'From course notes',srcCls:c.src==='nb'?'nb':'',
+          hasStat:st!==undefined,stat:st===1?'Got it':'Again',statCls:st===1?'k':'l',
+          q:c.q,lines:c.b,flipCls:S.fcFlip?'flip':'',animCls:S.fcQuick?'quick':'',frontHid:S.fcFlip?'true':'false',backHid:S.fcFlip?'false':'true',
+          flipBtn:S.fcFlip?'Show question':'Show answer',prevDis:idx<=0,rateDis:!S.fcFlip,
+          flip:flip, tap:function(){ if(self._swSup) return; flip(); },
+          down:function(e){ self.fcDown(e); }, move:function(e){ self.fcMove(e); }, up:function(e){ self.fcUp(e); }, cancel:function(e){ self.fcCancel(e); },
+          prev:function(){ if(idx>0) self.setState({fcRound:round,fcIdx:idx-1,fcFlip:false,fcQuick:true}); },
+          next:function(){ adv({}); },
+          again:rate(0),got:rate(1)};
+      }
+      v.fc=f; this._fcv=f;
+    }
+    if(view==='level'){
+      var st=this.xpStats(S.xp); var earnedN=Object.keys(st.earned).length;
+      var shareText=['Locomotor System · Course 2.1','Level '+st.level+' · '+st.title+' ('+fmt(st.total)+' XP)','Streak: '+st.streak+' day'+(st.streak===1?'':'s')+' (best '+st.bestStreak+')','Correct answers: '+st.correct+' · Flashcards known: '+st.fk,'Exams finished: '+st.exams+' · Best score: '+(st.exams?st.bestPct+'%':'none yet'),'Badges: '+earnedN+' / '+BADGES.length].join('\n');
+      v.me={level:st.level,title:st.title,xp:fmt(st.total),pct:st.pct+'%',
+        next:st.nextAt===null?'Top level reached. You are a Professor.':(fmt(st.nextAt-st.total)+' XP to Level '+(st.level+1)+': '+st.nextTitle),
+        streak:String(st.streak),best:String(st.bestStreak),correct:String(st.correct),fk:String(st.fk),exams:String(st.exams),bestScore:st.exams?(st.bestPct+'%'):'None yet',
+        streakNote:st.streak===0?'Answer a question, finish an exam or rate a flashcard to start a streak.':(st.hasToday?'You studied today. Come back tomorrow to keep the streak.':'Study today to keep your streak.'),
+        badgeLine:earnedN+' of '+BADGES.length+' badges unlocked',
+        badges:BADGES.map(function(b){ var have=!!st.earned[b.id]; return {mark:b.mark,name:b.name,desc:b.desc,cls:have?'':'lock',state:have?'Unlocked':('Locked · '+Math.min(b.v(st),b.t)+' / '+b.t)}; }),
+        levels:LEVELS.map(function(l,i){ return {n:i+1,name:l[1],need:fmt(l[0])+' XP',cls:(i+1===st.level)?'cur':''}; }),
+        share:shareText,copy:function(){ self.copyShare(shareText); },hasShareMsg:!!S.shareMsg,shareMsg:S.shareMsg,
+        confirm:!!S.xpConf,
+        askReset:function(){ self.setState({xpConf:true}); },cancelReset:function(){ self.setState({xpConf:false}); },
+        doReset:function(){ self.setState({xp:{q:{},e:{},f:{},d:[],s:1},xpConf:false,shareMsg:''},function(){ self.saveStore(); }); }};
+    }
+    if(view==='mocks'){
+      v.mocks=(DATA.mocks||[]).map(function(m){ var r=RUNS[m.id]; var b=S.best[m.id]; return {kind:'Mock exam',title:m.title,desc:m.desc+' · '+r.qs.length+' questions',time:'Time limit: '+r.qs.length+' minutes',comp:compStr(r.qs),best:b!==undefined?('Best score: '+b+'%'):'Not taken yet',start:function(){ self.setState({pre:m.id}); self.top(); },browse:function(){ self.setState({browse:m.id,page:0}); self.top(); }}; });
+    }
+    if(view==='exams'){
+      v.exams=DATA.exams.map(function(e){ var b=S.best[e.id]; return {date:e.date,title:e.title,desc:e.qs.length+' questions · '+e.kind,best:b!==undefined?('Best score: '+b+'%'):'Not taken yet',start:function(){ self.setState({pre:e.id}); self.top(); },browse:function(){ self.setState({browse:e.id,page:0}); self.top(); }}; });
+    }
+    if(view==='dist'){
+      var ex=DATA.exams; v.dHead=ex.map(function(e){return e.id.toUpperCase();});
+      var tot=0; ex.forEach(function(e){tot+=e.qs.length;});
+      var rows=SUBJ.map(function(s){ var cells=ex.map(function(e){ var c=e.qs.filter(function(q){return q.s===s.c;}).length; return {v:c?String(c):'·',cls:c?'':'z'}; }); var t=0; ex.forEach(function(e){ t+=e.qs.filter(function(q){return q.s===s.c;}).length; }); return {name:s.n,cells:cells,t:t}; }).filter(function(r){return r.t>0;});
+      var mx=Math.max.apply(null,rows.map(function(r){return r.t;}));
+      v.dRows=rows.map(function(r){ return {name:r.name,cells:r.cells,total:String(r.t),share:(100*r.t/tot).toFixed(1)+'%',w:Math.round(100*r.t/mx)+'%'}; });
+      v.dGrid='minmax(150px,1.4fr) repeat('+ex.length+',minmax(36px,.5fr)) 56px 64px minmax(80px,1fr)';
+      v.distLede='Course distribution of '+tot+' past-exam questions (columns: V = midterm, F = final, B = resit; the number is the start year, e.g. V24 = 2024-25 midterm). The weight bar shows each course\'s share of the total; Mocks 1–3 are built on this distribution; Mocks 4 and 5 use new questions inspired by the 2017–2023 exams.';
+      v.mockComps=(DATA.mocks||[]).map(function(m){ return {title:m.title,comp:compStr(RUNS[m.id].qs)}; });
+    }
+    v.timerOn=S.timerOn?'true':'false'; v.timerLabel=S.timerOn?'On':'Off';
+    v.toggleTimer=function(){ self.setState({timerOn:!S.timerOn}); };
+    v.cancelPre=function(){ self.setState({pre:null}); };
+    if(view==='pre'){
+      var pr0=RUNS[S.pre];
+      v.pre={title:pr0.title,desc:pr0.desc,n:pr0.qs.length,fixedTimer:pr0.kind==='mock',optTimer:pr0.kind!=='mock',mins:pr0.qs.length,timeNote:S.timerOn?('Time: '+pr0.qs.length+' minutes (1 minute per question).'):'No time limit.',go:function(){ self.startRun(S.pre); }};
+    }
+    if(view==='browse'){
+      var rb=RUNS[S.browse]; var pb=this.practiceCards(rb.qs,S); v.cards=pb.cards; Object.assign(v,pb.pv);
+      v.browse={title:rb.title,desc:rb.desc+' · '+rb.qs.length+' questions. Pick an option or show the answer; the explanation of every option opens.',back:function(){ self.setState({browse:null}); self.top(); }};
+    }
+    if(view==='run'){
+      var run=S.run, rr=RUNS[run.id]; var q=rr.qs[run.idx]; var ch=run.ans[q.id];
+      var cardv=this.card(q,{mode:'run',chosen:ch,reveal:false,pick:function(i){ var ans=Object.assign({},run.ans); if(ans[q.id]===i) delete ans[q.id]; else ans[q.id]=i; self.setState({run:Object.assign({},run,{ans:ans})}); }});
+      v.cards=[cardv];
+      var answered=Object.keys(run.ans).length; var el=Math.floor((S.now-run.t0)/1000); var remain=run.limit-el;
+      v.run={title:rr.title,cur:run.idx+1,total:rr.qs.length,showClock:run.limit>0,clock:clock(remain),clockCls:remain<=300?'warn':'',pct:Math.round(100*answered/rr.qs.length)+'%',
+        firstDis:run.idx<=0,lastDis:run.idx>=rr.qs.length-1,
+        prev:function(){ self.setState({run:Object.assign({},run,{idx:run.idx-1,confirm:false})}); self.top(); },
+        next:function(){ self.setState({run:Object.assign({},run,{idx:run.idx+1,confirm:false})}); self.top(); },
+        ask:function(){ self.setState({run:Object.assign({},run,{confirm:true})}); },
+        cancel:function(){ self.setState({run:Object.assign({},run,{confirm:false})}); },
+        quit:function(){ self.setState({run:null}); self.top(); },
+        finish:function(){ self.finish(); },
+        confirm:!!run.confirm, blankMsg:(rr.qs.length-answered)>0?((rr.qs.length-answered)+' question'+((rr.qs.length-answered)===1?' is':'s are')+' blank. Do you want to finish the exam?'):'All questions are answered. Do you want to finish the exam?'};
+      v.pal=rr.qs.map(function(x,i){ return {n:i+1,cls:(i===run.idx?'now':(run.ans[x.id]!==undefined?'done':'')),go:function(){ self.setState({run:Object.assign({},run,{idx:i,confirm:false})}); self.top(); }}; });
+    }
+    if(view==='result'){
+      var run2=S.run, r2=RUNS[run2.id], rs=run2.res;
+      v.res={title:r2.title,note:rs.canc?(rs.canc+' cancelled question'+(rs.canc===1?' was':'s were')+' not counted.'):'The score is the number of correct answers divided by the number of answerable questions.',pct:rs.pct,ok:rs.ok,bad:rs.bad,blank:rs.blank,time:clock(rs.secs),subs:rs.subs,
+        again:function(){ self.startRun(run2.id); },close:function(){ self.setState({run:null}); self.top(); }};
+      var rfd=[['all','All'],['wrong','Wrong'],['blank','Blank']];
+      v.rfs=rfd.map(function(f){ return {label:f[1],on:S.rf===f[0]?'true':'false',go:function(){ self.setState({rf:f[0],page:0}); }}; });
+      var list=r2.qs.filter(function(q){ var a=run2.ans[q.id]; if(S.rf==='wrong') return q.k>=0&&a!==undefined&&!isOk(q,a); if(S.rf==='blank') return q.k>=0&&a===undefined; return true; });
+      var pv=this.pagerVals(list.length); v.empty=list.length===0; Object.assign(v,pv);
+      v.cards=list.slice(pv.page*PS,pv.page*PS+PS).map(function(q){ return self.card(q,{mode:'review',chosen:run2.ans[q.id],reveal:true}); });
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>
