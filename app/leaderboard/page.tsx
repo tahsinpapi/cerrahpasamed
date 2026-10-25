@@ -20,15 +20,15 @@ export default async function LeaderboardPage() {
   return (
     <section className="card card-wide" aria-labelledby="lb-title">
       <h1 id="lb-title">Leaderboard</h1>
-      <p className="lede">The top 50 by points. Only people who chose a nickname and switched it on appear.</p>
+      <p className="lede">The top 50 by points. Everyone appears under their nickname; nobody&apos;s email is shown.</p>
 
       {error ? (
         <p className="banner banner-warn" role="status">
-          The leaderboard could not be loaded. Did you run <code>0002_study_progress.sql</code> in your Supabase project?
+          The leaderboard could not be loaded. Did you run all the files in <code>supabase/migrations/</code> in your Supabase project?
         </p>
       ) : rows.length === 0 ? (
         <p className="banner banner-warn" role="status">
-          Nobody is on the leaderboard yet. Be the first: <Link href="/account">pick a nickname</Link>.
+          Nobody has a nickname yet. Be the first: <Link href="/account">pick a nickname</Link>.
         </p>
       ) : (
         <div className="table-wrap">
@@ -63,7 +63,7 @@ export default async function LeaderboardPage() {
 
       {!error && !meOnBoard && (
         <p className="hint">
-          You are not on the board. <Link href="/account">Choose a nickname and switch it on</Link> to join in.
+          You are not on the board yet. <Link href="/account">Choose a nickname</Link> to join in.
         </p>
       )}
       <p className="hint">Points are reported by each player&apos;s browser, so treat the board as friendly competition.</p>

@@ -7,16 +7,19 @@ import AccountForm from './account-form';
 
 export const metadata: Metadata = { title: 'Account' };
 
-export default async function AccountPage() {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   const user = await requireUser();
+  const { welcome } = await searchParams;
   const supabase = await createClient();
 
   const [profile, progress] = await Promise.all([
-    supabase.from('profiles').select('display_name, leaderboard_opt_in, created_at').eq('id', user.id).maybeSingle(),
+    supabase.from('profiles').select('display_name, created_at').eq('id', user.id).maybeSingle(),
     supabase.from('study_progress').select('xp_total').eq('user_id', user.id).maybeSingle(),
   ]);
   if (profile.error) console.error('profile read failed:', profile.error.code, profile.error.message);
 
+  const nickname = profile.data?.display_name ?? '';
+  const firstTime = !profile.error && nickname === '';
   const xp: number = progress.data?.xp_total ?? 0;
   const lvl = levelFor(xp);
 
@@ -27,9 +30,16 @@ export default async function AccountPage() {
         Signed in as <strong>{user.email}</strong>. Your email is never shown to other people.
       </p>
 
+      {firstTime && (
+        <p className="banner banner-warn" role="status">
+          {welcome ? 'One last step: ' : ''}choose a nickname to start studying. Everyone is on the leaderboard under their
+          nickname.
+        </p>
+      )}
+
       {profile.error && (
         <p className="banner banner-warn" role="status">
-          Your profile could not be loaded. Did you run both files in <code>supabase/migrations/</code> in your Supabase
+          Your profile could not be loaded. Did you run all the files in <code>supabase/migrations/</code> in your Supabase
           project?
         </p>
       )}
@@ -55,16 +65,15 @@ export default async function AccountPage() {
         </div>
       </dl>
 
-      <h2>Leaderboard</h2>
-      <p className="lede">
-        Pick a nickname and switch the leaderboard on to compete with your classmates. Others see only your nickname and
-        points.
-      </p>
-      <AccountForm nickname={profile.data?.display_name ?? ''} optIn={Boolean(profile.data?.leaderboard_opt_in)} />
+      <h2>Nickname</h2>
+      <p className="lede">Everyone appears on the leaderboard. Others see only your nickname and your points.</p>
+      <AccountForm nickname={nickname} firstTime={firstTime} />
 
-      <p className="switch">
-        <Link href="/study">Back to studying</Link> · <Link href="/leaderboard">See the leaderboard</Link>
-      </p>
+      {!firstTime && (
+        <p className="switch">
+          <Link href="/study">Back to studying</Link> · <Link href="/leaderboard">See the leaderboard</Link>
+        </p>
+      )}
     </section>
   );
 }

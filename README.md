@@ -5,8 +5,8 @@ A members-only copy of the Locomotor study site, behind email-and-password accou
 - `/signup` and `/login`: validation, clear errors, show/hide password, return to the page you wanted
 - `/study`: the full study site (questions, flashcards, exams, notes). **Only signed-in users can open it**
 - Progress is saved to your account, so it follows you from phone to laptop
-- `/leaderboard`: opt-in ranking by points, shown by nickname only
-- `/account`: nickname, leaderboard switch, level and points
+- `/leaderboard`: everyone is on it, ranked by points and shown by nickname only
+- `/account`: nickname, level and points. **A nickname is required before the study page opens**
 - **Log out** in the navbar and in the study page's top bar
 
 Passwords are never stored by this code: Supabase Auth keeps them hashed. Session cookies are httpOnly (`lib/supabase/cookie-options.ts`).
@@ -15,10 +15,10 @@ Passwords are never stored by this code: Supabase Auth keeps them hashed. Sessio
 
 1. Unzip this one into a **new folder**.
 2. Copy your old `.env.local` into it.
-3. In Supabase, **SQL Editor → New query**, paste `supabase/migrations/0002_study_progress.sql`, **Run**. (`0001` must have been run before; both are safe to run twice.)
+3. In Supabase, **SQL Editor → New query**: paste `supabase/migrations/0002_study_progress.sql` and **Run**, then paste `supabase/migrations/0003_leaderboard_for_everyone.sql` and **Run**. (`0001` must have been run before; all three are safe to run twice, and must be run in order.)
 4. In the new folder: `npm install`, then `npm run dev`, then open <http://localhost:3000>.
 
-Starting from nothing instead? Create a Supabase project, run `0001_profiles.sql` and then `0002_study_progress.sql`, copy `.env.example` to `.env.local`, fill in the URL and publishable key, and follow the same steps. In Supabase: **Authentication → URL Configuration**: Site URL `http://localhost:3000`, Redirect URL `http://localhost:3000/auth/confirm`.
+Starting from nothing instead? Create a Supabase project, run `0001_profiles.sql`, `0002_study_progress.sql` and `0003_leaderboard_for_everyone.sql` in that order, copy `.env.example` to `.env.local`, fill in the URL and publishable key, and follow the same steps. In Supabase: **Authentication → URL Configuration**: Site URL `http://localhost:3000`, Redirect URL `http://localhost:3000/auth/confirm`.
 
 ## 2. Putting it online (Vercel is the easiest)
 
@@ -39,8 +39,8 @@ The app has to be online for your classmates to use it; right now it only runs o
 | `app/study-files/[...path]/route.ts` | Sends `data.json` and the pictures, to signed-in users only. Only those two kinds of file can be asked for; file names are checked so `../` tricks fail. |
 | `public/study-runtime/sync.js` | Runs in the browser before the study page starts. Loads your saved progress, then sends changes to the server a moment after you make them. Shows "Saving… / Saved" in the top bar. |
 | `app/api/progress/route.ts` | Reads and saves your progress. The server drops unknown ids, clamps numbers, and works out your points itself. |
-| `app/account`, `app/leaderboard`, `app/actions/profile.ts` | Nickname, opt-in, ranking. |
-| `supabase/migrations/0002_study_progress.sql` | `study_progress` table, nickname rules, the leaderboard function. Row-level security: you can only read and write your own progress. |
+| `app/account`, `app/leaderboard`, `app/actions/profile.ts` | Nickname (required), ranking. `app/study/route.ts` sends anyone without a nickname to `/account` first. |
+| `supabase/migrations/0002_study_progress.sql`, `0003_leaderboard_for_everyone.sql` | `study_progress` table, nickname rules, the leaderboard function (0003 removes the opt-in switch and lists everyone with a nickname, with 0 points if they have not studied yet). Row-level security: you can only read and write your own progress, and a nickname can be changed but never removed. |
 | `lib/study/progress.ts` | The points formula and the progress checks (pure code, unit-tested). |
 
 ### Two devices
@@ -51,7 +51,7 @@ If you study offline, the progress stays on that device and is sent next time yo
 
 ### The leaderboard
 
-- Off by default. Switching it on needs a nickname (3 to 24 characters, no `@`), and nicknames are unique. Other people see only the nickname and the points, never the email.
+- Everyone is on it. Each account must choose a nickname (3 to 24 characters, no `@`, unique) before the study page opens; existing accounts are asked on their next visit. Other people see only the nickname and the points, never the email. Anyone who has not chosen a nickname yet is simply not listed.
 - **Points come from the browser, so a technically skilled classmate could fake them.** The server limits what is possible (it only accepts real question ids and recomputes the total, so nobody can invent more points than the question bank can give), but it cannot prove someone really answered a question. That is fine for friends, not for a prize.
 - Points use the same formula as the study page: 10 per correct question (15 for hard ones), 5 per correct exam answer plus 100 for 80% or more, 3 per flashcard marked "Got it".
 
@@ -89,8 +89,8 @@ npm run typecheck
 This was written in a workspace with no access to the npm registry, so **`npm install`, `next build` and the Next.js pages have not been run by me.** What was checked:
 
 - **Unit tests** pass: validation, redirect safety, error messages, nicknames, the points formula and progress checks, and the private-file reader (including `../` attacks) running against the real `private/` folder.
-- **SQL:** both migrations were run on a real PostgreSQL 16 (fresh, upgrading from the first version, and run twice) with checks that people see and edit only their own rows, that the leaderboard function shows only opted-in nicknames, and that email-derived names are cleared.
+- **SQL:** all three migrations were run on a real PostgreSQL 16 (fresh, upgrading from the first version, and run twice) with checks that people see and edit only their own rows, that the leaderboard lists every account with a nickname (and no one without), that a nickname can be changed but not removed, and that email-derived names are cleared.
 - **Study page in a real browser** (Chromium), against a stand-in server that serves the same `private/` files and runs the same progress-checking code as the real routes, with an in-memory table in place of Supabase. 47 checks, all passing: signed-out visitors are refused, all 80 pictures load, points on the page equal the points the server computes (including the 80% exam bonus), a second device receives the progress, a different account on the same browser never sees the first one's progress, the two-device clash is refused with a Reload button, server errors and an unreachable server are handled and recover, and logout works. The earlier regression scripts for the study page itself were also run against the members version and gave the same results, apart from the top bar making the page 42 px taller and one scenario (a new browser holding old local progress, signing in to an account that already has saved progress) where the saved copy wins, by design.
 - **TypeScript** was compiled against stand-in type definitions for React, Next.js and Supabase. That catches mistakes in this project's own logic, not mismatches with the real libraries.
 
-**Not checked:** the real Next.js routes and pages (`app/**`), the real Supabase login and row-level security through the Supabase client, the confirmation-email flow, and anything on Vercel. If `npm run dev` or `npm run build` reports an error, it is most likely a small version mismatch; send me the message and I will fix it.
+**Not checked:** the real Next.js routes and pages (`app/**`, including the nickname step before the study page), the real Supabase login and row-level security through the Supabase client, the confirmation-email flow, and anything on Vercel. If `npm run dev` or `npm run build` reports an error, it is most likely a small version mismatch; send me the message and I will fix it.

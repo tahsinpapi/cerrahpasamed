@@ -1,17 +1,15 @@
 'use client';
 
-import { useActionState, useId } from 'react';
+import { useActionState } from 'react';
 import { saveProfile, type ProfileState } from '@/app/actions/profile';
 import SubmitButton from '@/components/submit-button';
 import TextField from '@/components/text-field';
 
-export default function AccountForm({ nickname, optIn }: { nickname: string; optIn: boolean }) {
+export default function AccountForm({ nickname, firstTime }: { nickname: string; firstTime: boolean }) {
   const [state, formAction] = useActionState<ProfileState, FormData>(saveProfile, {});
-  const checkId = useId();
 
   // After a save, show what was saved; before that, what is stored.
   const shownNickname = state.nickname ?? nickname;
-  const shownOptIn = state.optIn ?? optIn;
 
   return (
     <form action={formAction} noValidate>
@@ -25,15 +23,12 @@ export default function AccountForm({ nickname, optIn }: { nickname: string; opt
           {state.message}
         </p>
       )}
-      <TextField label="Nickname" name="nickname" autoComplete="nickname" defaultValue={shownNickname} required={false} />
+      <input type="hidden" name="first" value={firstTime ? '1' : '0'} />
+      <TextField label="Nickname" name="nickname" autoComplete="nickname" defaultValue={shownNickname} />
       <p className="hint" style={{ marginTop: '-0.5rem', marginBottom: '1rem' }}>
-        3 to 24 characters. Do not use your real full name or your email.
+        3 to 24 characters. Everyone sees it on the leaderboard, so do not use your email or your full name.
       </p>
-      <div className="check">
-        <input id={checkId} type="checkbox" name="optin" defaultChecked={shownOptIn} />
-        <label htmlFor={checkId}>Show me on the leaderboard</label>
-      </div>
-      <SubmitButton pendingLabel="Saving…">Save</SubmitButton>
+      <SubmitButton pendingLabel="Saving…">{firstTime ? 'Save and start studying' : 'Save'}</SubmitButton>
     </form>
   );
 }
