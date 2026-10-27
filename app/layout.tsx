@@ -4,8 +4,8 @@ import Navbar from '@/components/navbar';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Locomotor Members', template: '%s · Locomotor Members' },
-  description: 'Members-only study site for the Locomotor System course.',
+  title: { default: 'Cardiovascular 2002 Members', template: '%s · Cardiovascular 2002 Members' },
+  description: 'Members-only study site for the Cardiovascular System 2002 course.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

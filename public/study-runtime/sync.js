@@ -12,9 +12,9 @@
  */
 (function () {
   'use strict';
-  var SB = 'lokomotor-sb.v1';
-  var XP = 'lokomotor-xp.v1';
-  var SYNC = 'lokomotor-sync.v1';
+  var SB = 'cv2002-sb.v1';
+  var XP = 'cv2002-xp.v1';
+  var SYNC = 'cv2002-sync.v1';
   var DELAY = 1500;
   var OFFLINE = 'Offline: progress is kept on this device only';
 

@@ -10,7 +10,7 @@ export default async function Navbar() {
     <header className="nav">
       <nav className="nav-inner" aria-label="Main">
         <Link href={user ? '/study' : '/login'} className="brand">
-          Locomotor Members
+          Cardiovascular 2002 Members
         </Link>
         <div className="nav-right">
           {user ? (

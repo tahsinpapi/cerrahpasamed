@@ -1,8 +1,8 @@
 {
   "name": "auth-starter",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Members-only Locomotor study site: email + password accounts, saved progress and a leaderboard (Next.js App Router + Supabase).",
+  "description": "Members-only Cardiovascular System 2002 study site: email + password accounts, saved progress and a leaderboard (Next.js App Router + Supabase).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

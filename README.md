@@ -1,6 +1,6 @@
-# Locomotor Members: Next.js + Supabase
+# Cardiovascular 2002 Members: Next.js + Supabase
 
-A members-only copy of the Locomotor study site, behind email-and-password accounts.
+A members-only copy of the Cardiovascular System 2002 study site, behind email-and-password accounts.
 
 - `/signup` and `/login`: validation, clear errors, show/hide password, return to the page you wanted
 - `/study`: the full study site (questions, flashcards, exams, notes). **Only signed-in users can open it**
@@ -10,6 +10,10 @@ A members-only copy of the Locomotor study site, behind email-and-password accou
 - **Log out** in the navbar and in the study page's top bar
 
 Passwords are never stored by this code: Supabase Auth keeps them hashed. Session cookies are httpOnly (`lib/supabase/cookie-options.ts`).
+
+## 0. Upgrading from the Locomotor version
+
+This version carries the new Cardiovascular System 2002 content. Replace the project files as before (keep `.env.local`). No new SQL is needed. Accounts and nicknames stay, but **points and progress restart for everyone**, because the question ids are new (the server drops ids it does not know).
 
 ## 1. Upgrading from the first version (login only)
 
@@ -26,7 +30,7 @@ The app has to be online for your classmates to use it; right now it only runs o
 
 1. Put this folder in a GitHub repository. Make sure the **`private/` folder is included** (it holds the questions) and `.env.local` is **not** (the `.gitignore` already handles that). No GitHub? Running `npx vercel` inside the folder uploads it directly; it skips what `.gitignore` lists.
 2. On <https://vercel.com>: **Add New → Project**, pick the repository. Framework: Next.js (detected automatically).
-3. Under **Environment Variables** add the same three values as in `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your Vercel address, e.g. `https://locomotor-members.vercel.app`). Deploy.
+3. Under **Environment Variables** add the same three values as in `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your Vercel address, e.g. `https://cv2002-members.vercel.app`). Deploy.
 4. In Supabase, **Authentication → URL Configuration**: set **Site URL** to the same address, and add `https://YOUR-ADDRESS/auth/confirm` to **Redirect URLs**.
 5. Supabase's built-in email sender is rate-limited (a few emails per hour). If many people sign up, add your own SMTP provider under Authentication settings.
 
@@ -34,7 +38,7 @@ The app has to be online for your classmates to use it; right now it only runs o
 
 | Path | What it does |
 | --- | --- |
-| `private/study.html`, `private/data.json`, `private/img/` | The study site: page, questions/cards/notes, and the 80 pictures. This folder is **outside `public/`**, so the web server never hands it out by itself. |
+| `private/study.html`, `private/data.json`, `private/img/` | The study site: page, questions/cards/notes, and the 6 pictures. This folder is **outside `public/`**, so the web server never hands it out by itself. |
 | `app/study/route.ts` | Sends `study.html` to signed-in users. Everyone else gets a redirect to `/login` (from `proxy.ts`) or a 401 (this route checks too). |
 | `app/study-files/[...path]/route.ts` | Sends `data.json` and the pictures, to signed-in users only. Only those two kinds of file can be asked for; file names are checked so `../` tricks fail. |
 | `public/study-runtime/sync.js` | Runs in the browser before the study page starts. Loads your saved progress, then sends changes to the server a moment after you make them. Shows "Saving… / Saved" in the top bar. |
@@ -90,7 +94,7 @@ This was written in a workspace with no access to the npm registry, so **`npm in
 
 - **Unit tests** pass: validation, redirect safety, error messages, nicknames, the points formula and progress checks, and the private-file reader (including `../` attacks) running against the real `private/` folder.
 - **SQL:** all three migrations were run on a real PostgreSQL 16 (fresh, upgrading from the first version, and run twice) with checks that people see and edit only their own rows, that the leaderboard lists every account with a nickname (and no one without), that a nickname can be changed but not removed, and that email-derived names are cleared.
-- **Study page in a real browser** (Chromium), against a stand-in server that serves the same `private/` files and runs the same progress-checking code as the real routes, with an in-memory table in place of Supabase. 47 checks, all passing: signed-out visitors are refused, all 80 pictures load, points on the page equal the points the server computes (including the 80% exam bonus), a second device receives the progress, a different account on the same browser never sees the first one's progress, the two-device clash is refused with a Reload button, server errors and an unreachable server are handled and recover, and logout works. The earlier regression scripts for the study page itself were also run against the members version and gave the same results, apart from the top bar making the page 42 px taller and one scenario (a new browser holding old local progress, signing in to an account that already has saved progress) where the saved copy wins, by design.
+- **Study page in a real browser** (Chromium), against a stand-in server that serves the same `private/` files and runs the same progress-checking code as the real routes, with an in-memory table in place of Supabase. 47 checks, all passing: signed-out visitors are refused, all pictures load, points on the page equal the points the server computes (including the 80% exam bonus), a second device receives the progress, a different account on the same browser never sees the first one's progress, the two-device clash is refused with a Reload button, server errors and an unreachable server are handled and recover, and logout works. The earlier regression scripts for the study page itself were also run against the members version and gave the same results, apart from the top bar making the page 42 px taller and one scenario (a new browser holding old local progress, signing in to an account that already has saved progress) where the saved copy wins, by design.
 - **TypeScript** was compiled against stand-in type definitions for React, Next.js and Supabase. That catches mistakes in this project's own logic, not mismatches with the real libraries.
 
 **Not checked:** the real Next.js routes and pages (`app/**`, including the nickname step before the study page), the real Supabase login and row-level security through the Supabase client, the confirmation-email flow, and anything on Vercel. If `npm run dev` or `npm run build` reports an error, it is most likely a small version mismatch; send me the message and I will fix it.
