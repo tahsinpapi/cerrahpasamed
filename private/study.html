@@ -455,7 +455,7 @@ section.view{padding-top:22px}
 
 <sc-if value="{{isExams}}" hint-placeholder-val="{{false}}">
 <section class="view">
-  <div class="section-head"><div><div class="eyebrow">Past questions</div><h1>Past exams</h1><p class="lede">The 2025 midterm, final and make-up exams plus five earlier midterms (2019-20, 2021, 2022, 2023, 2024), with an explanation for every option. Only questions on midterm topics are included for now; figure, ECG and histology-image questions that could not be reproduced are left out. Where the paper had no answer key, the answer was worked out by Claude and is marked.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">Past questions</div><h1>Past exams</h1><p class="lede">The 2025 midterm, final and make-up exams plus 15 earlier midterms, finals and make-ups (2019-2024), each with an explanation for every option. Questions that are repeated in several exams are listed once in the course sections. Figure, ECG and histology-image questions that could not be reproduced, cancelled questions and items with a doubtful key are left out; in their place, each course’s question list has original practice questions with newly drawn figures, ECG strips and graphs on the same topics (marked “Practice · original figure”). Where the paper had no answer key, the answer was worked out by Claude and is marked.</p></div></div>
   <div class="examgrid">
     <sc-for list="{{exams}}" as="m" hint-placeholder-count="4">
       <div class="examcard">
@@ -624,7 +624,7 @@ const DATA_URL = '/study-files/data.json';
 const SUBJ = [
   {c:'anat',n:'Anatomy'},{c:'phys',n:'Physiology'},{c:'pharm',n:'Pharmacology'},{c:'hist',n:'Histology and Embryology'},
   {c:'path',n:'Pathology'},{c:'biochem',n:'Biochemistry'},{c:'card',n:'Cardiology'},{c:'peds',n:'Paediatrics'},
-  {c:'ex',n:'Exercise Physiology'}
+  {c:'ex',n:'Exercise, Surgery & Other'}
 ];
 const SN = {}; SUBJ.forEach(function(s){ SN[s.c] = s.n; });
 const LET = ['A','B','C','D','E'];
@@ -903,7 +903,7 @@ class Component extends DCLogic {
     if(reveal && chosen!==undefined){ if(q.k<0){verdict='Question cancelled'; vcls='';} else if(isOk(q,chosen)){verdict='Correct'; vcls='ok';} else {verdict='Wrong'; vcls='bad';} }
     var hasOff = reveal && q.off!==undefined;
     return {
-      subjName:SN[q.s]||q.s, srcLabel:q.src==='past'?q.ex.title:(q.pe?'Past exam question':(q.lv===2?'Practice · hard':'Practice question')),
+      subjName:SN[q.s]||q.s, srcLabel:q.src==='past'?q.ex.title:(q.pe?'Past exam question':(q.img&&!q.pe?'Practice · original figure':(q.lv===2?'Practice · hard':'Practice question'))),
       where:q.src==='past'?('Question '+q.n):(q.pe||q.id), topic:q.t, stem:q.q, hasImg:!!q.img, img:q.img||'', opts:opts,
       showVerdict:verdict!=='', verdict:verdict, vcls:vcls,
       hasOff:hasOff, offText:hasOff?('Official answer key: '+LET[q.off]+'. Accepted as correct in this solution: '+LET[q.k]+'. Both are counted as correct when the exam is scored.'):'',
@@ -1068,8 +1068,8 @@ class Component extends DCLogic {
       var rows=SUBJ.map(function(s){ var cells=ex.map(function(e){ var c=e.qs.filter(function(q){return q.s===s.c;}).length; return {v:c?String(c):'·',cls:c?'':'z'}; }); var t=0; ex.forEach(function(e){ t+=e.qs.filter(function(q){return q.s===s.c;}).length; }); return {name:s.n,cells:cells,t:t}; }).filter(function(r){return r.t>0;});
       var mx=Math.max.apply(null,rows.map(function(r){return r.t;}));
       v.dRows=rows.map(function(r){ return {name:r.name,cells:r.cells,total:String(r.t),share:(100*r.t/tot).toFixed(1)+'%',w:Math.round(100*r.t/mx)+'%'}; });
-      v.dGrid='minmax(150px,1.4fr) repeat('+ex.length+',minmax(36px,.5fr)) 56px 64px minmax(80px,1fr)';
-      v.distLede='Course distribution of '+tot+' past-exam questions (columns: CM = midterms 2025, 2024, 2023, 2022, 2021, 2019-20; CF25 = final 2025; CB26 = make-up 2026). The weight bar shows each course\'s share of the total; the mocks follow the same nine courses.';
+      v.dGrid='minmax(150px,1.4fr) repeat('+ex.length+',minmax(46px,.5fr)) 56px 64px minmax(80px,1fr)';
+      v.distLede='Course distribution of '+tot+' past-exam questions (columns: CM = midterm, CF = final, CR/CB = make-up, followed by the year; for example CM24 = midterm 2024, CF23 = final 2023). The weight bar shows each course\'s share of the total; the mocks follow the same nine courses.';
       v.mockComps=(DATA.mocks||[]).map(function(m){ return {title:m.title,comp:compStr(RUNS[m.id].qs)}; });
     }
     v.timerOn=S.timerOn?'true':'false'; v.timerLabel=S.timerOn?'On':'Off';
