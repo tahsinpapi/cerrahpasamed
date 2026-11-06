@@ -669,17 +669,17 @@ class Component extends DCLogic {
   constructor(props){
     super(props);
     var st = this.readStore();
-    this.state = Object.assign({loaded:false,failed:false,tab:'courses',subj:'anat',csub:null,filt:'all',page:0,browse:null,pre:null,timerOn:true,run:null,now:Date.now(),rf:'all',zoom:null,pr:{},best:{},wrong:{},rv:{},fc:{},xp:{q:{},e:{},f:{},d:[],s:0},toast:'',shareMsg:'',xpConf:false,qConf:false,hx:0,xo:{},fcSubj:'all',fcSrc:'all',fcSt:'all',fcShuf:false,fcSeed:1,fcRound:null,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}, st);
+    this.state = Object.assign({loaded:false,failed:false,tab:'courses',subj:'anat',csub:null,filt:'all',page:0,browse:null,pre:null,timerOn:true,run:null,now:Date.now(),rf:'all',zoom:null,pr:{},best:{},wrong:{},rv:{},fc:{},xp:{q:{},e:{},f:{},d:[],s:0},toast:'',shareMsg:'',xpConf:false,qConf:false,hx:1,hxs:0,xo:{},fcSubj:'all',fcSrc:'all',fcSt:'all',fcShuf:false,fcSeed:1,fcRound:null,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}, st);
     this._m = {};
   }
   readStore(){
     var out={};
-    try{ var s=localStorage.getItem('cv2002-sb.v1'); if(s){ var o=JSON.parse(s); out={pr:o.pr||{},best:o.best||{},wrong:o.wrong||{},fc:o.fc||{},hx:o.hx?1:0}; } }catch(e){}
+    try{ var s=localStorage.getItem('cv2002-sb.v1'); if(s){ var o=JSON.parse(s); out={pr:o.pr||{},best:o.best||{},wrong:o.wrong||{},fc:o.fc||{},hxs:o.hxs?1:0,hx:o.hxs?(o.hx?1:0):1}; } }catch(e){}
     try{ var x=localStorage.getItem('cv2002-xp.v1'); if(x){ var p=JSON.parse(x); out.xp={q:p.q||{},e:p.e||{},f:p.f||{},d:Array.isArray(p.d)?p.d:[],s:p.s?1:0}; } }catch(e){}
     return out;
   }
   saveStore(){
-    try{ localStorage.setItem('cv2002-sb.v1', JSON.stringify({pr:this.state.pr,best:this.state.best,wrong:this.state.wrong,fc:this.state.fc,hx:this.state.hx?1:0})); }catch(e){}
+    try{ localStorage.setItem('cv2002-sb.v1', JSON.stringify({pr:this.state.pr,best:this.state.best,wrong:this.state.wrong,fc:this.state.fc,hx:this.state.hx?1:0,hxs:this.state.hxs?1:0})); }catch(e){}
     try{ localStorage.setItem('cv2002-xp.v1', JSON.stringify(this.state.xp)); }catch(e){}
   }
   componentDidMount(){
@@ -941,7 +941,7 @@ class Component extends DCLogic {
     v.tabs = view==='run' ? [] : tabdef.map(function(t){ return {label:t[1],sel:(S.tab===t[0])?'true':'false',go:function(){ self.setState({tab:t[0],pre:null,browse:null,run:null,page:0}); self.top(); }}; });
     v.toastOn=!!S.toast; v.toastMsg=S.toast;
     v.hxOn=S.hx?'true':'false'; v.hxLabel=S.hx?'On':'Off';
-    v.toggleHx=function(){ self.setState({hx:S.hx?0:1,xo:{}},function(){ this.saveStore(); }.bind(self)); };
+    v.toggleHx=function(){ self.setState({hx:S.hx?0:1,hxs:1,xo:{}},function(){ this.saveStore(); }.bind(self)); };
     v.goLevel=function(){ self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); };
     v.showPill=view!=='run'; v.lvPill='';
     if(view!=='run'){ var ps=this.xpStats(S.xp); v.lvPill='Lv '+ps.level+' · '+fmt(ps.total)+' XP'; }

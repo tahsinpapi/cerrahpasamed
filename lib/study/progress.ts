@@ -31,6 +31,7 @@ export type Sb = {
   wrong: Record<string, number>; // "my mistakes"
   fc: Record<string, number>; // flashcards: 1 = got it
   hx: number; // "hide explanations when I am right"
+  hxs: number; // 1 once the user has chosen hx themselves (until then the default is on)
 };
 export type Xp = {
   q: Record<string, number>; // questions answered correctly at least once
@@ -55,7 +56,7 @@ function int(v: unknown, min: number, max: number): number | null {
 
 export function emptyProgress(): Progress {
   return {
-    sb: { pr: dict(), best: dict(), wrong: dict(), fc: dict(), hx: 0 },
+    sb: { pr: dict(), best: dict(), wrong: dict(), fc: dict(), hx: 0, hxs: 0 },
     xp: { q: dict(), e: dict(), f: dict(), d: [], s: 0 },
   };
 }
@@ -98,6 +99,7 @@ export function sanitizeProgress(input: unknown, ref: Reference): Progress {
     }
   }
   out.sb.hx = sb.hx ? 1 : 0;
+  out.sb.hxs = sb.hxs ? 1 : 0;
 
   if (isObj(xp.q)) {
     for (const id of Object.keys(xp.q)) if (hasOwn(ref.lv, id) && xp.q[id]) out.xp.q[id] = 1;
