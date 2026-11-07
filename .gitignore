@@ -7,7 +7,3 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-
-# files the Claude app saves next to the project
-Claude outputs/
-*.zip
