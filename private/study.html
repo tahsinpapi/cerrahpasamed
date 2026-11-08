@@ -90,6 +90,7 @@ section.view{padding-top:22px}
 .note h3{color:var(--drape);margin-bottom:6px}
 .note ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
 .note.wide{grid-column:1/-1}
+.fig.dgm{grid-column:1/-1}
 .figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);align-items:start}
 .fig{margin:0;display:grid;gap:6px;min-width:0}
 .figbtn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;overflow:hidden;line-height:0}
@@ -269,7 +270,7 @@ section.view{padding-top:22px}
           <sc-for list="{{notes}}" as="n" hint-placeholder-count="2">
             <div class="panel note {{n.wide}}"><h3>{{n.h}}</h3><ul><sc-for list="{{n.pts}}" as="p"><li>{{p}}</li></sc-for></ul>
               <sc-if value="{{n.hasFigs}}"><div class="figs">
-                <sc-for list="{{n.figs}}" as="f"><figure class="fig"><button class="figbtn" onClick="{{f.open}}" aria-label="{{f.label}}"><img src="{{f.src}}" alt="{{f.alt}}" loading="lazy"><span class="zoomhint">Enlarge</span></button><figcaption><span class="figkind {{f.kcls}}">{{f.kind}}</span>{{f.cap}}</figcaption></figure></sc-for>
+                <sc-for list="{{n.figs}}" as="f"><figure class="fig {{f.fcls}}"><button class="figbtn" onClick="{{f.open}}" aria-label="{{f.label}}"><img src="{{f.src}}" alt="{{f.alt}}" loading="lazy"><span class="zoomhint">Enlarge</span></button><figcaption><span class="figkind {{f.kcls}}">{{f.kind}}</span>{{f.cap}}</figcaption></figure></sc-for>
               </div></sc-if>
             </div>
           </sc-for>
@@ -659,7 +660,7 @@ function initData(d){
   DATA.exams.forEach(function(e){ RUNS[e.id]={id:e.id,title:e.title,desc:e.kind,date:e.date,qs:e.qs,kind:'past'}; });
   (DATA.mocks || []).forEach(function(m){ RUNS[m.id]={id:m.id,title:m.title,desc:m.desc,date:'',qs:m.qids.map(function(i){return BYID[i];}).filter(Boolean),kind:'mock'}; });
 }
-function figSrc(f){ if(f.t==='svg'){ if(!f._u) f._u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.d); return f._u; } return f.u; }
+function figSrc(f){ if(f.t==='svg'){ if(!f._u) f._u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.d); return f._u; } return f.u||f.img; }
 function isOk(q,i){ return q.k>=0 && (i===q.k || (q.off!==undefined && i===q.off)); }
 function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 function clock(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
@@ -969,7 +970,7 @@ class Component extends DCLogic {
       v.showNotes=cs==='notes'; v.showTopics=cs==='topics'; v.showQs=cs==='qs';
       var fcN=CARDS.filter(function(c){return c.s===cur;}).length; v.hasFc=fcN>0; v.fcBtnLabel='Study '+fcN+' flashcards for this course';
       v.goFc=function(){ self.fcReset({tab:'cards',fcSubj:cur,fcSrc:'all',fcSt:'all'}); self.top(); };
-      var anyFig=notes.some(function(n){ return n.figs && n.figs.length>0; }); v.notes=notes.map(function(n){ var fg=(n.figs||[]).map(function(f){ var src=figSrc(f); var isImg=f.t==='img'; return {src:src,alt:f.a,cap:f.c,kind:isImg?'Lecture slide':'Diagram',kcls:isImg?'photo':'',label:'Enlarge: '+f.a,open:function(){ self.setState({zoom:{src:src,alt:f.a,cap:f.c}}); }}; }); return {h:n.h,pts:n.pts,figs:fg,hasFigs:fg.length>0,wide:anyFig?'wide':''}; }); v.noNotes=notes.length===0;
+      var anyFig=notes.some(function(n){ return n.figs && n.figs.length>0; }); v.notes=notes.map(function(n){ var fg=(n.figs||[]).map(function(f){ var src=figSrc(f); var isImg=f.t==='img'; return {src:src,alt:f.a,cap:f.c,kind:isImg?'Lecture slide':'Diagram',kcls:isImg?'photo':'',fcls:isImg?'':'dgm',label:'Enlarge: '+f.a,open:function(){ self.setState({zoom:{src:src,alt:f.a,cap:f.c}}); }}; }); return {h:n.h,pts:n.pts,figs:fg,hasFigs:fg.length>0,wide:anyFig?'wide':''}; }); v.noNotes=notes.length===0;
       if(cs==='topics'){
         var tc={}; QS.filter(function(q){return q.s===cur && q.src==='past';}).forEach(function(q){ tc[q.t]=(tc[q.t]||0)+1; });
         v.topics=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]||a.localeCompare(b,'en');}).map(function(t){return {t:t,n:tc[t]};});
