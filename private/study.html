@@ -82,6 +82,8 @@ section.view{padding-top:22px}
 .slist button[aria-current="true"]{background:var(--drape-soft);font-weight:600;box-shadow:inset 4px 0 0 var(--drape)}
 .slist .n{font-family:var(--mono);color:var(--muted);font-size:.78rem;white-space:nowrap}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.starbtn{margin-left:auto;font:600 .88rem var(--body);border:1px solid var(--rule,#c9cfd8);background:#fff;color:#7a5b00;padding:4px 10px;border-radius:999px;cursor:pointer;min-height:32px}
+.starbtn[aria-pressed="true"]{background:#fff3c4;border-color:#d9a900;color:#5a4200}
 .tag{display:inline-block;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;padding:2px 8px;border-radius:4px;background:var(--drape-soft);color:var(--drape)}
 .tag.cad{background:var(--brass-soft);color:var(--brass)}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
@@ -296,7 +298,7 @@ section.view{padding-top:22px}
         <div class="cards">
           <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
-  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span><button class="starbtn" aria-pressed="{{c.starOn}}" onClick="{{c.toggleStar}}">{{c.starLbl}}</button></div>
   <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
   <p class="qstem">{{c.stem}}</p>
   <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
@@ -503,7 +505,7 @@ section.view{padding-top:22px}
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
-  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span><button class="starbtn" aria-pressed="{{c.starOn}}" onClick="{{c.toggleStar}}">{{c.starLbl}}</button></div>
   <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
   <p class="qstem">{{c.stem}}</p>
   <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
@@ -540,7 +542,7 @@ section.view{padding-top:22px}
       <div class="cards">
         <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
-  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span><button class="starbtn" aria-pressed="{{c.starOn}}" onClick="{{c.toggleStar}}">{{c.starLbl}}</button></div>
   <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
   <p class="qstem">{{c.stem}}</p>
   <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
@@ -582,7 +584,7 @@ section.view{padding-top:22px}
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
-  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span></div>
+  <div class="qmeta"><span class="tag">{{c.subjName}}</span><span class="tag cad">{{c.srcLabel}}</span><span>{{c.where}}</span><span>{{c.topic}}</span><button class="starbtn" aria-pressed="{{c.starOn}}" onClick="{{c.toggleStar}}">{{c.starLbl}}</button></div>
   <sc-if value="{{c.hasAlso}}"><p class="alsoask">{{c.alsoTxt}}</p></sc-if>
   <p class="qstem">{{c.stem}}</p>
   <sc-if value="{{c.canHide}}"><div class="revealbar"><span>The answer is showing.</span><button class="btn" onClick="{{c.hide}}">← Go back and solve it without help</button></div></sc-if>
@@ -670,17 +672,17 @@ class Component extends DCLogic {
   constructor(props){
     super(props);
     var st = this.readStore();
-    this.state = Object.assign({loaded:false,failed:false,tab:'courses',subj:'anat',csub:null,filt:'all',page:0,browse:null,pre:null,timerOn:true,run:null,now:Date.now(),rf:'all',zoom:null,pr:{},best:{},wrong:{},rv:{},fc:{},xp:{q:{},e:{},f:{},d:[],s:0},toast:'',shareMsg:'',xpConf:false,qConf:false,hx:1,hxs:0,xo:{},fcSubj:'all',fcSrc:'all',fcSt:'all',fcShuf:false,fcSeed:1,fcRound:null,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}, st);
+    this.state = Object.assign({loaded:false,failed:false,tab:'courses',subj:'anat',csub:null,filt:'all',page:0,browse:null,pre:null,timerOn:true,run:null,now:Date.now(),rf:'all',zoom:null,pr:{},best:{},wrong:{},star:{},rv:{},fc:{},xp:{q:{},e:{},f:{},d:[],s:0},toast:'',shareMsg:'',xpConf:false,qConf:false,hx:1,hxs:0,xo:{},fcSubj:'all',fcSrc:'all',fcSt:'all',fcShuf:false,fcSeed:1,fcRound:null,fcIdx:0,fcFlip:false,fcQuick:true,fcRes:{},fcConf:false}, st);
     this._m = {};
   }
   readStore(){
     var out={};
-    try{ var s=localStorage.getItem('cv2002-sb.v1'); if(s){ var o=JSON.parse(s); out={pr:o.pr||{},best:o.best||{},wrong:o.wrong||{},fc:o.fc||{},hxs:o.hxs?1:0,hx:o.hxs?(o.hx?1:0):1}; } }catch(e){}
+    try{ var s=localStorage.getItem('cv2002-sb.v1'); if(s){ var o=JSON.parse(s); out={pr:o.pr||{},best:o.best||{},wrong:o.wrong||{},star:o.star||{},fc:o.fc||{},hxs:o.hxs?1:0,hx:o.hxs?(o.hx?1:0):1}; } }catch(e){}
     try{ var x=localStorage.getItem('cv2002-xp.v1'); if(x){ var p=JSON.parse(x); out.xp={q:p.q||{},e:p.e||{},f:p.f||{},d:Array.isArray(p.d)?p.d:[],s:p.s?1:0}; } }catch(e){}
     return out;
   }
   saveStore(){
-    try{ localStorage.setItem('cv2002-sb.v1', JSON.stringify({pr:this.state.pr,best:this.state.best,wrong:this.state.wrong,fc:this.state.fc,hx:this.state.hx?1:0,hxs:this.state.hxs?1:0})); }catch(e){}
+    try{ localStorage.setItem('cv2002-sb.v1', JSON.stringify({pr:this.state.pr,best:this.state.best,wrong:this.state.wrong,star:this.state.star,fc:this.state.fc,hx:this.state.hx?1:0,hxs:this.state.hxs?1:0})); }catch(e){}
     try{ localStorage.setItem('cv2002-xp.v1', JSON.stringify(this.state.xp)); }catch(e){}
   }
   componentDidMount(){
@@ -913,7 +915,9 @@ class Component extends DCLogic {
       qid:q.id, hasAlso:(o.mode!=='run' && !!(q.also && q.also.length)), alsoTxt:(q.also&&q.also.length)?('Also asked in: '+q.also.join(' · ')):'',
       canShowEx:hideEx, showEx:function(){ var xo=Object.assign({},self.state.xo); xo[q.id]=true; self.setState({xo:xo}); },
       canReveal:!!o.canReveal && !reveal, reveal:function(){ self.revealQ(q); },
-      canHide:!!o.canHide, hide:function(){ self.hideQ(q); }
+      canHide:!!o.canHide, hide:function(){ self.hideQ(q); },
+      starOn:this.state.star[q.id]?'true':'false', starLbl:this.state.star[q.id]?'★ Starred':'☆ Star',
+      toggleStar:function(){ var st=Object.assign({},self.state.star); if(st[q.id]) delete st[q.id]; else st[q.id]=1; self.setState({star:st},function(){ this.saveStore(); }.bind(self)); }
     };
   }
   pagerVals(total){
@@ -938,8 +942,8 @@ class Component extends DCLogic {
     var view = S.run ? (S.run.done?'result':'run') : S.pre ? 'pre' : S.browse ? 'browse' : S.tab;
     v.isCourses=view==='courses'; v.isCards=view==='cards'; v.isLevel=view==='level'; v.isMocks=view==='mocks'; v.isExams=view==='exams'; v.isDist=view==='dist';
     v.isPre=view==='pre'; v.isBrowse=view==='browse'; v.isRun=view==='run'; v.isResult=view==='result';
-    var tabdef=[['courses','Courses'],['cards','Flashcards'],['level','My level'],['mocks','Mock exams'],['exams','Past exams'],['dist','Question distribution']].filter(function(t){ return (t[0]!=='mocks' || (DATA.mocks||[]).length>0) && (t[0]!=='cards' || CARDS.length>0); });
-    v.tabs = view==='run' ? [] : tabdef.map(function(t){ return {label:t[1],sel:(S.tab===t[0])?'true':'false',go:function(){ self.setState({tab:t[0],pre:null,browse:null,run:null,page:0}); self.top(); }}; });
+    var tabdef=[['courses','Courses'],['cards','Flashcards'],['level','My level'],['mocks','Mock exams'],['exams','Past exams'],['dist','Question distribution'],['starred','★ Starred']].filter(function(t){ return (t[0]!=='mocks' || (DATA.mocks||[]).length>0) && (t[0]!=='cards' || CARDS.length>0); });
+    v.tabs = view==='run' ? [] : tabdef.map(function(t){ var nStar=Object.keys(S.star||{}).length; return {label:t[0]==='starred'?('★ Starred ('+nStar+')'):t[1],sel:(S.tab===t[0])?'true':'false',go:function(){ if(t[0]==='starred') self.setState({tab:'starred',browse:'__star',pre:null,run:null,page:0}); else self.setState({tab:t[0],pre:null,browse:null,run:null,page:0}); self.top(); }}; });
     v.toastOn=!!S.toast; v.toastMsg=S.toast;
     v.hxOn=S.hx?'true':'false'; v.hxLabel=S.hx?'On':'Off';
     v.toggleHx=function(){ self.setState({hx:S.hx?0:1,hxs:1,xo:{}},function(){ this.saveStore(); }.bind(self)); };
@@ -976,7 +980,7 @@ class Component extends DCLogic {
         v.topics=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]||a.localeCompare(b,'en');}).map(function(t){return {t:t,n:tc[t]};});
       } else v.topics=[];
       if(cs==='qs'){
-        var fdef=[['all','All',all],['past','Past exams',all.filter(function(q){return q.src==='past';})],['bank','Practice questions',all.filter(function(q){return q.src==='bank'&&!q.pe;})],['hard','Hard questions',all.filter(function(q){return q.src==='bank'&&!q.pe&&q.lv===2;})],['wrong','My mistakes',all.filter(function(q){ return !!S.wrong[q.id] || (q.dups||[]).some(function(d){ return !!S.wrong[d]; }); })]];
+        var fdef=[['all','All',all],['past','Past exams',all.filter(function(q){return q.src==='past';})],['bank','Practice questions',all.filter(function(q){return q.src==='bank'&&!q.pe;})],['hard','Hard questions',all.filter(function(q){return q.src==='bank'&&!q.pe&&q.lv===2;})],['wrong','My mistakes',all.filter(function(q){ return !!S.wrong[q.id] || (q.dups||[]).some(function(d){ return !!S.wrong[d]; }); })],['star','★ Starred',all.filter(function(q){ return !!S.star[q.id]; })]];
         v.filts=fdef.map(function(f){ return {label:f[1]+' ('+f[2].length+')',on:S.filt===f[0]?'true':'false',go:function(){ self.setState({filt:f[0],page:0}); }}; });
         var cur2=fdef.filter(function(f){return f[0]===S.filt;})[0]||fdef[0];
         var ri2=this.resumeInfo(cur);
@@ -1082,8 +1086,9 @@ class Component extends DCLogic {
       v.pre={title:pr0.title,desc:pr0.desc,n:pr0.qs.length,fixedTimer:pr0.kind==='mock',optTimer:pr0.kind!=='mock',mins:pr0.qs.length,timeNote:S.timerOn?('Time: '+pr0.qs.length+' minutes (1 minute per question).'):'No time limit.',go:function(){ self.startRun(S.pre); }};
     }
     if(view==='browse'){
-      var rb=RUNS[S.browse]; var pb=this.practiceCards(rb.qs,S); v.cards=pb.cards; Object.assign(v,pb.pv);
-      v.browse={title:rb.title,desc:rb.desc+' · '+rb.qs.length+' questions. Pick an option or show the answer; the explanation of every option opens.',back:function(){ self.setState({browse:null}); self.top(); }};
+      if(S.browse==='__star'){ var sq=Object.keys(S.star||{}).map(function(id){return BYID[id];}).filter(Boolean); var ord=SUBJ.map(function(x){return x.c;}); sq.sort(function(a,b){ return ord.indexOf(a.s)-ord.indexOf(b.s) || (a.id<b.id?-1:1); }); RUNS.__star={id:'__star',title:'Starred questions',desc:sq.length?'Every question you starred, across all courses':'You have not starred any question yet. Tap ☆ Star on a question and it will be saved here',qs:sq,kind:'star'}; }
+      var rb=RUNS[S.browse]; var pb=this.practiceCards(rb.qs,S); v.cards=pb.cards; Object.assign(v,pb.pv); v.empty=rb.qs.length===0;
+      v.browse={title:rb.title,desc:rb.desc+' · '+rb.qs.length+' questions. Pick an option or show the answer; the explanation of every option opens.',back:function(){ self.setState(S.browse==='__star'?{browse:null,tab:'courses'}:{browse:null}); self.top(); }};
     }
     if(view==='run'){
       var run=S.run, rr=RUNS[run.id]; var q=rr.qs[run.idx]; var ch=run.ans[q.id];
