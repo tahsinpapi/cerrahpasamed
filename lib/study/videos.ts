@@ -23,6 +23,9 @@ export const VIDEOS: Video[] = [
   { slug: 'blood-pressure-regulation-in-exercise', title: 'Blood Pressure Regulation in Exercise', course: 'Physiology', minutes: 5 },
   { slug: 'symptoms-in-cardiology', title: 'Symptoms in Cardiology', course: 'Cardiology', minutes: 15 },
   { slug: 'blood-pressure-and-hypertension', title: 'Blood Pressure and Hypertension', course: 'Cardiology', minutes: 12 },
+  { slug: 'auscultation-of-the-heart', title: 'Auscultation of the Heart', course: 'Cardiology', minutes: 9 },
+  { slug: 'physical-examination-of-the-heart', title: 'Physical Examination of the Heart', course: 'Cardiology', minutes: 5 },
   { slug: 'pericardial-diseases', title: 'Pericardial Diseases', course: 'Cardiology', minutes: 9 },
   { slug: 'valvular-heart-disease', title: 'Valvular Heart Disease', course: 'Cardiology', minutes: 9 },
+  { slug: 'supraventricular-tachycardia', title: 'Supraventricular Tachycardia', course: 'Cardiology', minutes: 8 },
 ];
