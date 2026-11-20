@@ -18,6 +18,9 @@ export default async function Navbar() {
               <Link href="/study" className="nav-link">
                 Study
               </Link>
+              <Link href="/videos" className="nav-link">
+                Videos
+              </Link>
               <Link href="/leaderboard" className="nav-link">
                 Leaderboard
               </Link>
