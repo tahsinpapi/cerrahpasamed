@@ -25,7 +25,10 @@ export const VIDEOS: Video[] = [
   { slug: 'blood-pressure-and-hypertension', title: 'Blood Pressure and Hypertension', course: 'Cardiology', minutes: 12 },
   { slug: 'auscultation-of-the-heart', title: 'Auscultation of the Heart', course: 'Cardiology', minutes: 9 },
   { slug: 'physical-examination-of-the-heart', title: 'Physical Examination of the Heart', course: 'Cardiology', minutes: 5 },
+  { slug: 'atherosclerosis-and-risk-factors', title: 'Atherosclerosis and Risk Factors', course: 'Cardiology', minutes: 10 },
   { slug: 'pericardial-diseases', title: 'Pericardial Diseases', course: 'Cardiology', minutes: 9 },
   { slug: 'valvular-heart-disease', title: 'Valvular Heart Disease', course: 'Cardiology', minutes: 9 },
   { slug: 'supraventricular-tachycardia', title: 'Supraventricular Tachycardia', course: 'Cardiology', minutes: 8 },
+  { slug: 'ventricular-arrhythmias-ecg', title: 'ECG of Ventricular Arrhythmias', course: 'Cardiology', minutes: 6 },
+  { slug: 'conduction-disturbances-ecg', title: 'ECG of Conduction Disturbances', course: 'Cardiology', minutes: 7 },
 ];
