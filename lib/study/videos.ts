@@ -20,4 +20,9 @@ export const VIDEOS: Video[] = [
   { slug: 'long-term-regulation-of-arterial-pressure', title: 'Long-term Regulation of Arterial Pressure', course: 'Physiology', minutes: 6 },
   { slug: 'local-control-of-blood-flow', title: 'Local Control of Blood Flow', course: 'Physiology', minutes: 6 },
   { slug: 'special-circulations', title: 'Special Circulations', course: 'Physiology', minutes: 10 },
+  { slug: 'blood-pressure-regulation-in-exercise', title: 'Blood Pressure Regulation in Exercise', course: 'Physiology', minutes: 5 },
+  { slug: 'symptoms-in-cardiology', title: 'Symptoms in Cardiology', course: 'Cardiology', minutes: 15 },
+  { slug: 'blood-pressure-and-hypertension', title: 'Blood Pressure and Hypertension', course: 'Cardiology', minutes: 12 },
+  { slug: 'pericardial-diseases', title: 'Pericardial Diseases', course: 'Cardiology', minutes: 9 },
+  { slug: 'valvular-heart-disease', title: 'Valvular Heart Disease', course: 'Cardiology', minutes: 9 },
 ];
