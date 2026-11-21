@@ -18,7 +18,7 @@ export default async function Navbar() {
               <Link href="/study" className="nav-link">
                 Study
               </Link>
-              <Link href="/videos" className="nav-link">
+              <Link href="/study#videos" className="nav-link">
                 Videos
               </Link>
               <Link href="/leaderboard" className="nav-link">
@@ -27,9 +27,9 @@ export default async function Navbar() {
               <Link href="/account" className="nav-link">
                 Account
               </Link>
-              <span className="nav-user" title={user.email ?? undefined}>
+              <Link href="/study#level" className="nav-user" title="Open my level">
                 {user.email}
-              </span>
+              </Link>
               {/* A plain form posting to a server action: logout works even without JavaScript. */}
               <form action={signOut}>
                 <button type="submit" className="btn btn-ghost">

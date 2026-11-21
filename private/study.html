@@ -16,7 +16,7 @@
 #acct .acct-sync{color:#f3cfd3;font-weight:500;font-size:13px}
 #acct .acct-sync.warn{color:#ffd37a}
 #acct form{margin:0}
-@media (max-width:640px){#acct{gap:10px;padding:8px 12px;flex-wrap:wrap}#acct .acct-user{display:none}}
+@media (max-width:640px){#acct{gap:10px;padding:8px 12px;flex-wrap:wrap}#acct .acct-user{max-width:40vw}}
 </style>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <a class="acct-brand" href="/study">Cardiovascular System 2002 · Members</a>
 <span id="acct-sync" class="acct-sync" role="status" aria-live="polite"></span>
 <span class="acct-sp"></span>
-<span id="acct-user" class="acct-user"></span>
+<a id="acct-user" class="acct-user" href="/study#level" title="Open my level"></a>
 <a href="/leaderboard">Leaderboard</a>
 <a href="/account">Account</a>
 <form method="post" action="/api/logout"><button type="submit">Log out</button></form>
@@ -380,6 +380,24 @@ section.view{padding-top:22px}
 </section>
 </sc-if>
 
+<sc-if value="{{isVideos}}" hint-placeholder-val="{{false}}">
+<section class="view">
+  <div class="section-head"><div><div class="eyebrow">Watch and revise</div><h1>Lecture videos</h1><p class="lede">{{vLede}}</p></div></div>
+  <div class="study">
+    <div class="slist">
+      <sc-for list="{{vcourses}}" as="c" hint-placeholder-count="6"><button aria-current="{{c.cur}}" onClick="{{c.go}}"><span>{{c.name}}</span><span class="n">{{c.cnt}}</span></button></sc-for>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div><h2>{{vCurName}}</h2></div>
+      <sc-for list="{{vplay}}" as="p"><div class="panel" style="display:grid;gap:10px"><h3 style="margin:0">{{p.title}}</h3><video controls autoplay playsinline preload="metadata" src="{{p.src}}" style="width:100%;border-radius:8px;background:#000"></video></div></sc-for>
+      <div class="slist">
+        <sc-for list="{{vlist}}" as="x" hint-placeholder-count="4"><button aria-current="{{x.on}}" onClick="{{x.go}}"><span>▶ {{x.title}}</span><span class="n">{{x.mins}}</span></button></sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
 <sc-if value="{{isLevel}}" hint-placeholder-val="{{false}}">
 <section class="view">
   <div class="section-head"><div><div class="eyebrow">Your progress</div><h1>My level</h1><p class="lede">Earn points by answering questions correctly, finishing exams and learning flashcards. Your level, streak and badges are stored on this device only.</p></div></div>
@@ -688,6 +706,10 @@ class Component extends DCLogic {
   componentDidMount(){
     var self=this;
     fetch(DATA_URL).then(function(r){ return r.json(); }).then(function(d){ initData(d); self.setState({loaded:true},function(){ self.xpBackfill(); }); }).catch(function(){ self.setState({failed:true}); });
+    fetch('/api/videos').then(function(r){ return r.json(); }).then(function(d){ self.setState({vids:(d&&d.videos)||[]}); }).catch(function(){});
+    this._hash=function(){ var h=(location.hash||'').replace('#',''); if(h==='level'||h==='videos'){ self.setState({tab:h,pre:null,browse:null,run:null,page:0}); self.top(); } };
+    this._hash(); try{ window.addEventListener('hashchange',this._hash); }catch(e){}
+    try{ var au=document.getElementById('acct-user'); if(au){ au.addEventListener('click',function(e){ e.preventDefault(); if(self.state.run && !self.state.run.done) return; self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); }); } }catch(e){}
     this._k = function(e){ if(e.key==='Escape' && self.state.zoom){ self.setState({zoom:null}); return; } self.fcKey(e); };
     try{ document.addEventListener('keydown',this._k); }catch(e){}
     this._t = setInterval(function(){
@@ -936,13 +958,13 @@ class Component extends DCLogic {
   }
   renderVals(){
     var self=this, S=this.state, v={};
-    if(!S.loaded){ return {loading:!S.failed,failed:!!S.failed,tabs:[],isCourses:false,isCards:false,isLevel:false,showPill:false,lvPill:'',goLevel:function(){},toastOn:false,toastMsg:'',isMocks:false,isExams:false,isDist:false,isPre:false,isBrowse:false,isRun:false,isResult:false,zoomOn:false,zoom:{src:'',alt:'',cap:'',close:function(){}}}; }
+    if(!S.loaded){ return {loading:!S.failed,failed:!!S.failed,tabs:[],isCourses:false,isCards:false,isLevel:false,isVideos:false,showPill:false,lvPill:'',goLevel:function(){},toastOn:false,toastMsg:'',isMocks:false,isExams:false,isDist:false,isPre:false,isBrowse:false,isRun:false,isResult:false,zoomOn:false,zoom:{src:'',alt:'',cap:'',close:function(){}}}; }
     v.loading=false; v.failed=false; this._fcv=null;
     v.zoomOn=!!S.zoom; v.zoom={src:S.zoom?S.zoom.src:'',alt:S.zoom?S.zoom.alt:'',cap:S.zoom?S.zoom.cap:'',close:function(){ self.setState({zoom:null}); }};
     var view = S.run ? (S.run.done?'result':'run') : S.pre ? 'pre' : S.browse ? 'browse' : S.tab;
-    v.isCourses=view==='courses'; v.isCards=view==='cards'; v.isLevel=view==='level'; v.isMocks=view==='mocks'; v.isExams=view==='exams'; v.isDist=view==='dist';
+    v.isCourses=view==='courses'; v.isCards=view==='cards'; v.isLevel=view==='level'; v.isMocks=view==='mocks'; v.isExams=view==='exams'; v.isDist=view==='dist'; v.isVideos=view==='videos'; v.vcourses=[]; v.vlist=[]; v.vplay=[]; v.vLede=''; v.vCurName=''; v.vNone=false;
     v.isPre=view==='pre'; v.isBrowse=view==='browse'; v.isRun=view==='run'; v.isResult=view==='result';
-    var tabdef=[['courses','Courses'],['cards','Flashcards'],['level','My level'],['mocks','Mock exams'],['exams','Past exams'],['dist','Question distribution'],['starred','★ Starred']].filter(function(t){ return (t[0]!=='mocks' || (DATA.mocks||[]).length>0) && (t[0]!=='cards' || CARDS.length>0); });
+    var tabdef=[['courses','Courses'],['cards','Flashcards'],['videos','Videos'],['mocks','Mock exams'],['exams','Past exams'],['starred','★ Starred']].filter(function(t){ return (t[0]!=='mocks' || (DATA.mocks||[]).length>0) && (t[0]!=='cards' || CARDS.length>0); });
     v.tabs = view==='run' ? [] : tabdef.map(function(t){ var nStar=Object.keys(S.star||{}).length; return {label:t[0]==='starred'?('★ Starred ('+nStar+')'):t[1],sel:(S.tab===t[0])?'true':'false',go:function(){ if(t[0]==='starred') self.setState({tab:'starred',browse:'__star',pre:null,run:null,page:0}); else self.setState({tab:t[0],pre:null,browse:null,run:null,page:0}); self.top(); }}; });
     v.toastOn=!!S.toast; v.toastMsg=S.toast;
     v.hxOn=S.hx?'true':'false'; v.hxLabel=S.hx?'On':'Off';
@@ -1046,6 +1068,18 @@ class Component extends DCLogic {
           again:rate(0),got:rate(1)};
       }
       v.fc=f; this._fcv=f;
+    }
+    if(view==='videos'){
+      var VL=S.vids||[]; var vc=[]; VL.forEach(function(x){ if(vc.indexOf(x.course)<0) vc.push(x.course); });
+      var curC=(S.vCourse && vc.indexOf(S.vCourse)>=0)?S.vCourse:vc[0];
+      v.vNone=VL.length===0;
+      v.vLede=VL.length?(VL.length+' whiteboard videos, one per lecture, with past-exam points and memory tricks.'):'Loading videos…';
+      v.vcourses=vc.map(function(c){ var n=VL.filter(function(x){return x.course===c;}).length; return {name:c,cnt:n+' video'+(n===1?'':'s'),cur:c===curC?'true':'false',go:function(){ self.setState({vCourse:c,vSlug:null}); self.top(); }}; });
+      v.vCurName=curC||'';
+      var inC=VL.filter(function(x){return x.course===curC;});
+      var curV=inC.filter(function(x){return x.slug===S.vSlug;})[0]||null;
+      v.vlist=inC.map(function(x){ return {title:x.title,mins:x.minutes+' min',on:(curV&&curV.slug===x.slug)?'true':'false',go:function(){ self.setState({vCourse:curC,vSlug:x.slug}); self.top(); }}; });
+      v.vplay=curV?[{src:'/videos/'+curV.slug+'.mp4',title:curV.title}]:[];
     }
     if(view==='level'){
       var st=this.xpStats(S.xp); var earnedN=Object.keys(st.earned).length;
