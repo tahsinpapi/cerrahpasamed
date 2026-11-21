@@ -22,7 +22,26 @@ function redirectKeepingCookies(url: string | URL, from: NextResponse): NextResp
   return redirect;
 }
 
+// Lecture videos: a video player asks for many small byte ranges of the same file, and checking the
+// session with Supabase on every one of them made videos slow to start. For .mp4 files under
+// /videos/ a session cookie only has to be present (not verified). Every page that lists the videos
+// still checks the session properly.
+function isVideoFile(pathname: string): boolean {
+  return pathname.startsWith('/videos/') && pathname.endsWith('.mp4');
+}
+function hasSessionCookie(request: NextRequest): boolean {
+  return request.cookies.getAll().some((c) => c.name.startsWith('sb-') && c.name.includes('-auth-token') && c.value.length > 0);
+}
+
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
+  if (isVideoFile(request.nextUrl.pathname)) {
+    if (hasSessionCookie(request)) return NextResponse.next();
+    const to = request.nextUrl.clone();
+    to.pathname = '/login';
+    to.search = '';
+    return NextResponse.redirect(to);
+  }
+
   let response = NextResponse.next({ request });
   const { url, key } = supabaseEnv();
 
