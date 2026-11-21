@@ -447,7 +447,7 @@ section.view{padding-top:22px}
 
 <sc-if value="{{isLevel}}" hint-placeholder-val="{{false}}">
 <section class="view">
-  <div class="section-head"><div><div class="eyebrow">Your progress</div><h1>My level</h1><p class="lede">Earn points by answering questions correctly, finishing exams and learning flashcards. Your level, streak and badges are stored on this device only.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">Your progress</div><h1>My level</h1><p class="lede">Earn points by answering questions correctly, finishing exams, learning flashcards and watching the lecture videos. Your level, streak and badges are stored on this device only.</p></div></div>
   <div class="lvgrid">
     <div class="panel lvhero">
       <div class="eyebrow">Level {{me.level}}</div>
@@ -487,6 +487,7 @@ section.view{padding-top:22px}
         <li>Each question you answer correctly: 10 XP (15 for hard practice questions). Every question counts once.</li>
         <li>Exams and mocks: 5 XP for each correct answer in your best attempt, plus a 100 XP bonus for 80% or more.</li>
         <li>Flashcards: 3 XP the first time you mark a card “Got it”.</li>
+        <li>Lecture videos: 3 XP per minute of video once you have watched 90% of it (an 8-minute video gives 24 XP). Every video counts once.</li>
         <li>Streak: study on consecutive days by answering a question, finishing an exam or rating a flashcard.</li>
         <li>Questions you reveal with “Show the answer” before picking an option do not earn XP.</li>
       </ul>
@@ -777,6 +778,7 @@ class Component extends DCLogic {
     if(pct<=cur){ if(force && cur>(this._vwSaved[slug]||0)){ this._vwSaved[slug]=cur; this.saveStore(); } return; }
     var vw=Object.assign({},this.state.vw||{}); vw[slug]=pct;
     var save=force || pct===100 || pct-(this._vwSaved[slug]||0)>=5;
+    if(cur<90 && pct>=90){ var a0=this.xpStats(this.state.xp,this.state.vw||{}), b0=this.xpStats(this.state.xp,vw); var m0=b0.level>a0.level?('Level up! You are now Level '+b0.level+': '+b0.title+'.'):('Video finished: +'+(b0.total-a0.total)+' XP'); if(b0.total>a0.total) this.showToast(m0); save=true; }
     if(save) this._vwSaved[slug]=pct;
     this.setState({vw:vw}, save?function(){ this.saveStore(); }.bind(this):undefined);
   }
@@ -859,14 +861,17 @@ class Component extends DCLogic {
     else if(e.key==='1' && f.hasCard && !f.rateDis){ f.again(); }
     else if(e.key==='2' && f.hasCard && !f.rateDis){ f.got(); }
   }
-  xpStats(X){
+  xpStats(X,VW){
     var correct=0, qxp=0, bySub={}, subj5=0;
     Object.keys(X.q).forEach(function(id){ var q=BYID[id]; if(!q) return; correct++; qxp+=(q.lv===2?15:10); bySub[q.s]=(bySub[q.s]||0)+1; });
     Object.keys(bySub).forEach(function(k){ if(bySub[k]>=5) subj5++; });
     var exams=0, exp=0, bestPct=0;
     Object.keys(X.e).forEach(function(id){ var e=X.e[id]; exams++; exp+=5*e.c+(e.p>=80?100:0); if(e.p>bestPct) bestPct=e.p; });
     var fk=Object.keys(X.f).length;
-    var total=qxp+exp+3*fk;
+    var vw=VW||this.state.vw||{}, vmin={}, vfin=0, vxp=0;
+    (this.state.vids||[]).forEach(function(v){ vmin[v.slug]=v.minutes; });
+    Object.keys(vw).forEach(function(k){ if(vw[k]>=90 && vmin[k]){ vfin++; vxp+=3*vmin[k]; } });
+    var total=qxp+exp+3*fk+vxp;
     var lvl=0; for(var i=0;i<LEVELS.length;i++){ if(total>=LEVELS[i][0]) lvl=i; }
     var base=LEVELS[lvl][0], nextAt=lvl+1<LEVELS.length?LEVELS[lvl+1][0]:null;
     var pct=nextAt===null?100:Math.round(100*(total-base)/(nextAt-base));
@@ -875,7 +880,7 @@ class Component extends DCLogic {
     if(x0!==null){ var x=x0; while(set[x]){ cur++; x--; } }
     var best=0, run=0, prev=null;
     X.d.slice().sort(function(a,b){ return a-b; }).forEach(function(d){ run=(prev!==null&&d===prev+1)?run+1:1; if(run>best) best=run; prev=d; });
-    var s={total:total,level:lvl+1,title:LEVELS[lvl][1],base:base,nextAt:nextAt,nextTitle:nextAt===null?'':LEVELS[lvl+1][1],pct:pct,correct:correct,fk:fk,exams:exams,bestPct:bestPct,streak:cur,bestStreak:Math.max(best,cur),hasToday:hasToday,courses5:subj5,earned:{}};
+    var s={total:total,level:lvl+1,title:LEVELS[lvl][1],base:base,nextAt:nextAt,nextTitle:nextAt===null?'':LEVELS[lvl+1][1],pct:pct,correct:correct,fk:fk,exams:exams,bestPct:bestPct,vfin:vfin,vxp:vxp,streak:cur,bestStreak:Math.max(best,cur),hasToday:hasToday,courses5:subj5,earned:{}};
     BADGES.forEach(function(b){ if(b.v(s)>=b.t) s.earned[b.id]=1; });
     return s;
   }

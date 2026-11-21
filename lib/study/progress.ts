@@ -10,6 +10,19 @@
 import { VIDEOS } from './videos.ts';
 
 const VIDEO_SLUGS = new Set(VIDEOS.map((v) => v.slug));
+const VIDEO_MINUTES = new Map(VIDEOS.map((v) => [v.slug, v.minutes] as const));
+
+// A lecture video counts as finished at 90% watched and then earns 3 XP per minute of video.
+export const VIDEO_DONE_PERCENT = 90;
+export const VIDEO_XP_PER_MINUTE = 3;
+export function videoXp(vw: Record<string, number>): number {
+  let total = 0;
+  for (const slug of Object.keys(vw)) {
+    const minutes = VIDEO_MINUTES.get(slug);
+    if (minutes && vw[slug] >= VIDEO_DONE_PERCENT) total += VIDEO_XP_PER_MINUTE * minutes;
+  }
+  return total;
+}
 
 export const LEVELS: [number, string][] = [
   [0, 'Freshman'], [150, 'Intern'], [400, 'Junior Resident'], [800, 'Resident'], [1400, 'Senior Resident'],
@@ -173,7 +186,7 @@ export function parseSaveRequest(text: string, ref: Reference): SaveRequest {
     return { ok: false, status: 400, error: 'bad base' };
   }
   const progress = sanitizeProgress(body, ref);
-  return { ok: true, base, progress, xpTotal: computeXp(progress.xp, ref) };
+  return { ok: true, base, progress, xpTotal: computeXp(progress.xp, ref) + videoXp(progress.sb.vw) };
 }
 
 // Builds the reference from the study data file (data.json).

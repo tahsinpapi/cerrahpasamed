@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_BODY, buildReference, computeXp, emptyProgress, hasAnyProgress, levelFor, parseSaveRequest, sanitizeProgress } from '../lib/study/progress.ts';
+import { MAX_BODY, buildReference, computeXp, emptyProgress, hasAnyProgress, levelFor, parseSaveRequest, sanitizeProgress, videoXp } from '../lib/study/progress.ts';
 
 const data = {
   exams: [
@@ -119,4 +119,14 @@ test('keeps video watch progress only for real videos, clamped to 0-100', () => 
   );
   assert.deepEqual({ ...p.sb.vw }, { 'electrical-activity-of-the-heart': 42, 'basics-of-ecg': 100 });
   assert.equal(hasAnyProgress(p), true);
+});
+
+test('finished lecture videos add 3 XP per minute to the total', () => {
+  const r = buildReference(data);
+  const body = JSON.stringify({ base: 0, sb: { vw: { 'basics-of-ecg': 95, eicosanoids: 50, 'not-a-video': 100 } }, xp: {} });
+  const res = parseSaveRequest(body, r);
+  assert.equal(res.ok, true);
+  if (res.ok) assert.equal(res.xpTotal, videoXp({ 'basics-of-ecg': 95 }));
+  assert.ok(videoXp({ 'basics-of-ecg': 95 }) > 0);
+  assert.equal(videoXp({ 'basics-of-ecg': 89 }), 0);
 });
