@@ -23,7 +23,7 @@ export default function SiteFooter() {
         Bu site öğrenciler tarafından hazırlanmış resmi olmayan bir çalışma sitesidir; İstanbul Üniversitesi-Cerrahpaşa
         ile resmi bir bağı yoktur. İçerikler yalnızca ders çalışma amaçlıdır, hata içerebilir ve tıbbi tavsiye değildir.
       </p>
-      <p className="site-footer-small">© {new Date().getFullYear()} Cardiovascular System 2002 study group</p>
+      <p className="site-footer-small">© 2026 Cardiovascular System 2002 by Tahsin</p>
     </footer>
   );
 }
