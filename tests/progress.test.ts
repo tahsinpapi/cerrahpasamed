@@ -128,5 +128,6 @@ test('finished lecture videos add 3 XP per minute to the total', () => {
   assert.equal(res.ok, true);
   if (res.ok) assert.equal(res.xpTotal, videoXp({ 'basics-of-ecg': 95 }));
   assert.ok(videoXp({ 'basics-of-ecg': 95 }) > 0);
-  assert.equal(videoXp({ 'basics-of-ecg': 89 }), 0);
+  assert.equal(videoXp({ 'basics-of-ecg': 75 }), 0);
+  assert.ok(videoXp({ 'basics-of-ecg': 76 }) > 0);
 });

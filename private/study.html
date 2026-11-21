@@ -487,7 +487,7 @@ section.view{padding-top:22px}
         <li>Each question you answer correctly: 10 XP (15 for hard practice questions). Every question counts once.</li>
         <li>Exams and mocks: 5 XP for each correct answer in your best attempt, plus a 100 XP bonus for 80% or more.</li>
         <li>Flashcards: 3 XP the first time you mark a card “Got it”.</li>
-        <li>Lecture videos: 3 XP per minute of video once you have watched 90% of it (an 8-minute video gives 24 XP). Every video counts once.</li>
+        <li>Lecture videos: 3 XP per minute of video once you have watched 76% of it (an 8-minute video gives 24 XP). Every video counts once.</li>
         <li>Streak: study on consecutive days by answering a question, finishing an exam or rating a flashcard.</li>
         <li>Questions you reveal with “Show the answer” before picking an option do not earn XP.</li>
       </ul>
@@ -778,7 +778,7 @@ class Component extends DCLogic {
     if(pct<=cur){ if(force && cur>(this._vwSaved[slug]||0)){ this._vwSaved[slug]=cur; this.saveStore(); } return; }
     var vw=Object.assign({},this.state.vw||{}); vw[slug]=pct;
     var save=force || pct===100 || pct-(this._vwSaved[slug]||0)>=5;
-    if(cur<90 && pct>=90){ var a0=this.xpStats(this.state.xp,this.state.vw||{}), b0=this.xpStats(this.state.xp,vw); var m0=b0.level>a0.level?('Level up! You are now Level '+b0.level+': '+b0.title+'.'):('Video finished: +'+(b0.total-a0.total)+' XP'); if(b0.total>a0.total) this.showToast(m0); save=true; }
+    if(cur<76 && pct>=76){ var a0=this.xpStats(this.state.xp,this.state.vw||{}), b0=this.xpStats(this.state.xp,vw); var m0=b0.level>a0.level?('Level up! You are now Level '+b0.level+': '+b0.title+'.'):('Video finished: +'+(b0.total-a0.total)+' XP'); if(b0.total>a0.total) this.showToast(m0); save=true; }
     if(save) this._vwSaved[slug]=pct;
     this.setState({vw:vw}, save?function(){ this.saveStore(); }.bind(this):undefined);
   }
@@ -870,7 +870,7 @@ class Component extends DCLogic {
     var fk=Object.keys(X.f).length;
     var vw=VW||this.state.vw||{}, vmin={}, vfin=0, vxp=0;
     (this.state.vids||[]).forEach(function(v){ vmin[v.slug]=v.minutes; });
-    Object.keys(vw).forEach(function(k){ if(vw[k]>=90 && vmin[k]){ vfin++; vxp+=3*vmin[k]; } });
+    Object.keys(vw).forEach(function(k){ if(vw[k]>=76 && vmin[k]){ vfin++; vxp+=3*vmin[k]; } });
     var total=qxp+exp+3*fk+vxp;
     var lvl=0; for(var i=0;i<LEVELS.length;i++){ if(total>=LEVELS[i][0]) lvl=i; }
     var base=LEVELS[lvl][0], nextAt=lvl+1<LEVELS.length?LEVELS[lvl+1][0]:null;
@@ -1141,11 +1141,11 @@ class Component extends DCLogic {
       v.vNone=VL.length===0;
       v.vLede=VL.length?(VL.length+' whiteboard videos, one per lecture, with past-exam points and memory tricks.'):'Loading videos…';
       var VW=S.vw||{};
-      v.vcourses=vc.map(function(c){ var inn=VL.filter(function(x){return x.course===c;}); var n=inn.length; var dn=inn.filter(function(x){return (VW[x.slug]||0)>=90;}).length; return {name:c,cnt:dn>0?(dn+' / '+n+' watched'):(n+' video'+(n===1?'':'s')),cur:c===curC?'true':'false',go:function(){ self.setState({vCourse:c,vSlug:null}); self.top(); }}; });
+      v.vcourses=vc.map(function(c){ var inn=VL.filter(function(x){return x.course===c;}); var n=inn.length; var dn=inn.filter(function(x){return (VW[x.slug]||0)>=76;}).length; return {name:c,cnt:dn>0?(dn+' / '+n+' watched'):(n+' video'+(n===1?'':'s')),cur:c===curC?'true':'false',go:function(){ self.setState({vCourse:c,vSlug:null}); self.top(); }}; });
       v.vCurName=curC||'';
       var inC=VL.filter(function(x){return x.course===curC;});
       var curV=inC.filter(function(x){return x.slug===S.vSlug;})[0]||null;
-      v.vlist=inC.map(function(x){ var w=VW[x.slug]||0; return {title:x.title,mins:(w>=90?'✓ watched · ':(w>0?w+'% · ':''))+x.minutes+' min',w:w+'%',hasW:w>0,on:(curV&&curV.slug===x.slug)?'true':'false',go:function(){ self.setState({vCourse:curC,vSlug:x.slug}); self.top(); }}; });
+      v.vlist=inC.map(function(x){ var w=VW[x.slug]||0; return {title:x.title,mins:(w>=76?'✓ watched · ':(w>0?w+'% · ':''))+x.minutes+' min',w:w+'%',hasW:w>0,on:(curV&&curV.slug===x.slug)?'true':'false',go:function(){ self.setState({vCourse:curC,vSlug:x.slug}); self.top(); }}; });
       v.vplay=curV?[{src:'/videos/'+curV.slug+'.mp4',title:curV.title,slug:curV.slug}]:[];
     }
     if(view==='level'){

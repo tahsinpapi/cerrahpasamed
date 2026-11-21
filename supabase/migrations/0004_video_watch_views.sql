@@ -98,7 +98,7 @@ select
   coalesce(t.course, '?')                         as course,
   coalesce(t.title, w.key)                        as video,
   (w.value)::int                                  as percent_watched,
-  ((w.value)::int >= 90)                          as finished,
+  ((w.value)::int >= 76)                          as finished,
   t.minutes                                       as video_minutes,
   sp.updated_at                                   as last_saved
 from public.study_progress sp

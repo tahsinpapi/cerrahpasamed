@@ -12,8 +12,8 @@ import { VIDEOS } from './videos.ts';
 const VIDEO_SLUGS = new Set(VIDEOS.map((v) => v.slug));
 const VIDEO_MINUTES = new Map(VIDEOS.map((v) => [v.slug, v.minutes] as const));
 
-// A lecture video counts as finished at 90% watched and then earns 3 XP per minute of video.
-export const VIDEO_DONE_PERCENT = 90;
+// A lecture video counts as finished at 76% watched and then earns 3 XP per minute of video.
+export const VIDEO_DONE_PERCENT = 76;
 export const VIDEO_XP_PER_MINUTE = 3;
 export function videoXp(vw: Record<string, number>): number {
   let total = 0;
