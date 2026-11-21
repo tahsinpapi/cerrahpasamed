@@ -191,7 +191,8 @@ section.view{padding-top:22px}
 .pjump input::placeholder{color:var(--on-page);opacity:1}
 .pjump input:focus::placeholder{opacity:.35}
 .pjump input:focus{outline:none;border-bottom-color:var(--pink-light);background:rgba(255,255,255,.08)}
-.cards{display:grid;gap:10px}
+.cards{display:grid;gap:10px;max-width:80%}
+@media (max-width:820px){.cards{max-width:none}}
 .examgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .examcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
 .examcard .big{font-family:var(--display);font-size:1.45rem;font-weight:700}
