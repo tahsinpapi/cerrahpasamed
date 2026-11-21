@@ -7,6 +7,10 @@
 // leaderboard is "trust the player", fine for classmates), but cannot invent points beyond
 // what the question bank can actually give.
 
+import { VIDEOS } from './videos.ts';
+
+const VIDEO_SLUGS = new Set(VIDEOS.map((v) => v.slug));
+
 export const LEVELS: [number, string][] = [
   [0, 'Freshman'], [150, 'Intern'], [400, 'Junior Resident'], [800, 'Resident'], [1400, 'Senior Resident'],
   [2200, 'Fellow'], [3200, 'Specialist'], [4500, 'Consultant'], [6500, 'Associate Professor'], [9000, 'Professor'],
@@ -30,6 +34,7 @@ export type Sb = {
   best: Record<string, number>; // exam id -> best score in percent
   wrong: Record<string, number>; // "my mistakes"
   fc: Record<string, number>; // flashcards: 1 = got it
+  vw: Record<string, number>; // lecture videos: slug -> furthest point watched, in percent
   hx: number; // "hide explanations when I am right"
   hxs: number; // 1 once the user has chosen hx themselves (until then the default is on)
 };
@@ -56,14 +61,14 @@ function int(v: unknown, min: number, max: number): number | null {
 
 export function emptyProgress(): Progress {
   return {
-    sb: { pr: dict(), best: dict(), wrong: dict(), fc: dict(), hx: 0, hxs: 0 },
+    sb: { pr: dict(), best: dict(), wrong: dict(), fc: dict(), vw: dict(), hx: 0, hxs: 0 },
     xp: { q: dict(), e: dict(), f: dict(), d: [], s: 0 },
   };
 }
 
 export function hasAnyProgress(p: Progress): boolean {
   return (
-    Object.keys(p.sb.pr).length + Object.keys(p.sb.best).length + Object.keys(p.sb.fc).length +
+    Object.keys(p.sb.pr).length + Object.keys(p.sb.best).length + Object.keys(p.sb.fc).length + Object.keys(p.sb.vw).length +
       Object.keys(p.xp.q).length + Object.keys(p.xp.e).length + Object.keys(p.xp.f).length + p.xp.d.length > 0
   );
 }
@@ -96,6 +101,13 @@ export function sanitizeProgress(input: unknown, ref: Reference): Progress {
       if (!hasOwn(ref.cards, id)) continue;
       const v = int(sb.fc[id], 0, 3);
       if (v !== null) out.sb.fc[id] = v;
+    }
+  }
+  if (isObj(sb.vw)) {
+    for (const id of Object.keys(sb.vw)) {
+      if (!VIDEO_SLUGS.has(id)) continue;
+      const v = int(sb.vw[id], 0, 100);
+      if (v !== null && v > 0) out.sb.vw[id] = v;
     }
   }
   out.sb.hx = sb.hx ? 1 : 0;

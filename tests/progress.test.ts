@@ -110,3 +110,13 @@ test('save request: bad bodies are refused with the right status', () => {
   assert.deepEqual(bad(JSON.stringify({ base: 0, pad: 'x'.repeat(MAX_BODY) })), { ok: false, status: 413, error: 'too large' });
   assert.ok(bad('{"base":0}').ok);
 });
+
+test('keeps video watch progress only for real videos, clamped to 0-100', () => {
+  const r = buildReference(data);
+  const p = sanitizeProgress(
+    { sb: { vw: { 'electrical-activity-of-the-heart': 42, 'basics-of-ecg': 250, 'not-a-video': 50, oedema: 0, eicosanoids: 'x' } } },
+    r,
+  );
+  assert.deepEqual({ ...p.sb.vw }, { 'electrical-activity-of-the-heart': 42, 'basics-of-ecg': 100 });
+  assert.equal(hasAnyProgress(p), true);
+});
