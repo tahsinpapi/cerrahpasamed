@@ -60,3 +60,8 @@ test('known errors are not logged', () => {
     console.error = original;
   }
 });
+
+test('a sign-up refused by the blocked-emails list gets a clear message', () => {
+  const msg = mapAuthError({ status: 500, code: 'unexpected_failure', message: 'Database error saving new user' });
+  assert.match(msg, /cannot be used to sign up/);
+});

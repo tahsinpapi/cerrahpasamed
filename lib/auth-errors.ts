@@ -47,6 +47,10 @@ export function mapAuthError(err: AuthLikeError): string {
   if (code === 'invalid_api_key' || code === 'bad_jwt' || status === 401 || message.includes('invalid api key')) {
     return 'The site is not connected to Supabase correctly. Check the key in .env.local, then restart the site.';
   }
+  // A sign-up refused by the database: the blocked-emails list (supabase/migrations/0005).
+  if (message.includes('database error saving new user') || message.includes('blocked email')) {
+    return 'This email address cannot be used to sign up. If you think this is a mistake, contact the site administrator.';
+  }
   // A network failure is reported by supabase-js as status 0 (not "no status at all").
   if (err.name === 'AuthRetryableFetchError' || err.status === 0 || status >= 500) {
     return NETWORK_ERROR;
