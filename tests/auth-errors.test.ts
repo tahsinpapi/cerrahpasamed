@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapAuthError, NETWORK_ERROR, GENERIC_ERROR } from '../lib/auth-errors.ts';
+import { isBlockedSignup, mapAuthError, NETWORK_ERROR, GENERIC_ERROR } from '../lib/auth-errors.ts';
 
 test('wrong password and unknown email look identical', () => {
   const byCode = mapAuthError({ code: 'invalid_credentials', message: 'Invalid login credentials', status: 400 });
@@ -17,7 +17,7 @@ test('maps the common Supabase Auth errors', () => {
   assert.match(mapAuthError({ status: 429, message: 'whatever' }), /Too many attempts/);
   assert.match(mapAuthError({ code: 'over_email_send_rate_limit', status: 429 }), /Too many attempts/);
   assert.match(mapAuthError({ code: 'signup_disabled', status: 422 }), /turned off/);
-  assert.match(mapAuthError({ code: 'user_banned', status: 403 }), /disabled/);
+  assert.equal(mapAuthError({ code: 'user_banned', status: 403 }), 'Incorrect email or password.', 'a ban looks like a wrong password');
 });
 
 test('network and server failures get the connection message', () => {
@@ -61,7 +61,7 @@ test('known errors are not logged', () => {
   }
 });
 
-test('a sign-up refused by the blocked-emails list gets a clear message', () => {
-  const msg = mapAuthError({ status: 500, code: 'unexpected_failure', message: 'Database error saving new user' });
-  assert.match(msg, /cannot be used to sign up/);
+test('a sign-up refused by the blocked-emails list is recognised (and shown as a normal sign-up)', () => {
+  assert.equal(isBlockedSignup({ status: 500, code: 'unexpected_failure', message: 'Database error saving new user' }), true);
+  assert.equal(isBlockedSignup({ status: 400, code: 'weak_password', message: 'Password is too weak' }), false);
 });

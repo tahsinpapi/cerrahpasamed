@@ -6,12 +6,21 @@ export type AuthLikeError = { code?: string; message?: string; status?: number; 
 export const NETWORK_ERROR = 'Could not reach the server. Check your connection and try again.';
 export const GENERIC_ERROR = 'Something went wrong. Please try again.';
 
+// A sign-up refused by the database trigger behind the blocked-emails list (supabase/migrations/0005).
+// The sign-up form treats it as a normal sign-up, so a blocked person is told nothing.
+export function isBlockedSignup(err: AuthLikeError): boolean {
+  const message = (err.message ?? '').toLowerCase();
+  return message.includes('database error saving new user') || message.includes('blocked email');
+}
+
 export function mapAuthError(err: AuthLikeError): string {
   const code = err.code ?? '';
   const message = (err.message ?? '').toLowerCase();
   const status = err.status ?? 0;
 
-  if (code === 'invalid_credentials' || message.includes('invalid login credentials')) {
+  // A banned account (blocked-emails list or a dashboard ban) gets the same answer as a wrong
+  // password, so the person is not told they were banned.
+  if (code === 'invalid_credentials' || code === 'user_banned' || message.includes('invalid login credentials')) {
     return 'Incorrect email or password.';
   }
   if (code === 'email_not_confirmed' || message.includes('email not confirmed')) {
@@ -34,9 +43,6 @@ export function mapAuthError(err: AuthLikeError): string {
   if (code === 'signup_disabled' || code === 'email_provider_disabled') {
     return 'Sign-ups are currently turned off.';
   }
-  if (code === 'user_banned') {
-    return 'This account has been disabled.';
-  }
   if (code === 'email_address_invalid') {
     return 'That email address is not accepted. Try a different one.';
   }
@@ -46,10 +52,6 @@ export function mapAuthError(err: AuthLikeError): string {
   }
   if (code === 'invalid_api_key' || code === 'bad_jwt' || status === 401 || message.includes('invalid api key')) {
     return 'The site is not connected to Supabase correctly. Check the key in .env.local, then restart the site.';
-  }
-  // A sign-up refused by the database: the blocked-emails list (supabase/migrations/0005).
-  if (message.includes('database error saving new user') || message.includes('blocked email')) {
-    return 'This email address cannot be used to sign up. If you think this is a mistake, contact the site administrator.';
   }
   // A network failure is reported by supabase-js as status 0 (not "no status at all").
   if (err.name === 'AuthRetryableFetchError' || err.status === 0 || status >= 500) {

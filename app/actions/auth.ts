@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { siteOrigin } from '@/lib/supabase/env';
-import { mapAuthError, GENERIC_ERROR, NETWORK_ERROR } from '@/lib/auth-errors';
+import { mapAuthError, GENERIC_ERROR, NETWORK_ERROR, isBlockedSignup } from '@/lib/auth-errors';
 import { safeNext } from '@/lib/safe-redirect';
 import { endSession } from '@/lib/sign-out';
 import { normalizeEmail, validateLogin, validateSignup } from '@/lib/validation';
@@ -52,8 +52,16 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
       password,
       options: { emailRedirectTo: `${siteOrigin(requestOrigin)}/auth/confirm` },
     });
-    if (error) return { error: mapAuthError(error), email };
-    signedIn = Boolean(data.session);
+    if (error) {
+      // Refused by the blocked-emails list (supabase/migrations/0005): say nothing about it and
+      // show the normal "check your email" screen. No email is ever sent, so no account appears.
+      if (isBlockedSignup(error)) {
+        console.warn('signup refused: blocked email');
+      } else {
+        return { error: mapAuthError(error), email };
+      }
+    }
+    signedIn = Boolean(data?.session);
   } catch (e) {
     console.error('signup failed:', e instanceof Error ? e.message : e);
     return { error: e instanceof TypeError ? NETWORK_ERROR : GENERIC_ERROR, email };
