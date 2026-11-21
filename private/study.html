@@ -311,7 +311,6 @@ section.view{padding-top:22px}
         </sc-if>
         <div class="chips" role="group" aria-label="Question filter">
           <sc-for list="{{filts}}" as="f" hint-placeholder-count="5"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for>
-          <button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button>
           <sc-if value="{{rs.show}}"><button class="chip" onClick="{{rs.ask}}">Start over</button></sc-if>
         </div>
         <sc-if value="{{rs.conf}}"><div class="confirm"><span>{{rs.confMsg}}</span><button class="btn primary" onClick="{{rs.doIt}}">Yes, start over</button><button class="btn" onClick="{{rs.cancel}}">Cancel</button></div></sc-if>
@@ -539,7 +538,6 @@ section.view{padding-top:22px}
 <sc-if value="{{isBrowse}}" hint-placeholder-val="{{false}}">
 <section class="view">
   <div class="section-head"><div><div class="eyebrow">Study mode</div><h1>{{browse.title}}</h1><p class="lede">{{browse.desc}}</p></div><button class="btn" onClick="{{browse.back}}">Go back</button></div>
-  <div class="chips" role="group" aria-label="Explanation setting" style="margin-bottom:12px"><button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button></div>
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
@@ -618,7 +616,7 @@ section.view{padding-top:22px}
   <div class="panel" style="margin:14px 0"><h3 style="margin-bottom:6px">By course</h3>
     <sc-for list="{{res.subs}}" as="s"><div class="subrow"><span>{{s.name}}</span><span class="num" style="font-family:var(--mono)">{{s.txt}}</span><span class="hbar"><i style="width: {{s.w}}"></i></span></div></sc-for>
   </div>
-  <div class="chips" role="group" aria-label="Review filter" style="margin-bottom:12px"><sc-for list="{{rfs}}" as="f"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for><button class="chip" aria-pressed="{{hxOn}}" onClick="{{toggleHx}}">Hide explanations when I am right: {{hxLabel}}</button></div>
+  <div class="chips" role="group" aria-label="Review filter" style="margin-bottom:12px"><sc-for list="{{rfs}}" as="f"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for></div>
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
