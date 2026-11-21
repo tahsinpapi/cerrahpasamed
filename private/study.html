@@ -172,6 +172,10 @@ section.view{padding-top:22px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .pager .pl{font-family:var(--mono);color:var(--on-page-muted)}
+.pjump{display:flex;align-items:center;gap:8px;margin:0}
+.pjump label{display:flex;align-items:center;gap:8px;color:var(--on-page-muted);font-weight:600;font-size:.95rem}
+.pjump input{width:84px;min-height:44px;padding:8px 10px;font:600 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.pjump input:focus-visible{outline:3px solid var(--pink-light);outline-offset:2px}
 .cards{display:grid;gap:14px}
 .examgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .examcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
@@ -349,7 +353,7 @@ section.view{padding-top:22px}
 
         </div>
         <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
-        <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+        <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
 
       </sc-if>
     </div>
@@ -572,7 +576,7 @@ section.view{padding-top:22px}
 </sc-for>
 
   </div>
-  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
 
 </section>
 </sc-if>
@@ -652,7 +656,7 @@ section.view{padding-top:22px}
 
   </div>
   <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
-  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
 
 </section>
 </sc-if>
@@ -972,7 +976,8 @@ class Component extends DCLogic {
     var self=this, S=this.state; var pages=Math.max(1,Math.ceil(total/PS)); var p=Math.min(S.page,pages-1);
     return {page:p,pages:pages,showPager:pages>1,prevDis:p<=0,nextDis:p>=pages-1,pageLabel:(p+1)+' / '+pages,
       prevPage:function(){ self.setState({page:Math.max(0,p-1)}); self.top(); },
-      nextPage:function(){ self.setState({page:Math.min(pages-1,p+1)}); self.top(); }};
+      nextPage:function(){ self.setState({page:Math.min(pages-1,p+1)}); self.top(); },
+      jumpPage:function(e){ if(e&&e.preventDefault) e.preventDefault(); var f=e&&e.currentTarget; var inp=f&&f.elements?f.elements.pg:null; if(!inp) return; var n=parseInt(inp.value,10); if(isNaN(n)) return; n=Math.min(pages,Math.max(1,n)); inp.value=''; if(inp.blur) inp.blur(); self.setState({page:n-1}); self.top(); }};
   }
   practiceCards(list,S){
     var self=this; var pv=this.pagerVals(list.length); var slice=list.slice(pv.page*PS,pv.page*PS+PS);
@@ -998,7 +1003,7 @@ class Component extends DCLogic {
     v.goLevel=function(){ self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); };
     v.showPill=view!=='run'; v.lvPill='';
     if(view!=='run'){ var ps=this.xpStats(S.xp); v.lvPill='Lv '+ps.level+' · '+fmt(ps.total)+' XP'; }
-    v.rs={show:false,conf:false}; v.cards=[]; v.empty=false; v.showPager=false; v.prevDis=true; v.nextDis=true; v.pageLabel=''; v.prevPage=function(){}; v.nextPage=function(){};
+    v.rs={show:false,conf:false}; v.cards=[]; v.empty=false; v.showPager=false; v.prevDis=true; v.nextDis=true; v.pageLabel=''; v.prevPage=function(){}; v.nextPage=function(){}; v.jumpPage=function(e){ if(e&&e.preventDefault) e.preventDefault(); }; v.pages=1;
     var nPast=QS.filter(function(q){return q.src==='past' && !q.dup;}).length;
     var nPE=(DATA.bank||[]).filter(function(q){return !!q.pe;}).length, nPr=(DATA.bank||[]).length-nPE;
     v.courseLede = nPast+' past-exam questions and '+nPr+' practice questions on the midterm topics, sorted course by course. Every option of every question is explained.';
