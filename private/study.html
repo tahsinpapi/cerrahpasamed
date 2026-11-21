@@ -81,9 +81,9 @@ main.wrap,header.top{color:var(--on-page)}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
 h1{font-size:2.2rem;line-height:1.1} h2{font-size:1.6rem} h3{font-size:1.2rem}
 p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px 56px}
 header.top{background:var(--page-deep);border-bottom:1px solid var(--page-line)}
-.topin{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.topin{max-width:1440px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
 .brand svg{width:22px;height:22px;color:var(--pink-light)}
 nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
@@ -105,6 +105,7 @@ nav.tabs button[aria-selected="true"]{background:var(--drape);color:#fff}
 section.view{padding-top:22px}
 .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .study{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:1300px){.study{grid-template-columns:300px minmax(0,1fr);gap:24px}.wrap,.topin{padding-left:24px;padding-right:24px}}
 .slist{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .slist button{display:flex;width:100%;text-align:left;gap:8px;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 12px;cursor:pointer;font-size:.95rem;min-height:44px}
 .slist button[aria-current="true"]{background:var(--drape-soft);font-weight:600;box-shadow:inset 4px 0 0 var(--drape)}
@@ -172,10 +173,11 @@ section.view{padding-top:22px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .pager .pl{font-family:var(--mono);color:var(--on-page-muted)}
-.pjump{display:flex;align-items:center;gap:8px;margin:0}
-.pjump label{display:flex;align-items:center;gap:8px;color:var(--on-page-muted);font-weight:600;font-size:.95rem}
-.pjump input{width:84px;min-height:44px;padding:8px 10px;font:600 1rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px}
-.pjump input:focus-visible{outline:3px solid var(--pink-light);outline-offset:2px}
+.pjump{display:inline-flex;align-items:center;gap:6px;margin:0}
+.pjump input{width:3.2ch;min-width:2.6em;padding:4px 2px;text-align:center;font:inherit;color:var(--on-page);background:transparent;border:0;border-bottom:2px dashed var(--on-page-muted);border-radius:0;cursor:text}
+.pjump input::placeholder{color:var(--on-page);opacity:1}
+.pjump input:focus::placeholder{opacity:.35}
+.pjump input:focus{outline:none;border-bottom-color:var(--pink-light);background:rgba(255,255,255,.08)}
 .cards{display:grid;gap:14px}
 .examgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .examcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:8px;align-content:start}
@@ -353,7 +355,7 @@ section.view{padding-top:22px}
 
         </div>
         <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
-        <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
+        <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><form class="pl pjump" novalidate onSubmit="{{jumpPage}}"><input type="text" name="pg" onBlur="{{jumpPage}}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="{{pageNum}}" title="Type a page number and press Enter" aria-label="Page number, type to jump"><span>/ {{pages}}</span></form><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
 
       </sc-if>
     </div>
@@ -576,7 +578,7 @@ section.view{padding-top:22px}
 </sc-for>
 
   </div>
-  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><form class="pl pjump" novalidate onSubmit="{{jumpPage}}"><input type="text" name="pg" onBlur="{{jumpPage}}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="{{pageNum}}" title="Type a page number and press Enter" aria-label="Page number, type to jump"><span>/ {{pages}}</span></form><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
 
 </section>
 </sc-if>
@@ -656,7 +658,7 @@ section.view{padding-top:22px}
 
   </div>
   <sc-if value="{{empty}}"><div class="panel"><p class="lede">No questions match this filter.</p></div></sc-if>
-  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><span class="pl">{{pageLabel}}</span><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button><form class="pjump" novalidate onSubmit="{{jumpPage}}"><label>Go to page <input type="number" name="pg" min="1" max="{{pages}}" inputmode="numeric" placeholder="1–{{pages}}" aria-label="Page number"></label><button class="btn" type="submit">Go</button></form></div></sc-if>
+  <sc-if value="{{showPager}}"><div class="pager"><button class="btn" disabled="{{prevDis}}" onClick="{{prevPage}}">Previous</button><form class="pl pjump" novalidate onSubmit="{{jumpPage}}"><input type="text" name="pg" onBlur="{{jumpPage}}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="{{pageNum}}" title="Type a page number and press Enter" aria-label="Page number, type to jump"><span>/ {{pages}}</span></form><button class="btn" disabled="{{nextDis}}" onClick="{{nextPage}}">Next</button></div></sc-if>
 
 </section>
 </sc-if>
@@ -974,10 +976,10 @@ class Component extends DCLogic {
   }
   pagerVals(total){
     var self=this, S=this.state; var pages=Math.max(1,Math.ceil(total/PS)); var p=Math.min(S.page,pages-1);
-    return {page:p,pages:pages,showPager:pages>1,prevDis:p<=0,nextDis:p>=pages-1,pageLabel:(p+1)+' / '+pages,
+    return {page:p,pages:pages,showPager:pages>1,prevDis:p<=0,nextDis:p>=pages-1,pageLabel:(p+1)+' / '+pages,pageNum:String(p+1),
       prevPage:function(){ self.setState({page:Math.max(0,p-1)}); self.top(); },
       nextPage:function(){ self.setState({page:Math.min(pages-1,p+1)}); self.top(); },
-      jumpPage:function(e){ if(e&&e.preventDefault) e.preventDefault(); var f=e&&e.currentTarget; var inp=f&&f.elements?f.elements.pg:null; if(!inp) return; var n=parseInt(inp.value,10); if(isNaN(n)) return; n=Math.min(pages,Math.max(1,n)); inp.value=''; if(inp.blur) inp.blur(); self.setState({page:n-1}); self.top(); }};
+      jumpPage:function(e){ if(e&&e.preventDefault) e.preventDefault(); var f=e&&e.currentTarget; var inp=f&&f.elements?f.elements.pg:(f&&f.tagName==='INPUT'?f:null); if(!inp) return; var n=parseInt(String(inp.value).replace(/[^0-9]/g,''),10); if(isNaN(n)){ inp.value=''; return; } n=Math.min(pages,Math.max(1,n)); inp.value=''; if(inp.blur) inp.blur(); self.setState({page:n-1}); self.top(); }};
   }
   practiceCards(list,S){
     var self=this; var pv=this.pagerVals(list.length); var slice=list.slice(pv.page*PS,pv.page*PS+PS);
@@ -1003,7 +1005,7 @@ class Component extends DCLogic {
     v.goLevel=function(){ self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); };
     v.showPill=view!=='run'; v.lvPill='';
     if(view!=='run'){ var ps=this.xpStats(S.xp); v.lvPill='Lv '+ps.level+' · '+fmt(ps.total)+' XP'; }
-    v.rs={show:false,conf:false}; v.cards=[]; v.empty=false; v.showPager=false; v.prevDis=true; v.nextDis=true; v.pageLabel=''; v.prevPage=function(){}; v.nextPage=function(){}; v.jumpPage=function(e){ if(e&&e.preventDefault) e.preventDefault(); }; v.pages=1;
+    v.rs={show:false,conf:false}; v.cards=[]; v.empty=false; v.showPager=false; v.prevDis=true; v.nextDis=true; v.pageLabel=''; v.prevPage=function(){}; v.nextPage=function(){}; v.jumpPage=function(e){ if(e&&e.preventDefault) e.preventDefault(); }; v.pages=1; v.pageNum='1';
     var nPast=QS.filter(function(q){return q.src==='past' && !q.dup;}).length;
     var nPE=(DATA.bank||[]).filter(function(q){return !!q.pe;}).length, nPr=(DATA.bank||[]).length-nPE;
     v.courseLede = nPast+' past-exam questions and '+nPr+' practice questions on the midterm topics, sorted course by course. Every option of every question is explained.';
