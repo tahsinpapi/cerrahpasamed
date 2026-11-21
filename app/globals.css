@@ -207,3 +207,13 @@ input[aria-invalid='true'] { border-color: var(--error); }
   .nav-user { max-width: 40vw; }
   .nav-inner { flex-wrap: wrap; }
 }
+
+/* Legal footer */
+.site-footer {
+  max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem;
+  border-top: 1px solid var(--page-line); color: var(--on-page-muted); font-size: 0.8rem; line-height: 1.5;
+}
+.site-footer p { margin: 0 0 0.5rem; }
+.site-footer strong { color: var(--on-page); font-weight: 600; }
+.site-footer-tr { font-style: italic; }
+.site-footer-small { opacity: 0.8; margin-top: 0.75rem !important; }
