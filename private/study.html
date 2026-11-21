@@ -7,6 +7,11 @@
 <script>try{var t=localStorage.getItem('cv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script src="/study-runtime/sync.js"></script>
 <style id="theme-dark">
+/* Hide the raw page template until the study app has drawn it (it used to flash white boxes for a moment). */
+x-dc{display:none!important}
+html{background:#5c0f1a}
+:root[data-theme="dark"]{background:#14090b}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){background:#14090b}}
 @font-face{font-family:"Gullying";src:url("/fonts/gullying.ttf") format("truetype");font-display:swap;size-adjust:80%}
 :root{--display:"Gullying","Barlow Condensed","Arial Narrow",system-ui,sans-serif !important;--body:"Gullying","Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif !important}
 #acct{font-family:"Gullying",system-ui,sans-serif !important}
