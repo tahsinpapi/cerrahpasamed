@@ -7,6 +7,9 @@
 <script>try{var t=localStorage.getItem('cv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script src="/study-runtime/sync.js"></script>
 <style id="theme-dark">
+/* Videos tab only (day mode): cream cards that match the video background. */
+:root[data-theme="light"] .vview{--paper:#fdfbf4;--bg:#f5efe1;--line:#e8dcc8}
+@media not (prefers-color-scheme:dark){:root:not([data-theme]) .vview{--paper:#fdfbf4;--bg:#f5efe1;--line:#e8dcc8}}
 /* Hide the raw page template until the study app has drawn it (it used to flash white boxes for a moment). */
 x-dc{display:none!important}
 html{background:#5c0f1a}
@@ -422,7 +425,7 @@ section.view{padding-top:22px}
 </sc-if>
 
 <sc-if value="{{isVideos}}" hint-placeholder-val="{{false}}">
-<section class="view">
+<section class="view vview">
   <div class="section-head"><div><div class="eyebrow">Watch and revise</div><h1>Lecture videos</h1><p class="lede">{{vLede}}</p></div></div>
   <div class="study">
     <div class="slist">
