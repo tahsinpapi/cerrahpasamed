@@ -8,19 +8,25 @@ export const metadata: Metadata = { title: 'Leaderboard' };
 
 type Row = { place: number; nickname: string; xp: number; is_me: boolean };
 
+const TOP = 5;
+
 export default async function LeaderboardPage() {
-  await requireUser();
+  const user = await requireUser();
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc('leaderboard_top', { max_rows: 50 });
+  const [{ data, error }, { data: profile }] = await Promise.all([
+    supabase.rpc('leaderboard_top', { max_rows: TOP }),
+    supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
+  ]);
   if (error) console.error('leaderboard failed:', error.code, error.message);
 
-  const rows: Row[] = Array.isArray(data) ? (data as Row[]) : [];
+  const rows: Row[] = Array.isArray(data) ? (data as Row[]).slice(0, TOP) : [];
+  const hasNickname = !!profile?.display_name;
   const meOnBoard = rows.some((r) => r.is_me);
 
   return (
     <section className="card card-wide" aria-labelledby="lb-title">
       <h1 id="lb-title">Leaderboard</h1>
-      <p className="lede">The top 50 by points. Everyone appears under their nickname; nobody&apos;s email is shown.</p>
+      <p className="lede">The top 5 by points. Everyone appears under their nickname; nobody&apos;s email is shown.</p>
 
       {error ? (
         <p className="banner banner-warn" role="status">
@@ -61,10 +67,13 @@ export default async function LeaderboardPage() {
         </div>
       )}
 
-      {!error && !meOnBoard && (
+      {!error && !meOnBoard && !hasNickname && (
         <p className="hint">
           You are not on the board yet. <Link href="/account">Choose a nickname</Link> to join in.
         </p>
+      )}
+      {!error && !meOnBoard && hasNickname && rows.length > 0 && (
+        <p className="hint">You are not in the top 5 yet. Keep answering questions to climb the board.</p>
       )}
       <p className="hint">Points are reported by each player&apos;s browser, so treat the board as friendly competition.</p>
       <p className="switch">
