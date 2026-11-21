@@ -1,4 +1,5 @@
-@font-face { font-family: 'Gullying'; src: url('/fonts/gullying.ttf') format('truetype'); font-display: swap; size-adjust: 80%; }
+@font-face { font-family: 'Sora'; src: url('/fonts/sora.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/plus-jakarta-sans.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
 
 :root {
   --page: #5c0f1a;
@@ -22,8 +23,8 @@
   --warn: #8a5a00;
   --warn-bg: #fff4d6;
   --radius: 10px;
-  --display: 'Gullying', 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --body: 'Gullying', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Sora', system-ui, sans-serif;
+  --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
 }
 
