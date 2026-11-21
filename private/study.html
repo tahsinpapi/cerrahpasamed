@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardiovascular System 2002 · Question Bank · Members</title>
+<script>try{var t=localStorage.getItem('cv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script src="/study-runtime/sync.js"></script>
+<style id="theme-dark">
+:root[data-theme="dark"]{--page:#14090b;--page-deep:#0c0506;--on-page:#f6eef0;--on-page-muted:#c9adb3;--page-line:rgba(255,255,255,.1);--bg:#1b0f12;--paper:#241519;--ink:#f1e6e8;--muted:#b49ca1;--line:#3d2a2f;--drape:#6f9cff;--drape-soft:#1e2a44;--pink-light:#9cc2ff;--brass:#ff6b74;--brass-soft:#3a1a1e;--ok:#5fd394;--ok-soft:#123323;--bad:#ff8a80;--bad-soft:#3a1714;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--page:#14090b;--page-deep:#0c0506;--on-page:#f6eef0;--on-page-muted:#c9adb3;--page-line:rgba(255,255,255,.1);--bg:#1b0f12;--paper:#241519;--ink:#f1e6e8;--muted:#b49ca1;--line:#3d2a2f;--drape:#6f9cff;--drape-soft:#1e2a44;--pink-light:#9cc2ff;--brass:#ff6b74;--brass-soft:#3a1a1e;--ok:#5fd394;--ok-soft:#123323;--bad:#ff8a80;--bad-soft:#3a1714;color-scheme:dark}}
+:root[data-theme="dark"] #acct{background:#0c0506}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) #acct{background:#0c0506}}
+:root[data-theme="dark"] .starbtn{background:var(--paper);color:#f0c565;border-color:var(--line)}
+:root[data-theme="dark"] .starbtn[aria-pressed="true"]{background:#3a2f0f;border-color:#d9a900;color:#ffe08a}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] nav.tabs button[aria-selected="true"],:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0b1220}
+</style>
 <style id="acct-css">
 #acct{display:flex;align-items:center;gap:14px;padding:8px 16px;background:#40090f;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
 #acct a,#acct button{color:#9cc2ff;text-decoration:none;font:inherit;background:none;border:0;padding:4px 2px;cursor:pointer}
@@ -25,10 +35,20 @@
 <span id="acct-sync" class="acct-sync" role="status" aria-live="polite"></span>
 <span class="acct-sp"></span>
 <a id="acct-user" class="acct-user" href="/study#level" title="Open my level"></a>
+<button type="button" id="theme-btn" aria-pressed="false">🌙 Night mode</button>
 <a href="/leaderboard">Leaderboard</a>
 <a href="/account">Account</a>
 <form method="post" action="/api/logout"><button type="submit">Log out</button></form>
 </div>
+<script>
+(function(){
+  var b=document.getElementById('theme-btn'); if(!b) return;
+  function cur(){ var d=document.documentElement.dataset.theme; if(d==='dark'||d==='light') return d; return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }
+  function label(){ var dk=cur()==='dark'; b.textContent=dk?'☀️ Light mode':'🌙 Night mode'; b.setAttribute('aria-pressed',dk?'true':'false'); }
+  b.addEventListener('click',function(){ var n=cur()==='dark'?'light':'dark'; document.documentElement.dataset.theme=n; try{localStorage.setItem('cv-theme',n);}catch(e){} label(); });
+  label();
+})();
+</script>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,7 +1,6 @@
 export type Video = { slug: string; title: string; course: string; minutes: number };
 
 export const VIDEOS: Video[] = [
-  { slug: 'effects-of-exercise-on-the-cardiovascular-system', title: 'Effects of Exercise on the Cardiovascular System', course: 'Sports Medicine', minutes: 4 },
   { slug: 'electrical-activity-of-the-heart', title: 'Electrical Activity of the Heart', course: 'Physiology', minutes: 4 },
   { slug: 'spread-of-cardiac-excitation', title: 'Spread of Cardiac Excitation', course: 'Physiology', minutes: 3 },
   { slug: 'sinus-rhythm-and-abnormal-rhythms', title: 'Sinus Rhythm & Abnormal Rhythm Production', course: 'Physiology', minutes: 6 },
@@ -76,4 +75,5 @@ export const VIDEOS: Video[] = [
   { slug: 'radiology-of-the-cardiovascular-system', title: 'Radiology of the Cardiovascular System', course: 'Radiology', minutes: 6 },
   { slug: 'introduction-to-cardiac-surgery', title: 'Introduction to Cardiac Surgery', course: 'Cardiovascular Surgery', minutes: 7 },
   { slug: 'examination-of-arterial-and-venous-disease', title: 'Examination of Arterial and Venous Disease', course: 'Cardiovascular Surgery', minutes: 6 },
+  { slug: 'effects-of-exercise-on-the-cardiovascular-system', title: 'Effects of Exercise on the Cardiovascular System', course: 'Sports Medicine', minutes: 4 },
 ];

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { signOut } from '@/app/actions/auth';
 import { getCurrentUser } from '@/lib/auth';
+import ThemeToggle from './theme-toggle';
 
 // Server component: it asks the server who is signed in, so there is no flash of the wrong state.
 export default async function Navbar() {
@@ -10,9 +11,14 @@ export default async function Navbar() {
     <header className="nav">
       <nav className="nav-inner" aria-label="Main">
         <Link href={user ? '/study' : '/login'} className="brand">
-          Cardiovascular 2002 Members
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+            <path d="M6 12h3l1.5-2.5 2 4.5 1.5-2H18" />
+          </svg>
+          Cardiovascular System 2002
         </Link>
         <div className="nav-right">
+          <ThemeToggle />
           {user ? (
             <>
               <Link href="/study" className="nav-link">

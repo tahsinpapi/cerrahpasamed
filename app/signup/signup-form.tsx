@@ -47,6 +47,7 @@ export default function SignupForm() {
 
   return (
     <section className="card" aria-labelledby="signup-title">
+      <p className="eyebrow">Cardiovascular System 2002 · Members</p>
       <h1 id="signup-title">Create your account</h1>
       <p className="lede">Use your email and choose a password.</p>
 

@@ -29,6 +29,7 @@ export default function LoginForm({ next, notice }: { next: string; notice?: str
 
   return (
     <section className="card" aria-labelledby="login-title">
+      <p className="eyebrow">Cardiovascular System 2002 · Members</p>
       <h1 id="login-title">Log in</h1>
       <p className="lede">Welcome back. Enter your email and password.</p>
 
