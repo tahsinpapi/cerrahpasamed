@@ -14,6 +14,7 @@ export function supabaseEnv(): { url: string; key: string } {
 // Public address of the site, used for the link inside confirmation emails.
 // The env var wins over request headers so a forged Host/Origin header cannot change it.
 export function siteOrigin(fallback?: string | null): string {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '');
+  // SITE_URL (server-only) wins; NEXT_PUBLIC_SITE_URL is the older name and still works.
+  const fromEnv = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL)?.replace(/\/+$/, '');
   return fromEnv || fallback || 'http://localhost:3000';
 }

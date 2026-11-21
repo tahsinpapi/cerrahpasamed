@@ -30,7 +30,7 @@ The app has to be online for your classmates to use it; right now it only runs o
 
 1. Put this folder in a GitHub repository. Make sure the **`private/` folder is included** (it holds the questions) and `.env.local` is **not** (the `.gitignore` already handles that). No GitHub? Running `npx vercel` inside the folder uploads it directly; it skips what `.gitignore` lists.
 2. On <https://vercel.com>: **Add New → Project**, pick the repository. Framework: Next.js (detected automatically).
-3. Under **Environment Variables** add the same three values as in `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL` (your Vercel address, e.g. `https://cv2002-members.vercel.app`). Deploy.
+3. Under **Environment Variables** add the same three values as in `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SITE_URL` (your site address, e.g. `https://cerrahpasamed.com`; the older name `NEXT_PUBLIC_SITE_URL` also works). Deploy.
 4. In Supabase, **Authentication → URL Configuration**: set **Site URL** to the same address, and add `https://YOUR-ADDRESS/auth/confirm` to **Redirect URLs**.
 5. Supabase's built-in email sender is rate-limited (a few emails per hour). If many people sign up, add your own SMTP provider under Authentication settings.
 
@@ -75,7 +75,7 @@ Everything is protected by default (`proxy.ts`). To make a page public, add its 
 
 ## 4. Before you share it widely
 
-- `NEXT_PUBLIC_SITE_URL` and Supabase's Site URL / Redirect URLs must be your real address (step 2).
+- `SITE_URL` and Supabase's Site URL / Redirect URLs must be your real address (step 2).
 - Consider turning on CAPTCHA (Supabase → Authentication → Attack protection) to slow down bots.
 - Never put the `service_role` / secret key in this project or in any `NEXT_PUBLIC_` variable.
 - The study page loads its React runtime from jsDelivr and fonts from Google Fonts, so it needs internet access to those two.
