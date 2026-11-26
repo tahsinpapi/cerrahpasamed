@@ -46,6 +46,7 @@ export type Sb = {
   pr: Record<string, number>; // practice answers: question id -> chosen option (0-4)
   best: Record<string, number>; // exam id -> best score in percent
   wrong: Record<string, number>; // "my mistakes"
+  star: Record<string, number>; // starred questions: question id -> 1
   fc: Record<string, number>; // flashcards: 1 = got it
   vw: Record<string, number>; // lecture videos: slug -> furthest point watched, in percent
   hx: number; // "hide explanations when I am right"
@@ -74,14 +75,14 @@ function int(v: unknown, min: number, max: number): number | null {
 
 export function emptyProgress(): Progress {
   return {
-    sb: { pr: dict(), best: dict(), wrong: dict(), fc: dict(), vw: dict(), hx: 0, hxs: 0 },
+    sb: { pr: dict(), best: dict(), wrong: dict(), star: dict(), fc: dict(), vw: dict(), hx: 0, hxs: 0 },
     xp: { q: dict(), e: dict(), f: dict(), d: [], s: 0 },
   };
 }
 
 export function hasAnyProgress(p: Progress): boolean {
   return (
-    Object.keys(p.sb.pr).length + Object.keys(p.sb.best).length + Object.keys(p.sb.fc).length + Object.keys(p.sb.vw).length +
+    Object.keys(p.sb.pr).length + Object.keys(p.sb.best).length + Object.keys(p.sb.star).length + Object.keys(p.sb.fc).length + Object.keys(p.sb.vw).length +
       Object.keys(p.xp.q).length + Object.keys(p.xp.e).length + Object.keys(p.xp.f).length + p.xp.d.length > 0
   );
 }
@@ -108,6 +109,9 @@ export function sanitizeProgress(input: unknown, ref: Reference): Progress {
   }
   if (isObj(sb.wrong)) {
     for (const id of Object.keys(sb.wrong)) if (hasOwn(ref.lv, id) && sb.wrong[id]) out.sb.wrong[id] = 1;
+  }
+  if (isObj(sb.star)) {
+    for (const id of Object.keys(sb.star)) if (hasOwn(ref.lv, id) && sb.star[id]) out.sb.star[id] = 1;
   }
   if (isObj(sb.fc)) {
     for (const id of Object.keys(sb.fc)) {

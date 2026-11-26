@@ -21,7 +21,7 @@
   var ls = null;
   try { ls = window.localStorage; ls.getItem(SYNC); } catch (e) { ls = null; }
 
-  var state = { uid: null, rev: 0, dirty: 0 };
+  var state = { uid: null, rev: 0, dirty: 0, st: 0 };
   var seq = 0;          // counts changes made by the study page
   var blocked = false;  // true after a clash with another device
   var pushing = false;
@@ -57,7 +57,7 @@
   function hasLocal() { return ls.getItem(SB) !== null || ls.getItem(XP) !== null; }
   function readSync() {
     var s = parse(SYNC) || {};
-    return { uid: typeof s.uid === 'string' ? s.uid : null, rev: Number(s.rev) || 0, dirty: s.dirty ? 1 : 0 };
+    return { uid: typeof s.uid === 'string' ? s.uid : null, rev: Number(s.rev) || 0, dirty: s.dirty ? 1 : 0, st: s.st ? 1 : 0 };
   }
   function writeSync() {
     try { (rawSet || ls.setItem).call(ls, SYNC, JSON.stringify(state)); } catch (e) {}
@@ -169,23 +169,43 @@
     var serverRev = Number(res.rev) || 0;
     if (state.uid && state.uid !== res.uid) {   // somebody else used this browser: never show their progress
       wipeLocal();
-      state = { uid: res.uid, rev: 0, dirty: 0 };
+      state = { uid: res.uid, rev: 0, dirty: 0, st: 1 };
     } else if (!state.uid) {
-      state = { uid: res.uid, rev: 0, dirty: state.dirty };
+      state = { uid: res.uid, rev: 0, dirty: state.dirty, st: state.st };
     }
     if (serverRev > state.rev && res.progress) {   // saved elsewhere, or first sign-in on this browser
       // Unsent changes lose to a newer save. (If the server already holds exactly these changes, because a
       // save was sent as the page closed, nothing is lost.)
       if (state.dirty && hasLocal() && !sameAsLocal(res.progress)) dropped = true;
-      put(SB, res.progress.sb);
+      var rescued = state.st ? null : rescueStars(parse(SB), res.progress.sb);
+      put(SB, rescued || res.progress.sb);
       put(XP, res.progress.xp);
       state.rev = serverRev;
-      state.dirty = 0;
+      state.dirty = rescued ? 1 : 0;
     } else if (hasLocal() && (state.dirty || serverRev < state.rev || serverRev === 0)) {
       state.rev = serverRev;   // the server has less than this browser: send ours on top of it
       state.dirty = 1;
     }
+    // Same rescue when this browser is already up to date: its stars never reached the server, so send them.
+    if (!state.st && !state.dirty && res.progress && serverRev === state.rev && rescueStars(parse(SB), res.progress.sb)) state.dirty = 1;
+    state.st = 1;
     writeSync();
+  }
+
+  // Until November 2026 the server did not keep starred questions, so a newer save from another
+  // device came back without them. The first time each browser loads this version, stars it still
+  // has locally are added back (once only, so un-starring on another device is respected later).
+  function rescueStars(local, server) {
+    var ls0 = local && local.star, out = null;
+    if (!ls0 || typeof ls0 !== 'object' || !server) return null;
+    var have = (server.star && typeof server.star === 'object') ? server.star : {};
+    Object.keys(ls0).forEach(function (id) {
+      if (ls0[id] && !have[id]) {
+        if (!out) { out = {}; Object.keys(server).forEach(function (k) { out[k] = server[k]; }); out.star = {}; Object.keys(have).forEach(function (k) { out.star[k] = have[k]; }); }
+        out.star[id] = 1;
+      }
+    });
+    return out;
   }
 
   function boot() {

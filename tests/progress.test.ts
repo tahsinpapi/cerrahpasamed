@@ -131,3 +131,9 @@ test('finished lecture videos add 3 XP per minute to the total', () => {
   assert.equal(videoXp({ 'basics-of-ecg': 75 }), 0);
   assert.ok(videoXp({ 'basics-of-ecg': 76 }) > 0);
 });
+
+test('starred questions are kept, unknown ids dropped', () => {
+  const p = sanitizeProgress({ sb: { star: { q1: 1, q2: 0, nope: 1, __proto__: 1 } } }, ref);
+  assert.deepEqual({ ...p.sb.star }, { q1: 1 });
+  assert.equal(hasAnyProgress(p), true);
+});
