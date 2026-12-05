@@ -1122,8 +1122,15 @@ class Component extends DCLogic {
         v.topics=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]||a.localeCompare(b,'en');}).map(function(t){return {t:t,n:tc[t]};});
       } else v.topics=[];
       if(cs==='qs'){
-        var fdef=[['all','All',all],['past','Past exams',all.filter(function(q){return q.src==='past';})],['bank','Practice questions',all.filter(function(q){return q.src==='bank'&&!q.pe;})],['hard','Hard questions',all.filter(function(q){return q.src==='bank'&&!q.pe&&q.lv===2;})],['wrong','My mistakes',all.filter(function(q){ return !!S.wrong[q.id] || (q.dups||[]).some(function(d){ return !!S.wrong[d]; }); })],['star','★ Starred',all.filter(function(q){ return !!S.star[q.id]; })]];
-        v.filts=fdef.map(function(f){ return {label:f[1]+' ('+f[2].length+')',on:S.filt===f[0]?'true':'false',go:function(){ self.setState({filt:f[0],page:0}); }}; });
+        var solvedQ=function(q){ return S.pr[q.id]!==undefined || (q.dups||[]).some(function(d){ return S.pr[d]!==undefined; }); };
+        var todoLive=all.filter(function(q){ return !solvedQ(q); });
+        var todoSnap=(S.todoSnap&&S.todoSnap.s===cur)?S.todoSnap.ids:null;
+        // Questions answered while this filter is open stay on the page (so the explanation is still visible); clicking the filter again refreshes the list.
+        var todoList=(S.filt==='todo'&&todoSnap)?all.filter(function(q){ return !!todoSnap[q.id]; }):todoLive;
+        var fdef=[['all','All',all],['todo','Unsolved',todoList,todoLive.length],['past','Past exams',all.filter(function(q){return q.src==='past';})],['bank','Practice questions',all.filter(function(q){return q.src==='bank'&&!q.pe;})],['hard','Hard questions',all.filter(function(q){return q.src==='bank'&&!q.pe&&q.lv===2;})],['wrong','My mistakes',all.filter(function(q){ return !!S.wrong[q.id] || (q.dups||[]).some(function(d){ return !!S.wrong[d]; }); })],['star','★ Starred',all.filter(function(q){ return !!S.star[q.id]; })]];
+        v.filts=fdef.map(function(f){ return {label:f[1]+' ('+(f[3]!=null?f[3]:f[2].length)+')',on:S.filt===f[0]?'true':'false',go:function(){
+          if(f[0]==='todo'){ var ids={}; todoLive.forEach(function(q){ ids[q.id]=1; }); self.setState({filt:'todo',page:0,todoSnap:{s:cur,ids:ids}}); return; }
+          self.setState({filt:f[0],page:0}); }}; });
         var cur2=fdef.filter(function(f){return f[0]===S.filt;})[0]||fdef[0];
         var ri2=this.resumeInfo(cur);
         v.rs={show:ri2.ans>0,title:'Your progress: '+ri2.ans+' of '+ri2.n+' questions answered',
