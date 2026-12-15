@@ -1,5 +1,8 @@
 // Legal notice shown at the bottom of every page. Keep it in step with the copy in private/study.html.
-export default function SiteFooter() {
+import { EDITION_NAME, getEdition } from '@/lib/edition';
+
+export default async function SiteFooter() {
+  const edition = await getEdition();
   return (
     <footer className="site-footer">
       <p>
@@ -23,7 +26,7 @@ export default function SiteFooter() {
         Bu site öğrenciler tarafından hazırlanmış resmi olmayan bir çalışma sitesidir; İstanbul Üniversitesi-Cerrahpaşa
         ile resmi bir bağı yoktur. İçerikler yalnızca ders çalışma amaçlıdır, hata içerebilir ve tıbbi tavsiye değildir.
       </p>
-      <p className="site-footer-small">© 2026 Cardiovascular System 2002 by Tahsin</p>
+      <p className="site-footer-small">© 2026 {EDITION_NAME[edition]} by Tahsin</p>
     </footer>
   );
 }

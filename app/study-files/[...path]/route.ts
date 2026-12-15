@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { readPrivate } from '@/lib/study/files';
+import { getEdition, privatePrefix } from '@/lib/edition';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 
   const { path: parts } = await params;
   const allowed = (parts.length === 1 && parts[0] === 'data.json') || (parts.length === 2 && parts[0] === 'img');
-  const file = allowed ? await readPrivate(parts) : null;
+  const file = allowed ? await readPrivate([...privatePrefix(await getEdition()), ...parts]) : null;
   if (!file) return new NextResponse('Not found', { status: 404 });
 
   const isImage = parts[0] === 'img';

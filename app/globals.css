@@ -218,3 +218,19 @@ input[aria-invalid='true'] { border-color: var(--error); }
 .site-footer strong { color: var(--on-page); font-weight: 600; }
 .site-footer-tr { font-style: italic; }
 .site-footer-small { opacity: 0.8; margin-top: 0.75rem !important; }
+
+/* Respiratory System 2003 edition (beta accounts): navy, blue and white. */
+:root[data-edition='rs'] {
+  --page: #0b2147; --page-deep: #071733; --on-page: #ffffff; --on-page-muted: #c9d6ee; --page-line: rgba(255, 255, 255, 0.18);
+  --bg: #f3f6fb; --surface: #ffffff; --text: #0f1b33; --muted: #4f5d77; --line: #d8e1f0;
+}
+:root[data-edition='rs'][data-theme='dark'] {
+  --page: #070f1f; --page-deep: #040a15; --on-page: #eef3fb; --on-page-muted: #a9b8d3; --page-line: rgba(255, 255, 255, 0.1);
+  --bg: #0b1528; --surface: #111e36; --text: #e8eef8; --muted: #9aa8c2; --line: #22324f;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-edition='rs']:not([data-theme]) {
+    --page: #070f1f; --page-deep: #040a15; --on-page: #eef3fb; --on-page-muted: #a9b8d3; --page-line: rgba(255, 255, 255, 0.1);
+    --bg: #0b1528; --surface: #111e36; --text: #e8eef8; --muted: #9aa8c2; --line: #22324f;
+  }
+}

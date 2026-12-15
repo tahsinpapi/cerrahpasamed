@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { readPrivate } from '@/lib/study/files';
+import { getEdition, privatePrefix } from '@/lib/edition';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(to);
   }
 
-  const file = await readPrivate(['study.html']);
+  const file = await readPrivate([...privatePrefix(await getEdition()), 'study.html']);
   if (!file) return new NextResponse('Study page not found. Did the private/ folder get deployed?', { status: 500 });
 
   return new NextResponse(new TextDecoder().decode(file.body), {

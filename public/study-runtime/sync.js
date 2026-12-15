@@ -12,9 +12,11 @@
  */
 (function () {
   'use strict';
-  var SB = 'cv2002-sb.v1';
-  var XP = 'cv2002-xp.v1';
-  var SYNC = 'cv2002-sync.v1';
+  // Each edition of the study page keeps its own keys (study.html sets the prefix before this script).
+  var PREFIX = (typeof window.STUDY_KEY_PREFIX === 'string' && /^[a-z0-9]+$/.test(window.STUDY_KEY_PREFIX)) ? window.STUDY_KEY_PREFIX : 'cv2002';
+  var SB = PREFIX + '-sb.v1';
+  var XP = PREFIX + '-xp.v1';
+  var SYNC = PREFIX + '-sync.v1';
   var DELAY = 1500;
   var OFFLINE = 'Offline: progress is kept on this device only';
 
