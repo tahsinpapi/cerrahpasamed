@@ -1,8 +1,7 @@
 // Legal notice shown at the bottom of every page. Keep it in step with the copy in private/study.html.
-import { EDITION_NAME, getEdition } from '@/lib/edition';
+import { SITE_NAME } from '@/lib/site';
 
-export default async function SiteFooter() {
-  const edition = await getEdition();
+export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>
@@ -10,7 +9,7 @@ export default async function SiteFooter() {
         official website of, and is not endorsed by, İstanbul University-Cerrahpaşa or any of its faculties.
       </p>
       <p>
-        <strong>For study only, not medical advice.</strong> Notes, questions, answers and videos are summaries
+        <strong>For study only, not medical advice.</strong> Questions, answers and explanations are
         prepared by students and may contain mistakes. Always check against your lecture material and textbooks.
       </p>
       <p>
@@ -26,7 +25,7 @@ export default async function SiteFooter() {
         Bu site öğrenciler tarafından hazırlanmış resmi olmayan bir çalışma sitesidir; İstanbul Üniversitesi-Cerrahpaşa
         ile resmi bir bağı yoktur. İçerikler yalnızca ders çalışma amaçlıdır, hata içerebilir ve tıbbi tavsiye değildir.
       </p>
-      <p className="site-footer-small">© 2026 {EDITION_NAME[edition]} by Tahsin</p>
+      <p className="site-footer-small">© 2026 {SITE_NAME} by Tahsin</p>
     </footer>
   );
 }

@@ -1,6 +1,6 @@
-# Cardiovascular 2002 Members: Next.js + Supabase
+# Respiratory 2003 Members: Next.js + Supabase
 
-A members-only copy of the Cardiovascular System 2002 study site, behind email-and-password accounts.
+A members-only study site for the Respiratory System 2003 course, behind email-and-password accounts. (It started as the Cardiovascular System 2002 site; that edition was removed in December 2026.)
 
 - `/signup` and `/login`: validation, clear errors, show/hide password, return to the page you wanted
 - `/study`: the full study site (questions, flashcards, exams, notes). **Only signed-in users can open it**

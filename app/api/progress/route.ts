@@ -3,7 +3,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { parseSaveRequest, sanitizeProgress } from '@/lib/study/progress';
 import { getReference } from '@/lib/study/reference';
-import { getEdition, progressTable } from '@/lib/edition';
+import { PROGRESS_TABLE } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +18,9 @@ export async function GET() {
   const user = await getCurrentUser();
   if (!user) return json({ error: 'unauthorized' }, 401);
 
-  const edition = await getEdition();
   const supabase = await createClient();
   const [progress, profile] = await Promise.all([
-    supabase.from(progressTable(edition)).select('rev, sb, xp').eq('user_id', user.id).maybeSingle(),
+    supabase.from(PROGRESS_TABLE).select('rev, sb, xp').eq('user_id', user.id).maybeSingle(),
     supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
   ]);
   if (progress.error) {
@@ -30,7 +29,7 @@ export async function GET() {
   }
 
   const row = progress.data;
-  const ref = await getReference(edition);
+  const ref = await getReference();
   return json({
     uid: user.id,
     email: user.email,
@@ -47,8 +46,7 @@ export async function PUT(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return json({ error: 'unauthorized' }, 401);
 
-  const edition = await getEdition();
-  const ref = await getReference(edition);
+  const ref = await getReference();
   const parsed = parseSaveRequest(await request.text(), ref);
   if (!parsed.ok) return json({ error: parsed.error }, parsed.status);
   const { base, progress } = parsed;
@@ -63,7 +61,7 @@ export async function PUT(request: NextRequest) {
   let rev = base + 1;
   if (base === 0) {
     // First save for this account. If a row already exists, someone saved first.
-    const { error } = await supabase.from(progressTable(edition)).insert({ user_id: user.id, rev: 1, ...values });
+    const { error } = await supabase.from(PROGRESS_TABLE).insert({ user_id: user.id, rev: 1, ...values });
     if (error) {
       if (error.code === '23505') return json({ ok: false, conflict: true }, 409);
       console.error('progress insert failed:', error.code, error.message);
@@ -73,7 +71,7 @@ export async function PUT(request: NextRequest) {
   } else {
     // Compare-and-swap: only succeeds if the stored revision still equals "base".
     const { data, error } = await supabase
-      .from(progressTable(edition))
+      .from(PROGRESS_TABLE)
       .update({ rev: base + 1, ...values })
       .eq('user_id', user.id)
       .eq('rev', base)

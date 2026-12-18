@@ -7,10 +7,10 @@ const nextConfig: NextConfig = {
   // Keys are route globs, so the square brackets of the catch-all route have to be escaped
   // (the second key matches the same route with a wildcard, as a safety net).
   outputFileTracingIncludes: {
-    '/study': ['./private/study.html', './private/rs/study.html'],
-    '/study-files/\\[\\.\\.\\.path\\]': ['./private/data.json', './private/img/**/*', './private/rs/data.json', './private/rs/img/**/*'],
-    '/study-files/*': ['./private/data.json', './private/img/**/*', './private/rs/data.json', './private/rs/img/**/*'],
-    '/api/progress': ['./private/data.json', './private/rs/data.json'],
+    '/study': ['./private/study.html'],
+    '/study-files/\\[\\.\\.\\.path\\]': ['./private/data.json', './private/img/**/*'],
+    '/study-files/*': ['./private/data.json', './private/img/**/*'],
+    '/api/progress': ['./private/data.json'],
   },
   async headers() {
     return [

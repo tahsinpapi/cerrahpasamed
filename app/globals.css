@@ -219,7 +219,7 @@ input[aria-invalid='true'] { border-color: var(--error); }
 .site-footer-tr { font-style: italic; }
 .site-footer-small { opacity: 0.8; margin-top: 0.75rem !important; }
 
-/* Respiratory System 2003 edition (beta accounts): navy, blue and white. */
+/* Respiratory System 2003: navy, blue and white (set on <html data-edition="rs"> in app/layout.tsx). */
 :root[data-edition='rs'] {
   --page: #0b2147; --page-deep: #071733; --on-page: #ffffff; --on-page-muted: #c9d6ee; --page-line: rgba(255, 255, 255, 0.18);
   --bg: #f3f6fb; --surface: #ffffff; --text: #0f1b33; --muted: #4f5d77; --line: #d8e1f0;

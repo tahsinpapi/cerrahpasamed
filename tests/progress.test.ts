@@ -111,25 +111,14 @@ test('save request: bad bodies are refused with the right status', () => {
   assert.ok(bad('{"base":0}').ok);
 });
 
-test('keeps video watch progress only for real videos, clamped to 0-100', () => {
+test('with no lecture videos, video progress is dropped and earns no points', () => {
   const r = buildReference(data);
-  const p = sanitizeProgress(
-    { sb: { vw: { 'electrical-activity-of-the-heart': 42, 'basics-of-ecg': 250, 'not-a-video': 50, oedema: 0, eicosanoids: 'x' } } },
-    r,
-  );
-  assert.deepEqual({ ...p.sb.vw }, { 'electrical-activity-of-the-heart': 42, 'basics-of-ecg': 100 });
-  assert.equal(hasAnyProgress(p), true);
-});
-
-test('finished lecture videos add 3 XP per minute to the total', () => {
-  const r = buildReference(data);
-  const body = JSON.stringify({ base: 0, sb: { vw: { 'basics-of-ecg': 95, eicosanoids: 50, 'not-a-video': 100 } }, xp: {} });
-  const res = parseSaveRequest(body, r);
+  const p = sanitizeProgress({ sb: { vw: { 'basics-of-ecg': 95, 'not-a-video': 50 } } }, r);
+  assert.deepEqual({ ...p.sb.vw }, {});
+  const res = parseSaveRequest(JSON.stringify({ base: 0, sb: { vw: { 'basics-of-ecg': 95 } }, xp: {} }), r);
   assert.equal(res.ok, true);
-  if (res.ok) assert.equal(res.xpTotal, videoXp({ 'basics-of-ecg': 95 }));
-  assert.ok(videoXp({ 'basics-of-ecg': 95 }) > 0);
-  assert.equal(videoXp({ 'basics-of-ecg': 75 }), 0);
-  assert.ok(videoXp({ 'basics-of-ecg': 76 }) > 0);
+  if (res.ok) assert.equal(res.xpTotal, 0);
+  assert.equal(videoXp({ 'basics-of-ecg': 95 }), 0);
 });
 
 test('starred questions are kept, unknown ids dropped', () => {

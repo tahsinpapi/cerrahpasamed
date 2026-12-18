@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { requireUser } from '@/lib/auth';
 import { levelFor } from '@/lib/study/progress';
 import { createClient } from '@/lib/supabase/server';
-import { getEdition } from '@/lib/edition';
 
 export const metadata: Metadata = { title: 'Leaderboard' };
 
@@ -14,10 +13,8 @@ const TOP = 5;
 export default async function LeaderboardPage() {
   const user = await requireUser();
   const supabase = await createClient();
-  // Each edition has its own board: the Respiratory one counts only its own points and members.
-  const board = (await getEdition()) === 'rs' ? 'leaderboard_top_rs' : 'leaderboard_top';
   const [{ data, error }, { data: profile }] = await Promise.all([
-    supabase.rpc(board, { max_rows: TOP }),
+    supabase.rpc('leaderboard_top', { max_rows: TOP }),
     supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle(),
   ]);
   if (error) console.error('leaderboard failed:', error.code, error.message);

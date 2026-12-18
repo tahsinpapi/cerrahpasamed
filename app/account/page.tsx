@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getEdition, progressTable } from '@/lib/edition';
+import { PROGRESS_TABLE } from '@/lib/site';
 import Link from 'next/link';
 import { requireUser } from '@/lib/auth';
 import { levelFor } from '@/lib/study/progress';
@@ -15,7 +15,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   const [profile, progress] = await Promise.all([
     supabase.from('profiles').select('display_name, created_at').eq('id', user.id).maybeSingle(),
-    supabase.from(progressTable(await getEdition())).select('xp_total').eq('user_id', user.id).maybeSingle(),
+    supabase.from(PROGRESS_TABLE).select('xp_total').eq('user_id', user.id).maybeSingle(),
   ]);
   if (profile.error) console.error('profile read failed:', profile.error.code, profile.error.message);
 
