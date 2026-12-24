@@ -247,6 +247,8 @@ section.view{padding-top:22px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .revealbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid var(--brass);background:var(--brass-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
 .revealbar .btn{min-height:38px;padding:6px 12px}
+.revealbar .rbtns{display:flex;gap:8px;flex-wrap:wrap}
+.chip.exall{margin-left:auto}
 .settings{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0}
 .runtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .stno{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1}
@@ -386,6 +388,7 @@ section.view{padding-top:22px}
         <div class="chips" role="group" aria-label="Question filter">
           <sc-for list="{{filts}}" as="f" hint-placeholder-count="5"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for>
           <sc-if value="{{rs.show}}"><button class="chip" onClick="{{rs.ask}}">Start over</button></sc-if>
+          <button class="chip exall" aria-pressed="{{exAll}}" onClick="{{toggleExAll}}" title="Show every option's explanation, even when you answer correctly">Always show explanations</button>
         </div>
         <sc-if value="{{rs.conf}}"><div class="confirm"><span>{{rs.confMsg}}</span><button class="btn primary" onClick="{{rs.doIt}}">Yes, start over</button><button class="btn" onClick="{{rs.cancel}}">Cancel</button></div></sc-if>
         <div class="cards">
@@ -405,7 +408,7 @@ section.view{padding-top:22px}
     </sc-for>
   </div>
   <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
-  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><span class="rbtns"><button class="btn" onClick="{{c.showEx}}">Show the explanations</button><button class="btn" onClick="{{c.exAlways}}">Always show</button></span></div></sc-if>
   <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
   <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
   <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
@@ -613,6 +616,7 @@ section.view{padding-top:22px}
 <sc-if value="{{isBrowse}}" hint-placeholder-val="{{false}}">
 <section class="view">
   <div class="section-head"><div><div class="eyebrow">Study mode</div><h1>{{browse.title}}</h1><p class="lede">{{browse.desc}}</p></div><button class="btn" onClick="{{browse.back}}">Go back</button></div>
+  <div class="chips" role="group" aria-label="Explanations" style="margin-bottom:12px"><button class="chip exall" aria-pressed="{{exAll}}" onClick="{{toggleExAll}}" title="Show every option's explanation, even when you answer correctly">Always show explanations</button></div>
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
@@ -630,7 +634,7 @@ section.view{padding-top:22px}
     </sc-for>
   </div>
   <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
-  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><span class="rbtns"><button class="btn" onClick="{{c.showEx}}">Show the explanations</button><button class="btn" onClick="{{c.exAlways}}">Always show</button></span></div></sc-if>
   <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
   <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
   <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
@@ -667,7 +671,7 @@ section.view{padding-top:22px}
     </sc-for>
   </div>
   <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
-  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><span class="rbtns"><button class="btn" onClick="{{c.showEx}}">Show the explanations</button><button class="btn" onClick="{{c.exAlways}}">Always show</button></span></div></sc-if>
   <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
   <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
   <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
@@ -691,7 +695,7 @@ section.view{padding-top:22px}
   <div class="panel" style="margin:14px 0"><h3 style="margin-bottom:6px">By course</h3>
     <sc-for list="{{res.subs}}" as="s"><div class="subrow"><span>{{s.name}}</span><span class="num" style="font-family:var(--mono)">{{s.txt}}</span><span class="hbar"><i style="width: {{s.w}}"></i></span></div></sc-for>
   </div>
-  <div class="chips" role="group" aria-label="Review filter" style="margin-bottom:12px"><sc-for list="{{rfs}}" as="f"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for></div>
+  <div class="chips" role="group" aria-label="Review filter" style="margin-bottom:12px"><sc-for list="{{rfs}}" as="f"><button class="chip" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for><button class="chip exall" aria-pressed="{{exAll}}" onClick="{{toggleExAll}}" title="Show every option's explanation, even when you answer correctly">Always show explanations</button></div>
   <div class="cards">
     <sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
 <article class="qcard" id="qc-{{c.qid}}">
@@ -709,7 +713,7 @@ section.view{padding-top:22px}
     </sc-for>
   </div>
   <sc-if value="{{c.showVerdict}}"><div class="verdict {{c.vcls}}">{{c.verdict}}</div></sc-if>
-  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><button class="btn" onClick="{{c.showEx}}">Show the explanations</button></div></sc-if>
+  <sc-if value="{{c.canShowEx}}"><div class="revealbar"><span>Explanations are hidden because you got it right.</span><span class="rbtns"><button class="btn" onClick="{{c.showEx}}">Show the explanations</button><button class="btn" onClick="{{c.exAlways}}">Always show</button></span></div></sc-if>
   <sc-if value="{{c.hasOff}}"><div class="flag red">{{c.offText}}</div></sc-if>
   <sc-if value="{{c.hasFlag}}"><div class="flag">{{c.flag}}</div></sc-if>
   <sc-if value="{{c.canReveal}}"><div class="actions"><button class="btn" onClick="{{c.reveal}}">Show the answer and every option's explanation</button></div></sc-if>
@@ -1055,6 +1059,7 @@ class Component extends DCLogic {
       hasOff:hasOff, offText:hasOff?('Official answer key: '+LET[q.off]+'. Accepted as correct in this solution: '+LET[q.k]+'. Both are counted as correct when the exam is scored.'):'',
       hasFlag:reveal && !!q.f, flag:q.f||'',
       qid:q.id, hasAlso:(o.mode!=='run' && !!(q.also && q.also.length)), alsoTxt:(q.also&&q.also.length)?('Also asked in: '+q.also.join(' · ')):'',
+      exAlways:function(){ self.setState({hx:0,hxs:1,xo:{}},function(){ this.saveStore(); }.bind(self)); },
       canShowEx:hideEx, showEx:function(){ var xo=Object.assign({},self.state.xo); xo[q.id]=true; self.setState({xo:xo}); },
       canReveal:!!o.canReveal && !reveal, reveal:function(){ self.revealQ(q); },
       canHide:!!o.canHide, hide:function(){ self.hideQ(q); },
@@ -1090,6 +1095,7 @@ class Component extends DCLogic {
     v.toastOn=!!S.toast; v.toastMsg=S.toast;
     v.hxOn=S.hx?'true':'false'; v.hxLabel=S.hx?'On':'Off';
     v.toggleHx=function(){ self.setState({hx:S.hx?0:1,hxs:1,xo:{}},function(){ this.saveStore(); }.bind(self)); };
+    v.exAll=S.hx?'false':'true'; v.toggleExAll=v.toggleHx;
     v.goLevel=function(){ self.setState({tab:'level',pre:null,browse:null,run:null,page:0}); self.top(); };
     v.showPill=view!=='run'; v.lvPill='';
     if(view!=='run'){ var ps=this.xpStats(S.xp); v.lvPill='Lv '+ps.level+' · '+fmt(ps.total)+' XP'; }
