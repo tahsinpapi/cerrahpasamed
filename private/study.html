@@ -781,7 +781,7 @@ function initData(d){
   SUBJ.forEach(function(s){ BYS[s.c]=[]; });
   DATA.exams.forEach(function(e){ e.qs.forEach(function(q){ q.src='past'; q.ex=e; QS.push(q); }); });
   (DATA.bank || []).forEach(function(q){ q.src='bank'; QS.push(q); });
-  QS.forEach(function(q){ BYID[q.id]=q; if(BYS[q.s] && !q.dup) BYS[q.s].push(q); });
+  QS.forEach(function(q){ BYID[q.id]=q; if(BYS[q.s] && !q.dup) BYS[q.s].push(q); if(q.s2 && q.s2!==q.s && BYS[q.s2] && !q.dup) BYS[q.s2].push(q); });
   DATA.exams.forEach(function(e){ RUNS[e.id]={id:e.id,title:e.title,desc:e.kind,date:e.date,qs:e.qs,kind:'past'}; });
   (DATA.mocks || []).forEach(function(m){ RUNS[m.id]={id:m.id,title:m.title,desc:m.desc,date:'',qs:m.qids.map(function(i){return BYID[i];}).filter(Boolean),kind:'mock'}; });
 }
