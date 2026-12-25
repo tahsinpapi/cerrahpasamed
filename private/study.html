@@ -1042,7 +1042,7 @@ class Component extends DCLogic {
       if(o.mode==='run' && chosen===i) cls+=' sel';
       if(reveal){
         if(q.k===i){ cls+=' ok'; mark=chosen===i?'Correct · your pick':'Correct answer'; ecls='ok'; }
-        else if(q.off===i){ cls+=' alt'; mark=chosen===i?'Official key · your pick':'Official key'; }
+        else if(q.off===i){ cls+=' alt'; var om=q.offk?'Official key':'Also accepted'; mark=chosen===i?(om+' · your pick'):om; }
         else if(chosen===i){ cls+=' bad'; mark='Your pick'; ecls='bad'; }
         else { cls+=' dim'; }
       }
@@ -1055,7 +1055,7 @@ class Component extends DCLogic {
       subjName:SN[q.s]||q.s, srcLabel:q.src==='past'?q.ex.title:(q.pe?'Past exam question':(q.img&&!q.pe?'Practice · original figure':(q.lv===2?'Practice · hard':'Practice question'))),
       where:q.src==='past'?('Question '+q.n):(q.pe||q.id), topic:q.t, stem:q.q, hasImg:!!q.img, img:q.img||'', opts:opts,
       showVerdict:verdict!=='', verdict:verdict, vcls:vcls,
-      hasOff:hasOff, offText:hasOff?('Official answer key: '+LET[q.off]+'. Accepted as correct in this solution: '+LET[q.k]+'. Both are counted as correct when the exam is scored.'):'',
+      hasOff:hasOff, offText:hasOff?(q.offk?('Official answer key: '+LET[q.off]+'. Accepted as correct in this solution: '+LET[q.k]+'. Both are counted as correct when the exam is scored.'):('Also accepted as correct: '+LET[q.off]+'. Both '+LET[q.k]+' and '+LET[q.off]+' are counted as correct when the exam is scored.')):'',
       hasFlag:reveal && !!q.f, flag:q.f||'',
       qid:q.id, hasAlso:(o.mode!=='run' && !!(q.also && q.also.length)), alsoTxt:(q.also&&q.also.length)?('Also asked in: '+q.also.join(' · ')):'',
       canShowEx:hideEx, showEx:function(){ var xo=Object.assign({},self.state.xo); xo[q.id]=true; self.setState({xo:xo}); },
