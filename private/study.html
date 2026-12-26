@@ -349,7 +349,6 @@ section.view{padding-top:22px}
 
 <sc-if value="{{isCourses}}" hint-placeholder-val="{{true}}">
 <section class="view">
-  <div class="section-head"><div><div class="eyebrow">Study course by course</div><h1>Courses</h1><p class="lede">{{courseLede}}</p></div></div>
   <div class="study">
     <div class="slist">
       <sc-for list="{{courses}}" as="c" hint-placeholder-count="6"><button aria-current="{{c.cur}}" onClick="{{c.go}}"><span>{{c.name}}</span><span class="n">{{c.cnt}}</span></button></sc-for>
